@@ -1,28 +1,26 @@
 # B – Trend + momentum (asset classes)
 
-Started 2026-10-26 with $95,110. Data through 2026-11-27. **Equity $90,360** (-4.99%).
+Started 2026-10-26 with $95,110. Data through 2026-11-30. **Equity $90,125** (-5.24%).
 
 From 26 Oct 2026 (user's go 2026-10-24; until then B traded the hourly ML system with a brake and caps, now in paper/B/): at each month's last close, rank 8 asset-class ETFs (SPY, EFA, EEM, TLT, IEF, GLD, DBC, VNQ) by 12-month return and hold the top 3, a third each, only those above their 10-month average (else SHY, the cash stand-in); bought at the next open, no stops. Market data only. Backtest 2007-2026: 8.7% a year, Sharpe 0.73, worst fall -17%, vs SPY 11.1%, 0.63, -55%: reports/2026-10-20-trend-momentum/. Starts with B's paper equity at the switch.
 
-## Holdings
+## Holdings (bought at the next open)
 
-- **DBC** (commodities) 960.14 shares, now 29.55, bought at 33.75 (-12.4%)
-- **EFA** (developed stocks ex-US) 303.55 shares, now 100.52, bought at 103.69 (-3.1%)
-- **SHY** (short Treasuries (cash)) 386.41 shares, now 81.62, bought at 81.45 (+0.2%)
+- **SHY** (short Treasuries (cash)) 1105.42 shares, now 81.53
 
-## Decision of 2026-10-30 (12-month return, 10-month average)
+## Decision of 2026-11-30 (12-month return, 10-month average)
 
 | ETF | asset class | 12-month return | above its 10-month average | weight |
 |---|---|---|---|---|
-| DBC | commodities | +51.9% | yes | 33% |
-| EFA | developed stocks ex-US | +13.1% | yes | 33% |
-| EEM | emerging stocks | +12.5% | no | 0% |
-| SPY | US stocks | +12.0% | yes | 0% |
-| VNQ | US real estate | +9.3% | yes | 0% |
-| IEF | 7-10 year Treasuries | -1.5% | no | 0% |
-| GLD | gold | -3.4% | no | 0% |
-| TLT | long Treasuries | -5.2% | no | 0% |
-| SHY | short Treasuries (cash) | | | 33% |
+| DBC | commodities | +31.6% | no | 0% |
+| EEM | emerging stocks | +12.2% | no | 0% |
+| EFA | developed stocks ex-US | +9.1% | no | 0% |
+| SPY | US stocks | +8.4% | yes | 0% |
+| VNQ | US real estate | +8.1% | yes | 0% |
+| IEF | 7-10 year Treasuries | -2.2% | no | 0% |
+| TLT | long Treasuries | -5.4% | no | 0% |
+| GLD | gold | -14.4% | no | 0% |
+| SHY | short Treasuries (cash) | | | 100% |
 
 Next decision: the last close of the month; traded at the next open (opening auction).
 
