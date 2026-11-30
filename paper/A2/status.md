@@ -1,41 +1,42 @@
 # A – Insiders + SPY
 
 Strategy: `1591c2bcb6` insider_low_short(buyers=1, max_rank=0.3) | stop_atr=3.0, rr=None, trail_atr=3.0, max_bars=60 | no trend filter | S&P 1500, daily
-Started 2026-10-23 with $94,600. Data through 2026-11-27. **Equity $90,722** (-4.10%).
+Started 2026-10-23 with $94,600. Data through 2026-11-30. **Equity $90,697** (-4.13%).
 
 From 26 Oct 2026 (user's go 2026-10-24; until then A traded the hourly ML system, now paper/ as a research book): account D's insider rule (`1591c2bcb6`, insider_low_short: an insider buys an S&P 1500 stock in the open market, short sellers are not betting against it; 3 ATR trailing stop, 60 sessions, 0.4% of equity at risk a trade), and the money the trades leave idle held in SPY. Backtest: 15.3% a year vs SPY 11.2% in 2017-2022 (Sharpe 0.72 vs 0.63), 27.1% vs 23.3% in 2023 to mid-2025 (Sharpe 1.32 vs 1.38): reports/2026-10-20-insider-spy/. Starts with A's paper equity at the switch.
 
 ## Open positions
 
-- **ALG** 22.13 shares, entry 133.19, stop 128.90, now 145.46 (+0.76R)
-- **BBT** 170.08 shares, entry 30.77, stop 28.99, now 30.68 (-0.04R)
-- **BKR** 57.94 shares, entry 46.28, stop 43.82, now 47.47 (+0.18R)
-- **BX** 29.82 shares, entry 120.02, stop 109.00, now 121.96 (+0.15R)
-- **CNH** 219.32 shares, entry 11.47, stop 10.54, now 12.38 (+0.54R)
-- **COHR** 5.34 shares, entry 229.86, stop 162.31, now 223.79 (-0.09R)
-- **CTVA** 184.43 shares, entry 9.26, stop 7.68, now 8.26 (-0.49R)
-- **ELV** 7.65 shares, entry 386.22, stop 348.11, now 393.22 (+0.15R)
-- **ETN** 6.73 shares, entry 337.80, stop 285.95, now 325.92 (-0.22R)
-- **FICO** 2.66 shares, entry 705.05, stop 622.32, now 708.57 (+0.02R)
-- **FUN** 159.36 shares, entry 11.64, stop 9.51, now 11.28 (-0.15R)
-- **HL** 148.53 shares, entry 12.49, stop 10.04, now 12.12 (-0.15R)
-- **IOSP** 42.81 shares, entry 79.10, stop 72.62, now 79.61 (+0.06R)
-- **KTOS** 52.56 shares, entry 31.74, stop 24.99, now 30.39 (-0.19R)
-- **LKFN** 77.98 shares, entry 62.29, stop 58.17, now 61.38 (-0.19R)
-- **LKQ** 131.71 shares, entry 19.93, stop 18.26, now 19.86 (-0.02R)
-- **NVT** 13.74 shares, entry 120.20, stop 95.32, now 107.47 (-0.46R)
-- **PLD** 48.87 shares, entry 123.71, stop 119.76, now 126.95 (+0.44R)
-- **SANM** 9.42 shares, entry 157.19, stop 119.88, now 145.23 (-0.31R)
-- **STWD** 317.21 shares, entry 11.76, stop 10.57, now 11.55 (-0.18R)
-- **SYY** 55.95 shares, entry 75.11, stop 77.55, now 83.31 (+1.22R)
-- **TJX** 27.40 shares, entry 140.85, stop 133.49, now 143.77 (+0.23R)
-- **WMB** 50.56 shares, entry 65.86, stop 60.52, now 67.13 (+0.18R)
-- **WY** 209.95 shares, entry 21.03, stop 19.31, now 20.83 (-0.11R)
-- **SPY** (idle cash) 23.15 shares, now 728.32
+- **ALG** 22.13 shares, entry 133.19, stop 129.32, now 143.17 (+0.62R)
+- **BBT** 170.08 shares, entry 30.77, stop 28.99, now 30.45 (-0.14R)
+- **BKR** 57.94 shares, entry 46.28, stop 44.08, now 47.89 (+0.25R)
+- **BX** 29.82 shares, entry 120.02, stop 109.56, now 121.71 (+0.13R)
+- **CNH** 219.32 shares, entry 11.47, stop 10.65, now 12.42 (+0.56R)
+- **COHR** 5.34 shares, entry 229.86, stop 166.14, now 242.64 (+0.18R)
+- **CTVA** 184.43 shares, entry 9.26, stop 7.74, now 8.12 (-0.56R)
+- **ELV** 7.65 shares, entry 386.22, stop 349.64, now 390.34 (+0.09R)
+- **ETN** 6.73 shares, entry 337.80, stop 286.29, now 330.46 (-0.14R)
+- **FICO** 2.66 shares, entry 705.05, stop 626.38, now 707.19 (+0.02R)
+- **FUN** 159.36 shares, entry 11.64, stop 9.56, now 11.51 (-0.05R)
+- **HL** 148.53 shares, entry 12.49, stop 10.04, now 12.28 (-0.08R)
+- **IESC** 8.02 shares, entry 186.99, stop 145.53, now 191.25 (+0.09R)
+- **IOSP** 42.81 shares, entry 79.10, stop 72.83, now 79.02 (-0.01R)
+- **KTOS** 52.56 shares, entry 31.74, stop 25.25, now 30.70 (-0.15R)
+- **LKFN** 77.98 shares, entry 62.29, stop 58.17, now 60.34 (-0.40R)
+- **LKQ** 131.71 shares, entry 19.93, stop 18.28, now 19.90 (-0.01R)
+- **NVT** 13.74 shares, entry 120.20, stop 95.54, now 112.70 (-0.27R)
+- **PLD** 48.87 shares, entry 123.71, stop 119.96, now 126.68 (+0.41R)
+- **SANM** 9.42 shares, entry 157.19, stop 119.88, now 151.45 (-0.15R)
+- **STWD** 317.21 shares, entry 11.76, stop 10.57, now 11.39 (-0.31R)
+- **SYY** 55.95 shares, entry 75.11, stop 77.55, now 81.38 (+0.94R)
+- **TJX** 27.40 shares, entry 140.85, stop 133.49, now 138.75 (-0.17R)
+- **WMB** 50.56 shares, entry 65.86, stop 61.31, now 67.66 (+0.26R)
+- **WY** 209.95 shares, entry 21.03, stop 19.31, now 20.81 (-0.12R)
+- **SPY** (idle cash) 23.06 shares, now 732.92
 
 ## New signals (bought at the next open)
 
-- **IESC** 8.02 shares around 178.64, stop 133.40
+None.
 
 ## Closed trades
 
