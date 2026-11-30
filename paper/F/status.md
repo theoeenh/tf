@@ -1,21 +1,20 @@
 # F – Options
 
-Updated 2026-11-30 17:23 UTC. **Equity $90,913** (-9.09% since start). From 20 Oct: one SPY put spread a week (selling insurance on the S&P 500), plus calls and put spreads on account D's insider signals. Bearish playbooks paused (no tested bearish signal); positions opened before keep their own exit rules.
+Updated 2026-11-30 17:53 UTC. **Equity $90,974** (-9.03% since start). From 20 Oct: one SPY put spread a week (selling insurance on the S&P 500), plus calls and put spreads on account D's insider signals. Bearish playbooks paused (no tested bearish signal); positions opened before keep their own exit rules.
 
 Active playbooks: spy_put_spread, long_call, bull_put_spread; stock signals from account D.
 
 | playbook | open | closed | realised P&L | open P&L | wins / closed |
 |---|---|---|---|---|---|
-| long_call | 3 | 9 | $-3,048 | $-548 | 3 / 9 |
+| long_call | 3 | 9 | $-3,048 | $-663 | 3 / 9 |
 | long_put | 0 | 6 | $-1,046 | $+0 | 2 / 6 |
-| bull_put_spread | 3 | 12 | $-8,089 | $+170 | 2 / 12 |
+| bull_put_spread | 2 | 13 | $-7,699 | $+218 | 3 / 13 |
 | bear_call_spread | 0 | 6 | $-317 | $+0 | 4 / 6 |
-| spy_put_spread | 3 | 3 | $-1,031 | $-10 | 0 / 3 |
+| spy_put_spread | 3 | 3 | $-1,031 | $+16 | 0 / 3 |
 
 ## Open positions
 
 - **long_call** AAPL: AAPL Dec 18 2026 335 Call, delta +0.61 (opened 2026-10-20 16:56, cost $+1,805, most it can lose $1,807)
-- **bull_put_spread** SYY: sell 75 / buy 72.5 puts, 2026-12-18, credit 0.46 on width 2.5 (opened 2026-11-06 20:01, cost $-650, most it can lose $2,652)
 - **spy_put_spread** SPY: sell 720 / buy 690 puts, 2026-12-24, credit 3.62 on width 30 (opened 2026-11-10 15:24, cost $-369, most it can lose $2,638)
 - **long_call** BKR: BKR Dec 18 2026 45 Call, delta +0.71 (opened 2026-11-10 16:24, cost $+2,520, most it can lose $2,556)
 - **spy_put_spread** SPY: sell 707 / buy 676 puts, 2026-12-31, credit 3.91 on width 31 (opened 2026-11-17 14:54, cost $-391, most it can lose $2,709)
@@ -26,22 +25,20 @@ Active playbooks: spy_put_spread, long_call, bull_put_spread; stock signals from
 
 ## Alpaca vs book
 
-Alpaca values the positions at $3,652; at the quotes' mid they are worth $4,569 (difference $-917).
+Alpaca values the positions at $4,052; at the quotes' mid they are worth $4,867 (difference $-815).
 
 | leg | Alpaca qty | Alpaca value | value at mid | check |
 |---|---|---|---|---|
-| AAPL261218C00335000 | 1 | $2,070 | $2,108 | ok |
-| BKR261218C00045000 | 6 | $1,860 | $2,154 | ok |
-| COHR270115P00165000 | 3 | $1,260 | $1,358 | ok |
-| COHR270115P00175000 | -3 | $-1,950 | $-1,813 | ok |
-| ETN270115P00260000 | 1 | $230 | $295 | ok |
-| ETN270115P00290000 | -1 | $-690 | $-660 | ok |
-| FUN270115C00010000 | 14 | $2,380 | $2,485 | ok |
-| SPY261224P00690000 | 1 | $418 | $426 | ok |
-| SPY261224P00720000 | -1 | $-982 | $-972 | ok |
-| SPY261231P00649000 | 1 | $209 | $212 | ok |
-| SPY261231P00676000 | 1 | $376 | $381 | ok |
-| SPY261231P00679000 | -1 | $-408 | $-403 | ok |
-| SPY261231P00707000 | -1 | $-796 | $-798 | ok |
-| SYY261218P00072500 | 13 | $0 | - | no quote |
-| SYY261218P00075000 | -13 | $-325 | $-202 | Alpaca's price far from the quotes |
+| AAPL261218C00335000 | 1 | $2,180 | $2,246 | ok |
+| BKR261218C00045000 | 6 | $1,860 | $2,157 | ok |
+| COHR270115P00165000 | 3 | $1,110 | $1,254 | ok |
+| COHR270115P00175000 | -3 | $-1,740 | $-1,680 | ok |
+| ETN270115P00260000 | 1 | $230 | $300 | ok |
+| ETN270115P00290000 | -1 | $-690 | $-659 | ok |
+| FUN270115C00010000 | 14 | $2,240 | $2,380 | ok |
+| SPY261224P00690000 | 1 | $392 | $400 | ok |
+| SPY261224P00720000 | -1 | $-933 | $-928 | ok |
+| SPY261231P00649000 | 1 | $199 | $199 | ok |
+| SPY261231P00676000 | 1 | $352 | $357 | ok |
+| SPY261231P00679000 | -1 | $-387 | $-386 | ok |
+| SPY261231P00707000 | -1 | $-761 | $-771 | ok |

@@ -18,29 +18,6 @@
    "id": "long_call-AAPL-2026-10-20"
   },
   {
-   "playbook": "bull_put_spread",
-   "underlying": "SYY",
-   "source": "D",
-   "legs": [
-    {
-     "symbol": "SYY261218P00072500",
-     "qty": 13,
-     "price": 0.9
-    },
-    {
-     "symbol": "SYY261218P00075000",
-     "qty": -13,
-     "price": 1.4
-    }
-   ],
-   "expiry": "2026-12-18",
-   "cost": -650.0,
-   "max_loss": 2652.0,
-   "desc": "sell 75 / buy 72.5 puts, 2026-12-18, credit 0.46 on width 2.5",
-   "opened": "2026-11-06 20:01",
-   "id": "bull_put_spread-SYY-2026-11-06"
-  },
-  {
    "playbook": "spy_put_spread",
    "underlying": "SPY",
    "legs": [
@@ -1102,6 +1079,36 @@
    "closed": "2026-11-23 15:53",
    "why_closed": "account D closed the stock",
    "pnl": 360.00000000000045
+  },
+  {
+   "playbook": "bull_put_spread",
+   "underlying": "SYY",
+   "source": "D",
+   "legs": [
+    {
+     "symbol": "SYY261218P00072500",
+     "qty": 13,
+     "price": 0.9
+    },
+    {
+     "symbol": "SYY261218P00075000",
+     "qty": -13,
+     "price": 1.4
+    }
+   ],
+   "expiry": "2026-12-18",
+   "cost": -650.0,
+   "max_loss": 2652.0,
+   "desc": "sell 75 / buy 72.5 puts, 2026-12-18, credit 0.46 on width 2.5",
+   "opened": "2026-11-06 20:01",
+   "id": "bull_put_spread-SYY-2026-11-06",
+   "done_legs": [
+    "SYY261218P00075000",
+    "SYY261218P00072500"
+   ],
+   "closed": "2026-11-30 17:52",
+   "why_closed": "half the credit earned (buy back $312 vs $650 received)",
+   "pnl": 390.0
   }
  ]
 }
