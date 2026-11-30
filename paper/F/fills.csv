@@ -327,3 +327,4 @@ time,playbook,underlying,symbol,side,qty,filled_qty,avg_price,status,why
 2026-11-30 19:54:00,bull_put_spread,BX,BX261231P00116000,sell,5,0,,canceled,"open: sell 116 / buy 110 puts, 2026-12-31, credit 0.95 on width 6"
 2026-11-30 19:54:24,bull_put_spread,BX,BX261231P00110000,sell,5,0,,canceled,"unwind"
 2026-11-30 19:54:26,bull_put_spread,BX,BX261231P00110000,sell,5,5,1.35,filled,"unwind at market"
+2026-11-30 20:27:15,bull_put_spread,BX,BX270115P00105000,buy,3,0,,canceled,"open: sell 115 / buy 105 puts, 2027-01-15, credit 1.80 on width 10"
