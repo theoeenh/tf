@@ -10,7 +10,7 @@ From 9 Nov 2026 (user's go 2026-11-09; until then C traded the hourly ML system,
 - **ENPH** 57.98 shares, entry 21.49, stop 16.19, now 21.89 (+0.07R)
 - **FICO** 2.50 shares, entry 705.05, stop 626.38, now 707.19 (+0.02R)
 - **FMC** 220.61 shares, entry 4.11, stop 3.01, now 4.37 (+0.17R)
-- **TPL** 7.55 shares, entry 253.33, stop 223.70, now 267.52 (+0.30R)
+- **TPL** 7.57 shares, entry 252.76, stop 223.20, now 266.92 (+0.30R)
 
 ## New signals (bought at the next open)
 
