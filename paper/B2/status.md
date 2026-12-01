@@ -1,12 +1,12 @@
 # B – Trend + momentum (asset classes)
 
-Started 2026-10-26 with $95,110. Data through 2026-11-30. **Equity $90,125** (-5.24%).
+Started 2026-10-26 with $95,110. Data through 2026-12-01. **Equity $90,569** (-4.77%).
 
 From 26 Oct 2026 (user's go 2026-10-24; until then B traded the hourly ML system with a brake and caps, now in paper/B/): at each month's last close, rank 8 asset-class ETFs (SPY, EFA, EEM, TLT, IEF, GLD, DBC, VNQ) by 12-month return and hold the top 3, a third each, only those above their 10-month average (else SHY, the cash stand-in); bought at the next open, no stops. Market data only. Backtest 2007-2026: 8.7% a year, Sharpe 0.73, worst fall -17%, vs SPY 11.1%, 0.63, -55%: reports/2026-10-20-trend-momentum/. Starts with B's paper equity at the switch.
 
-## Holdings (bought at the next open)
+## Holdings
 
-- **SHY** (short Treasuries (cash)) 1108.82 shares, now 81.28
+- **SHY** (short Treasuries (cash)) 1117.07 shares, now 81.13, bought at 81.22 (-0.1%)
 
 ## Decision of 2026-11-30 (12-month return, 10-month average)
 
@@ -26,5 +26,7 @@ Next decision: the last close of the month; traded at the next open (opening auc
 
 ## Closed (monthly rebalances)
 
+- 2026-12-01 EFA: 303.55 shares, 103.69 → 101.09, $-786
+- 2026-12-01 DBC: 960.14 shares, 33.75 → 29.82, $-3,771
 - 2026-11-02 SPY: 41.59 shares, 762.25 → 759.45, $-116
 - 2026-11-02 EEM: 517.27 shares, 61.29 → 62.07, $+403

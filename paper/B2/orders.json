@@ -3,13 +3,12 @@
   "asset": "SHY",
   "ticker": "SHY",
   "strategy": "trend_momentum",
-  "qty": 1108.8219975700551,
+  "qty": 1117.0699505098924,
   "stop": null,
   "target": null,
-  "mark": 81.28,
-  "entry": 81.2,
+  "mark": 81.13,
+  "entry": 81.21959057378412,
   "r": 0.0,
-  "bar": "2026-11-30",
-  "pending": true
+  "bar": "2026-12-01"
  }
 ]
