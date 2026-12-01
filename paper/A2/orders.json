@@ -300,10 +300,36 @@
   "bar": "2026-11-30"
  },
  {
+  "asset": "DOCN",
+  "ticker": "DOCN",
+  "strategy": "insider_low_short",
+  "qty": 14.27153350385861,
+  "stop": 51.53753460471029,
+  "target": null,
+  "mark": 76.93,
+  "entry": 76.93,
+  "r": 0.0,
+  "pending": true,
+  "bar": "2026-11-30"
+ },
+ {
+  "asset": "HOOD",
+  "ticker": "HOOD",
+  "strategy": "insider_low_short",
+  "qty": 24.35648562522736,
+  "stop": 54.43144049800433,
+  "target": null,
+  "mark": 69.31,
+  "entry": 69.31,
+  "r": 0.0,
+  "pending": true,
+  "bar": "2026-11-30"
+ },
+ {
   "asset": "SPY",
   "ticker": "SPY",
   "strategy": "idle_cash_spy",
-  "qty": 23.055053068658843,
+  "qty": 19.253741750730065,
   "stop": null,
   "target": null,
   "mark": 732.92,
