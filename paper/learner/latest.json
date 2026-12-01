@@ -1,113 +1,113 @@
 {
- "date": "2026-11-30",
+ "date": "2026-12-01",
  "trained_on": 20000,
- "auc_recent": 0.58363015551048,
+ "auc_recent": 0.5840973630831643,
  "r_by_quintile": [
-  -0.186,
-  -0.112,
-  -0.213,
+  -0.195,
   -0.107,
-  -0.036
+  -0.216,
+  -0.117,
+  -0.029
  ],
  "importance": [
   [
    "is_opening_range",
-   0.0648
+   0.0636
   ],
   [
    "sleeve_trades",
-   0.0061
+   0.0046
+  ],
+  [
+   "adx",
+   0.0024
   ],
   [
    "strategy_recent_r",
-   0.0042
+   0.0023
   ],
   [
-   "vol_rank",
-   0.0017
+   "is_vwap_reversion",
+   0.0014
   ],
   [
-   "dist200",
-   0.0015
+   "days_to_fomc",
+   0.0013
   ],
   [
    "is_donchian_trend",
    0.0011
   ],
   [
-   "is_vwap_reversion",
+   "vol_rank",
    0.0011
+  ],
+  [
+   "days_to_earnings",
+   0.0009
   ],
   [
    "rsi14",
-   0.0011
-  ],
-  [
-   "days_to_fomc",
-   0.0005
-  ],
-  [
-   "weekday",
-   0.0004
+   0.0007
   ]
  ],
  "view": {
   "strategy": {
-   "donchian_trend": 0.282,
-   "opening_range": 0.436,
-   "rsi2_reversion": 0.283,
-   "squeeze_breakout": 0.284,
-   "vwap_reversion": 0.315
+   "donchian_trend": 0.278,
+   "opening_range": 0.437,
+   "rsi2_reversion": 0.278,
+   "squeeze_breakout": 0.28,
+   "vwap_reversion": 0.311
   },
   "asset_class": {
-   "crypto": 0.271,
-   "etf": 0.378,
-   "metal": 0.376,
-   "stock": 0.377
+   "crypto": 0.263,
+   "etf": 0.376,
+   "metal": 0.38,
+   "stock": 0.378
   },
   "hour": {
-   "0": 0.333,
-   "1": 0.31,
-   "2": 0.237,
-   "3": 0.258,
-   "4": 0.286,
-   "5": 0.29,
-   "6": 0.237,
-   "7": 0.313,
-   "8": 0.218,
-   "9": 0.272,
-   "10": 0.253,
-   "11": 0.255,
-   "12": 0.294,
-   "13": 0.264,
-   "14": 0.342,
-   "15": 0.29,
-   "16": 0.313,
-   "17": 0.4,
-   "18": 0.426,
-   "19": 0.417,
-   "20": 0.353,
-   "21": 0.318,
-   "22": 0.287,
-   "23": 0.256
+   "0": 0.336,
+   "1": 0.314,
+   "2": 0.224,
+   "3": 0.252,
+   "4": 0.284,
+   "5": 0.299,
+   "6": 0.233,
+   "7": 0.305,
+   "8": 0.217,
+   "9": 0.255,
+   "10": 0.24,
+   "11": 0.25,
+   "12": 0.26,
+   "13": 0.257,
+   "14": 0.338,
+   "15": 0.289,
+   "16": 0.309,
+   "17": 0.401,
+   "18": 0.428,
+   "19": 0.425,
+   "20": 0.347,
+   "21": 0.31,
+   "22": 0.291,
+   "23": 0.248
   }
  },
- "new_trades": 6,
+ "new_trades": 13,
  "new_trades_by_strategy": [
   {
+   "strategy": "donchian_trend",
+   "size": 3,
+   "mean": -1.154
+  },
+  {
+   "strategy": "opening_range",
+   "size": 5,
+   "mean": 0.286
+  },
+  {
    "strategy": "rsi2_reversion",
-   "size": 1,
-   "mean": -1.43
-  },
-  {
-   "strategy": "squeeze_breakout",
-   "size": 1,
-   "mean": -1.082
-  },
-  {
-   "strategy": "vwap_reversion",
-   "size": 4,
-   "mean": 0.004
+   "size": 5,
+   "mean": -1.125
   }
  ]
 }
