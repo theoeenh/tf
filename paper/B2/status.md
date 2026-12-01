@@ -6,7 +6,7 @@ From 26 Oct 2026 (user's go 2026-10-24; until then B traded the hourly ML system
 
 ## Holdings (bought at the next open)
 
-- **SHY** (short Treasuries (cash)) 1105.42 shares, now 81.53
+- **SHY** (short Treasuries (cash)) 1108.82 shares, now 81.28
 
 ## Decision of 2026-11-30 (12-month return, 10-month average)
 
