@@ -36,7 +36,8 @@ Early test of the finder's most active 13/14 candidate (`1591c2bcb6`, NOT gradua
 
 ## New signals (bought at the next open)
 
-None.
+- **DOCN** 14.94 shares around 76.93, stop 51.54
+- **HOOD** 25.50 shares around 69.31, stop 54.43
 
 ## Closed trades
 
