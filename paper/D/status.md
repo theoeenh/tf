@@ -13,7 +13,7 @@ Early test of the finder's most active 13/14 candidate (`1591c2bcb6`, NOT gradua
 - **BX** 31.23 shares, entry 120.02, stop 109.56, now 121.71 (+0.13R)
 - **CNH** 230.10 shares, entry 11.47, stop 10.65, now 12.42 (+0.56R)
 - **COHR** 5.59 shares, entry 229.86, stop 166.14, now 242.64 (+0.18R)
-- **CTVA** 193.49 shares, entry 9.26, stop 7.74, now 8.12 (-0.56R)
+- **CTVA** 194.73 shares, entry 9.20, stop 7.70, now 8.07 (-0.56R)
 - **ELV** 8.00 shares, entry 386.22, stop 349.64, now 390.34 (+0.09R)
 - **ETN** 7.04 shares, entry 337.80, stop 286.29, now 330.46 (-0.14R)
 - **FICO** 2.79 shares, entry 705.05, stop 626.38, now 707.19 (+0.02R)
