@@ -340,3 +340,6 @@ time,playbook,underlying,symbol,side,qty,filled_qty,avg_price,status,why
 2026-12-01 15:25:42,spy_put_spread,SPY,SPY270115P00675000,buy,1,1,4.47,filled,"open: sell 705 / buy 675 puts, 2027-01-15, credit 3.85 on width 30"
 2026-12-01 15:26:05,spy_put_spread,SPY,SPY270115P00705000,sell,1,0,,canceled,"open: sell 705 / buy 675 puts, 2027-01-15, credit 3.85 on width 30"
 2026-12-01 15:26:11,spy_put_spread,SPY,SPY270115P00675000,sell,1,1,4.42,filled,"unwind"
+2026-12-01 15:53:24,spy_put_spread,SPY,SPY270108P00680000,buy,1,1,3.5,filled,"open: sell 711 / buy 680 puts, 2027-01-08, credit 3.74 on width 31"
+2026-12-01 15:53:47,spy_put_spread,SPY,SPY270108P00711000,sell,1,0,,canceled,"open: sell 711 / buy 680 puts, 2027-01-08, credit 3.74 on width 31"
+2026-12-01 15:53:49,spy_put_spread,SPY,SPY270108P00680000,sell,1,1,3.43,filled,"unwind"
