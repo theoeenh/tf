@@ -164,6 +164,29 @@
    "desc": "sell 175 / buy 165 puts, 2027-01-15, credit 2.06 on width 10",
    "opened": "2026-11-24 17:23",
    "id": "bull_put_spread-COHR-2026-11-24"
+  },
+  {
+   "playbook": "bull_put_spread",
+   "underlying": "BX",
+   "source": "D",
+   "legs": [
+    {
+     "symbol": "BX270115P00110000",
+     "qty": 6,
+     "price": 2.35
+    },
+    {
+     "symbol": "BX270115P00115000",
+     "qty": -6,
+     "price": 3.3
+    }
+   ],
+   "expiry": "2027-01-15",
+   "cost": -569.9999999999995,
+   "max_loss": 2459.9999999999995,
+   "desc": "sell 115 / buy 110 puts, 2027-01-15, credit 0.90 on width 5",
+   "opened": "2026-12-01 15:25",
+   "id": "bull_put_spread-BX-2026-12-01"
   }
  ],
  "closed": [
