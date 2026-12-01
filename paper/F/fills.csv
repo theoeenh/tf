@@ -350,3 +350,4 @@ time,playbook,underlying,symbol,side,qty,filled_qty,avg_price,status,why
 2026-12-01 17:53:49,bull_put_spread,ETN,ETN270115P00260000,sell,1,0,,canceled,"close: half the credit earned (buy back $294 vs $610 received)"
 2026-12-01 18:24:21,bull_put_spread,ETN,ETN270115P00260000,sell,1,0,,canceled,"close: half the credit earned (buy back $288 vs $610 received)"
 2026-12-01 18:54:02,bull_put_spread,ETN,ETN270115P00260000,sell,1,0,,canceled,"close: half the credit earned (buy back $288 vs $610 received)"
+2026-12-01 19:24:23,bull_put_spread,ETN,ETN270115P00260000,sell,1,0,,canceled,"close: half the credit earned (buy back $288 vs $610 received)"
