@@ -1,16 +1,16 @@
 # F – Options
 
-Updated 2026-12-01 19:53 UTC. **Equity $93,064** (-6.94% since start). From 20 Oct: one SPY put spread a week (selling insurance on the S&P 500), plus calls and put spreads on account D's insider signals. Bearish playbooks paused (no tested bearish signal); positions opened before keep their own exit rules.
+Updated 2026-12-01 20:26 UTC. **Equity $92,857** (-7.14% since start). From 20 Oct: one SPY put spread a week (selling insurance on the S&P 500), plus calls and put spreads on account D's insider signals. Bearish playbooks paused (no tested bearish signal); positions opened before keep their own exit rules.
 
 Active playbooks: spy_put_spread, long_call, bull_put_spread; stock signals from account D.
 
 | playbook | open | closed | realised P&L | open P&L | wins / closed |
 |---|---|---|---|---|---|
-| long_call | 3 | 9 | $-3,048 | $+1,150 | 3 / 9 |
+| long_call | 3 | 9 | $-3,048 | $+931 | 3 / 9 |
 | long_put | 0 | 6 | $-1,046 | $+0 | 2 / 6 |
-| bull_put_spread | 3 | 13 | $-7,699 | $+199 | 3 / 13 |
+| bull_put_spread | 2 | 14 | $-7,369 | $-63 | 4 / 14 |
 | bear_call_spread | 0 | 6 | $-317 | $+0 | 4 / 6 |
-| spy_put_spread | 4 | 3 | $-1,031 | $+422 | 0 / 3 |
+| spy_put_spread | 4 | 3 | $-1,031 | $+433 | 0 / 3 |
 
 ## Open positions
 
@@ -18,7 +18,6 @@ Active playbooks: spy_put_spread, long_call, bull_put_spread; stock signals from
 - **spy_put_spread** SPY: sell 720 / buy 690 puts, 2026-12-24, credit 3.62 on width 30 (opened 2026-11-10 15:24, cost $-369, most it can lose $2,638)
 - **long_call** BKR: BKR Dec 18 2026 45 Call, delta +0.71 (opened 2026-11-10 16:24, cost $+2,520, most it can lose $2,556)
 - **spy_put_spread** SPY: sell 707 / buy 676 puts, 2026-12-31, credit 3.91 on width 31 (opened 2026-11-17 14:54, cost $-391, most it can lose $2,709)
-- **bull_put_spread** ETN: sell 290 / buy 260 puts, 2027-01-15, credit 5.92 on width 30 (opened 2026-11-20 16:24, cost $-610, most it can lose $2,408)
 - **long_call** FUN: FUN Jan 15 2027 10 Call, delta +0.69 (opened 2026-11-23 16:53, cost $+2,590, most it can lose $2,618)
 - **spy_put_spread** SPY: sell 679 / buy 649 puts, 2026-12-31, credit 3.96 on width 30 (opened 2026-11-24 15:23, cost $-424, most it can lose $2,604)
 - **bull_put_spread** COHR: sell 175 / buy 165 puts, 2027-01-15, credit 2.06 on width 10 (opened 2026-11-24 17:23, cost $-690, most it can lose $2,382)
@@ -27,23 +26,22 @@ Active playbooks: spy_put_spread, long_call, bull_put_spread; stock signals from
 
 ## Alpaca vs book
 
-Alpaca values the positions at $5,677; at the quotes' mid they are worth $6,454 (difference $-777).
+Alpaca values the positions at $5,360; at the quotes' mid they are worth $6,195 (difference $-835).
 
 | leg | Alpaca qty | Alpaca value | value at mid | check |
 |---|---|---|---|---|
-| AAPL261218C00335000 | 1 | $1,880 | $1,944 | ok |
-| BKR261218C00045000 | 6 | $2,640 | $2,832 | ok |
-| BX270115P00110000 | 6 | $1,068 | $1,128 | ok |
-| BX270115P00115000 | -6 | $-1,920 | $-1,881 | ok |
-| COHR270115P00165000 | 3 | $495 | $570 | ok |
-| COHR270115P00175000 | -3 | $-930 | $-819 | ok |
-| ETN270115P00260000 | 1 | $65 | $120 | ok |
-| FUN270115C00010000 | 14 | $3,500 | $3,675 | ok |
-| SPY261224P00690000 | 1 | $224 | $229 | ok |
-| SPY261224P00720000 | -1 | $-599 | $-604 | ok |
-| SPY261231P00649000 | 1 | $119 | $121 | ok |
-| SPY261231P00676000 | 1 | $213 | $217 | ok |
-| SPY261231P00679000 | -1 | $-232 | $-234 | ok |
-| SPY261231P00707000 | -1 | $-492 | $-492 | ok |
-| SPY270108P00680000 | 1 | $317 | $324 | ok |
-| SPY270108P00711000 | -1 | $-671 | $-676 | ok |
+| AAPL261218C00335000 | 1 | $1,835 | $1,908 | ok |
+| BKR261218C00045000 | 6 | $2,640 | $2,835 | ok |
+| BX270115P00110000 | 6 | $1,068 | $1,152 | ok |
+| BX270115P00115000 | -6 | $-1,980 | $-1,887 | ok |
+| COHR270115P00165000 | 3 | $495 | $562 | ok |
+| COHR270115P00175000 | -3 | $-870 | $-807 | ok |
+| FUN270115C00010000 | 14 | $3,290 | $3,535 | ok |
+| SPY261224P00690000 | 1 | $219 | $222 | ok |
+| SPY261224P00720000 | -1 | $-593 | $-582 | ok |
+| SPY261231P00649000 | 1 | $116 | $119 | ok |
+| SPY261231P00676000 | 1 | $209 | $208 | ok |
+| SPY261231P00679000 | -1 | $-227 | $-226 | ok |
+| SPY261231P00707000 | -1 | $-487 | $-480 | ok |
+| SPY270108P00680000 | 1 | $310 | $309 | ok |
+| SPY270108P00711000 | -1 | $-665 | $-672 | ok |
