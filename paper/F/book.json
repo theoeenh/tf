@@ -101,7 +101,10 @@
    "desc": "sell 290 / buy 260 puts, 2027-01-15, credit 5.92 on width 30",
    "opened": "2026-11-20 16:24",
    "id": "bull_put_spread-ETN-2026-11-20",
-   "partial": 0.0
+   "partial": -390.0,
+   "done_legs": [
+    "ETN270115P00290000"
+   ]
   },
   {
    "playbook": "long_call",
