@@ -187,6 +187,28 @@
    "desc": "sell 115 / buy 110 puts, 2027-01-15, credit 0.90 on width 5",
    "opened": "2026-12-01 15:25",
    "id": "bull_put_spread-BX-2026-12-01"
+  },
+  {
+   "playbook": "spy_put_spread",
+   "underlying": "SPY",
+   "legs": [
+    {
+     "symbol": "SPY270108P00680000",
+     "qty": 1,
+     "price": 3.53
+    },
+    {
+     "symbol": "SPY270108P00711000",
+     "qty": -1,
+     "price": 7.26
+    }
+   ],
+   "expiry": "2027-01-08",
+   "cost": -373.0,
+   "max_loss": 2732.0,
+   "desc": "sell 711 / buy 680 puts, 2027-01-08, credit 3.68 on width 31",
+   "opened": "2026-12-01 16:23",
+   "id": "spy_put_spread-SPY-2026-12-01"
   }
  ],
  "closed": [
