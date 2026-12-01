@@ -13,7 +13,7 @@ From 26 Oct 2026 (user's go 2026-10-24; until then A traded the hourly ML system
 - **BX** 29.82 shares, entry 120.02, stop 109.56, now 121.71 (+0.13R)
 - **CNH** 219.32 shares, entry 11.47, stop 10.65, now 12.42 (+0.56R)
 - **COHR** 5.34 shares, entry 229.86, stop 166.14, now 242.64 (+0.18R)
-- **CTVA** 184.43 shares, entry 9.26, stop 7.74, now 8.12 (-0.56R)
+- **CTVA** 185.61 shares, entry 9.20, stop 7.70, now 8.07 (-0.56R)
 - **ELV** 7.65 shares, entry 386.22, stop 349.64, now 390.34 (+0.09R)
 - **ETN** 6.73 shares, entry 337.80, stop 286.29, now 330.46 (-0.14R)
 - **FICO** 2.66 shares, entry 705.05, stop 626.38, now 707.19 (+0.02R)
