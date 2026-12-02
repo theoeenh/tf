@@ -1,16 +1,16 @@
 # F – Options
 
-Updated 2026-12-02 12:53 UTC. **Equity $92,104** (-7.90% since start). From 20 Oct: one SPY put spread a week (selling insurance on the S&P 500), plus calls and put spreads on account D's insider signals. Bearish playbooks paused (no tested bearish signal); positions opened before keep their own exit rules.
+Updated 2026-12-02 13:24 UTC. **Equity $92,111** (-7.89% since start). From 20 Oct: one SPY put spread a week (selling insurance on the S&P 500), plus calls and put spreads on account D's insider signals. Bearish playbooks paused (no tested bearish signal); positions opened before keep their own exit rules.
 
 Active playbooks: spy_put_spread, long_call, bull_put_spread; stock signals from account D.
 
 | playbook | open | closed | realised P&L | open P&L | wins / closed |
 |---|---|---|---|---|---|
-| long_call | 3 | 9 | $-3,048 | $+917 | 3 / 9 |
+| long_call | 3 | 9 | $-3,048 | $+892 | 3 / 9 |
 | long_put | 0 | 6 | $-1,046 | $+0 | 2 / 6 |
 | bull_put_spread | 2 | 14 | $-7,369 | $-498 | 4 / 14 |
 | bear_call_spread | 0 | 6 | $-317 | $+0 | 4 / 6 |
-| spy_put_spread | 4 | 3 | $-1,031 | $+402 | 0 / 3 |
+| spy_put_spread | 4 | 3 | $-1,031 | $+384 | 0 / 3 |
 
 ## Open positions
 
@@ -26,22 +26,22 @@ Active playbooks: spy_put_spread, long_call, bull_put_spread; stock signals from
 
 ## Alpaca vs book
 
-Alpaca values the positions at $4,808; at the quotes' mid they are worth $6,266 (difference $-1,458).
+Alpaca values the positions at $4,815; at the quotes' mid they are worth $6,235 (difference $-1,420).
 
 | leg | Alpaca qty | Alpaca value | value at mid | check |
 |---|---|---|---|---|
-| AAPL261218C00335000 | 1 | $1,920 | $2,137 | ok |
+| AAPL261218C00335000 | 1 | $1,920 | $2,099 | ok |
 | BKR261218C00045000 | 6 | $2,700 | $2,838 | ok |
 | BX270115P00110000 | 6 | $1,068 | $1,164 | ok |
 | BX270115P00115000 | -6 | $-2,190 | $-1,983 | ok |
 | COHR270115P00165000 | 3 | $525 | $660 | Alpaca's price far from the quotes |
 | COHR270115P00175000 | -3 | $-1,200 | $-855 | Alpaca's price far from the quotes |
 | FUN270115C00010000 | 14 | $3,150 | $3,374 | ok |
-| SPY261224P00690000 | 1 | $206 | $217 | ok |
-| SPY261224P00720000 | -1 | $-597 | $-574 | ok |
-| SPY261231P00649000 | 1 | $105 | $113 | ok |
-| SPY261231P00676000 | 1 | $199 | $209 | ok |
-| SPY261231P00679000 | -1 | $-230 | $-221 | ok |
-| SPY261231P00707000 | -1 | $-485 | $-472 | ok |
-| SPY270108P00680000 | 1 | $300 | $311 | ok |
-| SPY270108P00711000 | -1 | $-663 | $-654 | ok |
+| SPY261224P00690000 | 1 | $202 | $214 | ok |
+| SPY261224P00720000 | -1 | $-587 | $-568 | ok |
+| SPY261231P00649000 | 1 | $103 | $111 | ok |
+| SPY261231P00676000 | 1 | $193 | $198 | ok |
+| SPY261231P00679000 | -1 | $-225 | $-218 | ok |
+| SPY261231P00707000 | -1 | $-481 | $-466 | ok |
+| SPY270108P00680000 | 1 | $288 | $299 | ok |
+| SPY270108P00711000 | -1 | $-651 | $-632 | ok |
