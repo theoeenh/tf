@@ -186,6 +186,29 @@
    "desc": "sell 711 / buy 680 puts, 2027-01-08, credit 3.68 on width 31",
    "opened": "2026-12-01 16:23",
    "id": "spy_put_spread-SPY-2026-12-01"
+  },
+  {
+   "playbook": "bull_put_spread",
+   "underlying": "ETN",
+   "source": "D",
+   "legs": [
+    {
+     "symbol": "ETN270115P00310000",
+     "qty": 1,
+     "price": 6.0
+    },
+    {
+     "symbol": "ETN270115P00330000",
+     "qty": -1,
+     "price": 10.2
+    }
+   ],
+   "expiry": "2027-01-15",
+   "cost": -419.9999999999999,
+   "max_loss": 1600.0,
+   "desc": "sell 330 / buy 310 puts, 2027-01-15, credit 4.00 on width 20",
+   "opened": "2026-12-02 15:25",
+   "id": "bull_put_spread-ETN-2026-12-02"
   }
  ],
  "closed": [

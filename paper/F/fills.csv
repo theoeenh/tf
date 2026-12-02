@@ -358,3 +358,5 @@ time,playbook,underlying,symbol,side,qty,filled_qty,avg_price,status,why
 2026-12-01 20:26:11,bull_put_spread,DOCN,DOCN270115P00070000,sell,5,5,3.5,filled,"unwind at market"
 2026-12-01 20:53:59,bull_put_spread,ETN,ETN270115P00320000,buy,3,0,,canceled,"open: sell 330 / buy 320 puts, 2027-01-15, credit 1.77 on width 10"
 2026-12-02 14:54:58,bull_put_spread,HL,HL270115P00010000,buy,34,0,,canceled,"open: sell 11 / buy 10 puts, 2027-01-15, credit 0.19 on width 1"
+2026-12-02 15:25:20,bull_put_spread,ETN,ETN270115P00310000,buy,1,1,6,filled,"open: sell 330 / buy 310 puts, 2027-01-15, credit 4.00 on width 20"
+2026-12-02 15:25:22,bull_put_spread,ETN,ETN270115P00330000,sell,1,1,10.2,filled,"open: sell 330 / buy 310 puts, 2027-01-15, credit 4.00 on width 20"
