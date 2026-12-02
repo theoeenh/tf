@@ -46,5 +46,18 @@
   "entry": 252.75631499999997,
   "r": 0.47644307640918204,
   "bar": "2026-12-01"
+ },
+ {
+  "asset": "BANC",
+  "ticker": "BANC",
+  "strategy": "insider_underwater",
+  "qty": 262.4507982821845,
+  "stop": 14.97070096751336,
+  "target": null,
+  "mark": 16.32,
+  "entry": 16.32,
+  "r": 0.0,
+  "pending": true,
+  "bar": "2026-12-01"
  }
 ]

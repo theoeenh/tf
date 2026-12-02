@@ -14,4 +14,4 @@ From 9 Nov 2026 (user's go 2026-11-09; until then C traded the hourly ML system,
 
 ## New signals (bought at the next open)
 
-None.
+- **BANC** 262.45 shares around 16.32, stop 14.97
