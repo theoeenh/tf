@@ -34,5 +34,18 @@
   "entry": 24.005955,
   "r": -0.3042710113660535,
   "bar": "2026-12-02"
+ },
+ {
+  "asset": "IESC",
+  "ticker": "IESC",
+  "strategy": "insider_cluster",
+  "qty": 11.067552352428232,
+  "stop": 168.62879021144008,
+  "target": null,
+  "mark": 204.9,
+  "entry": 204.9,
+  "r": 0.0,
+  "pending": true,
+  "bar": "2026-12-02"
  }
 ]

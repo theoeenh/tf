@@ -13,4 +13,4 @@ Early test of the finder's best candidate (13/14 checks, NOT graduated: it fails
 
 ## New signals (bought at the next open)
 
-None.
+- **IESC** 11.07 shares around 204.90, stop 168.63
