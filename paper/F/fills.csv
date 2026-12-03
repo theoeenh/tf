@@ -360,3 +360,4 @@ time,playbook,underlying,symbol,side,qty,filled_qty,avg_price,status,why
 2026-12-02 14:54:58,bull_put_spread,HL,HL270115P00010000,buy,34,0,,canceled,"open: sell 11 / buy 10 puts, 2027-01-15, credit 0.19 on width 1"
 2026-12-02 15:25:20,bull_put_spread,ETN,ETN270115P00310000,buy,1,1,6,filled,"open: sell 330 / buy 310 puts, 2027-01-15, credit 4.00 on width 20"
 2026-12-02 15:25:22,bull_put_spread,ETN,ETN270115P00330000,sell,1,1,10.2,filled,"open: sell 330 / buy 310 puts, 2027-01-15, credit 4.00 on width 20"
+2026-12-03 14:54:01,spy_put_spread,SPY,SPY261224P00720000,buy,1,0,,canceled,"close: 21 days to expiry"

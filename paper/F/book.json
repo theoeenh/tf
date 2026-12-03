@@ -37,7 +37,8 @@
    "max_loss": 2638.0,
    "desc": "sell 720 / buy 690 puts, 2026-12-24, credit 3.62 on width 30",
    "opened": "2026-11-10 15:24",
-   "id": "spy_put_spread-SPY-2026-11-10"
+   "id": "spy_put_spread-SPY-2026-11-10",
+   "partial": 0.0
   },
   {
    "playbook": "long_call",
