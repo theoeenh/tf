@@ -14,7 +14,7 @@ From 26 Oct 2026 (user's go 2026-10-24; until then A traded the hourly ML system
 - **COHR** 5.34 shares, entry 229.86, stop 197.05, now 270.04 (+0.57R)
 - **CTVA** 185.61 shares, entry 9.20, stop 7.80, now 8.29 (-0.45R)
 - **DOCN** 14.27 shares, entry 78.98, stop 59.66, now 83.34 (+0.17R)
-- **ELV** 7.65 shares, entry 386.22, stop 350.72, now 387.47 (+0.03R)
+- **ELV** 7.68 shares, entry 384.51, stop 349.15, now 385.75 (+0.03R)
 - **ETN** 6.73 shares, entry 337.80, stop 306.13, now 356.01 (+0.34R)
 - **FICO** 2.66 shares, entry 705.05, stop 632.78, now 663.20 (-0.30R)
 - **FUN** 159.36 shares, entry 11.64, stop 9.61, now 11.81 (+0.07R)
@@ -31,8 +31,8 @@ From 26 Oct 2026 (user's go 2026-10-24; until then A traded the hourly ML system
 - **SYY** 55.95 shares, entry 75.11, stop 77.89, now 82.16 (+1.05R)
 - **TJX** 27.40 shares, entry 140.85, stop 134.14, now 137.53 (-0.26R)
 - **WMB** 50.56 shares, entry 65.86, stop 67.07, now 73.83 (+1.16R)
-- **WY** 209.95 shares, entry 21.03, stop 19.31, now 20.77 (-0.15R)
-- **SPY** (idle cash) 31.81 shares, now 739.18
+- **WY** 212.33 shares, entry 20.82, stop 19.11, now 20.56 (-0.15R)
+- **SPY** (idle cash) 31.80 shares, now 739.18
 
 ## New signals (bought at the next open)
 
@@ -56,7 +56,7 @@ None.
 - 2026-11-20 ECHO: -0.69R, $-263 (trail)
 - 2026-11-20 IBKR: -0.53R, $-200 (trail)
 - 2026-11-20 LSCC: -0.10R, $-40 (trail)
-- 2026-11-20 NTRS: -0.46R, $-175 (trail)
+- 2026-11-20 NTRS: -0.46R, $-174 (trail)
 - 2026-11-23 SHEN: -0.44R, $-165 (trail)
 - 2026-11-25 WCC: -0.74R, $-282 (trail)
 - 2026-12-03 LKFN: -1.00R, $-383 (trail)
