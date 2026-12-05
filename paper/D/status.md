@@ -36,7 +36,7 @@ Early test of the finder's most active 13/14 candidate (`1591c2bcb6`, NOT gradua
 
 ## New signals (bought at the next open)
 
-None.
+- **HSIC** 51.68 shares around 84.75, stop 77.41
 
 ## Closed trades
 

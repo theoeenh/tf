@@ -310,5 +310,18 @@
   "entry": 20.820404999999997,
   "r": -0.3438297133329561,
   "bar": "2026-12-04"
+ },
+ {
+  "asset": "HSIC",
+  "ticker": "HSIC",
+  "strategy": "insider_low_short",
+  "qty": 51.681715123275524,
+  "stop": 77.40993286305603,
+  "target": null,
+  "mark": 84.75,
+  "entry": 84.75,
+  "r": 0.0,
+  "pending": true,
+  "bar": "2026-12-04"
  }
 ]
