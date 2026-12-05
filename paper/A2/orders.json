@@ -300,10 +300,23 @@
   "bar": "2026-12-04"
  },
  {
+  "asset": "HSIC",
+  "ticker": "HSIC",
+  "strategy": "insider_low_short",
+  "qty": 49.43956517487111,
+  "stop": 77.40993286305941,
+  "target": null,
+  "mark": 84.75,
+  "entry": 84.75,
+  "r": 0.0,
+  "pending": true,
+  "bar": "2026-12-04"
+ },
+ {
   "asset": "SPY",
   "ticker": "SPY",
   "strategy": "idle_cash_spy",
-  "qty": 31.799048927425734,
+  "qty": 26.04418249987612,
   "stop": null,
   "target": null,
   "mark": 728.08,

@@ -32,11 +32,11 @@ From 26 Oct 2026 (user's go 2026-10-24; until then A traded the hourly ML system
 - **TJX** 27.40 shares, entry 140.85, stop 134.14, now 138.83 (-0.16R)
 - **WMB** 50.56 shares, entry 65.86, stop 67.16, now 73.10 (+1.05R)
 - **WY** 212.33 shares, entry 20.82, stop 19.11, now 20.21 (-0.34R)
-- **SPY** (idle cash) 31.80 shares, now 728.08
+- **SPY** (idle cash) 26.04 shares, now 728.08
 
 ## New signals (bought at the next open)
 
-None.
+- **HSIC** 49.44 shares around 84.75, stop 77.41
 
 ## Closed trades
 
