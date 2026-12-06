@@ -1,4 +1,4 @@
-# Strategy finder – 2026-12-05
+# Strategy finder – 2026-12-06
 
 **10057 strategies tried so far** (every attempt counts in the luck check, below). Hourly (live universe): search 2023-01-11 → 2024-12-31, validation 2025-01-01 → 2025-06-30. S&P 500 daily: search 2017-01-01 → 2022-12-31, validation 2023-01-01 → 2025-06-30. Both: vault from 2025-07-01 (sealed). 14 gates; only a candidate passing all of them may take the vault test, and each idea gets one (all the versions of a family, and any strategy whose weekly returns correlate 0.5 or more with a tested one).
 
@@ -199,3 +199,9 @@
 - search: beats random entries (avg R): 3158 of 10057
 - search: at least 100 signals: 2751 of 10057
 - search: positive edge (IC): 1497 of 10057
+
+## Vault tests (one per idea, final)
+
+- `1591c2bcb6` insider_low_short(buyers=1, max_rank=0.3) | stop_atr=3.0, rr=None, trail_atr=3.0, max_bars=60 | no trend filter | S&P 1500, daily: **PASS** (return +5.4%, avg R +0.05, IC +0.715, ICIR +0.93 vs +0.29 in the search) on 2026-12-06
+- `3ce4f83a88` insider_underwater(buyers=1, discount=0.29) | stop_atr=3.0, rr=None, trail_atr=3.0, max_bars=60 | no trend filter | S&P 1500, daily: **FAIL** (return -1.0%, avg R -0.03, IC +0.748, ICIR +0.61 vs +0.49 in the search) on 2026-12-06
+- `5aca4825d9` insider_cluster(buyers=3, days=90) | stop_atr=2.5, rr=None, max_bars=60 | no trend filter | sector Industrials, daily: **PASS** (return +9.4%, avg R +0.67, IC +2.644, ICIR +0.65 vs +0.41 in the search) on 2026-12-06

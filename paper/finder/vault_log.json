@@ -1,0 +1,41 @@
+{
+ "1591c2bcb6": {
+  "date": "2026-12-06",
+  "label": "insider_low_short(buyers=1, max_rank=0.3) | stop_atr=3.0, rr=None, trail_atr=3.0, max_bars=60 | no trend filter | S&P 1500, daily",
+  "family": "insider_low_short",
+  "result": "PASS",
+  "gates": 12,
+  "named_by_user": true,
+  "return": 0.05360481497492797,
+  "avg_r": 0.05241367478311828,
+  "ic": 0.7152240429527192,
+  "icir": 0.9315459867029454,
+  "search_icir": 0.29181798277182386
+ },
+ "3ce4f83a88": {
+  "date": "2026-12-06",
+  "label": "insider_underwater(buyers=1, discount=0.29) | stop_atr=3.0, rr=None, trail_atr=3.0, max_bars=60 | no trend filter | S&P 1500, daily",
+  "family": "insider_underwater",
+  "result": "FAIL",
+  "gates": 13,
+  "named_by_user": true,
+  "return": -0.009900076732026974,
+  "avg_r": -0.026305063393516136,
+  "ic": 0.7479973558289487,
+  "icir": 0.6056721525889447,
+  "search_icir": 0.4874120649378346
+ },
+ "5aca4825d9": {
+  "date": "2026-12-06",
+  "label": "insider_cluster(buyers=3, days=90) | stop_atr=2.5, rr=None, max_bars=60 | no trend filter | sector Industrials, daily",
+  "family": "insider_cluster",
+  "result": "PASS",
+  "gates": 12,
+  "named_by_user": true,
+  "return": 0.0936331054795363,
+  "avg_r": 0.6719358310015598,
+  "ic": 2.6441504995070257,
+  "icir": 0.6506373770108145,
+  "search_icir": 0.4090340061077472
+ }
+}
