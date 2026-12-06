@@ -1,0 +1,5 @@
+id,label,error,date
+f5d464fac4,"insider_ml(model=gbm, keep=0.7) | stop_atr=4.0, rr=None, max_bars=60 | no trend filter | sector Information Technology, daily",ValueError('backtest window has fewer than 2 bars'),2026-12-06
+72e73ae54f,"insider_ml(model=ridge, keep=0.98) | stop_atr=4.0, rr=None, max_bars=60 | no trend filter | sector Information Technology, daily",ValueError('backtest window has fewer than 2 bars'),2026-12-06
+ae18243fb7,"insider_ml(model=gbm, keep=0.7) | stop_atr=4.0, rr=None, max_bars=60 | no trend filter | sector Consumer Staples, daily",ValueError('backtest window has fewer than 2 bars'),2026-12-06
+ba51a901f1,"insider_ml(model=ridge, keep=0.98) | stop_atr=4.0, rr=None, max_bars=60 | no trend filter | sector Consumer Staples, daily",ValueError('backtest window has fewer than 2 bars'),2026-12-06

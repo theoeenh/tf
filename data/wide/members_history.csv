@@ -2081,7 +2081,8 @@ PATK,sp600,2018-09-01,,Consumer Discretionary
 PAY,sp400,2015-12-01,2018-09-01,Information Technology
 PAY,sp600,2018-09-01,2021-04-01,Information Technology
 PAYC,sp500,2020-02-01,2026-04-01,Industrials
-PAYC,sp600,2026-04-01,,Industrials
+PAYC,sp600,2026-04-01,2026-12-06,Industrials
+PAYC,sp400,2026-12-06,,Industrials
 PAYO,sp600,2022-11-01,,Financials
 PAYX,sp500,2015-12-01,,Industrials
 PB,sp400,2015-12-01,,Financials
@@ -2314,6 +2315,7 @@ RHP,sp600,2025-04-01,,Real Estate
 RHT,sp500,2015-12-01,2019-08-01,Information Technology
 RIG,sp500,2015-12-01,2017-08-01,Energy
 RIG,sp400,2017-08-01,2021-01-01,Energy
+RIG,sp400,2026-12-06,,Energy
 RILY,sp600,2021-05-01,2024-10-01,Financials
 RITM,sp600,2026-04-01,,Financials
 RJF,sp400,2015-12-01,2017-04-01,Financials
@@ -2489,7 +2491,7 @@ SMTC,sp600,2018-09-01,2019-10-01,Information Technology
 SMTC,sp400,2019-10-01,2023-01-01,Information Technology
 SMTC,sp600,2023-01-01,2026-08-01,Information Technology
 SMTC,sp400,2026-07-01,,Information Technology
-SN,sp400,2026-06-01,,Consumer Discretionary
+SN,sp400,2026-06-01,2026-12-06,Consumer Discretionary
 SNA,sp500,2015-12-01,,Industrials
 SNBR,sp600,2018-09-01,2023-12-01,Consumer Discretionary
 SNCY,sp600,2022-08-01,2026-06-01,Industrials
@@ -2612,7 +2614,7 @@ TBBK,sp600,2021-06-01,,Financials
 TBI,sp600,2018-09-01,2024-04-01,Industrials
 TBK,sp600,2021-04-01,2023-09-01,Financials
 TCB,sp400,2015-12-01,2017-10-01,Financials
-TCBI,sp400,2017-04-01,,Financials
+TCBI,sp400,2017-04-01,2026-12-06,Financials
 TCF,sp400,2017-10-01,2019-10-01,Financials
 TCF,sp600,2019-10-01,2021-04-01,Financials
 TCF,sp400,2021-01-01,2021-07-01,Financials
@@ -2749,6 +2751,7 @@ TWNK,sp600,2022-02-01,2023-12-01,Consumer Staples
 TWO,sp600,2021-07-01,2026-08-01,Financials
 TWTR,sp500,2018-07-01,2022-11-01,Communication Services
 TWX,sp500,2015-12-01,2018-07-01,Consumer Discretionary
+TXCP[35],sp400,2026-12-06,,Financials
 TXN,sp500,2015-12-01,,Information Technology
 TXNM,sp400,2025-02-01,,Utilities
 TXRH,sp400,2016-12-01,,Consumer Discretionary
@@ -2831,7 +2834,7 @@ VAC,sp600,2026-01-01,,Consumer Discretionary
 VAL,sp400,2015-12-01,2017-07-01,Energy
 VAL,sp400,2019-08-01,2019-11-01,Energy
 VAL,sp600,2019-11-01,2021-04-01,Energy
-VAL,sp400,2023-04-01,,Energy
+VAL,sp400,2023-04-01,2026-12-06,Energy
 VAR,sp500,2015-12-01,2021-05-01,Health Care
 VBTX,sp600,2021-04-01,2025-11-01,Financials
 VC,sp400,2018-08-01,,Consumer Discretionary

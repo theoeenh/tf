@@ -1024,7 +1024,7 @@ PANW,Information Technology,sp500
 PARR,Energy,sp600
 PATH,Information Technology,sp400
 PATK,Consumer Discretionary,sp600
-PAYC,Industrials,sp600
+PAYC,Industrials,sp400
 PAYO,Financials,sp600
 PAYX,Industrials,sp500
 PB,Financials,sp400
@@ -1143,6 +1143,7 @@ RGLD,Materials,sp400
 RH,Consumer Discretionary,sp400
 RHI,Industrials,sp600
 RHP,Real Estate,sp600
+RIG,Energy,sp400
 RITM,Financials,sp600
 RJF,Financials,sp500
 RL,Consumer Discretionary,sp500
@@ -1230,7 +1231,6 @@ SMG,Materials,sp400
 SMP,Consumer Discretionary,sp600
 SMPL,Consumer Staples,sp600
 SMTC,Information Technology,sp400
-SN,Consumer Discretionary,sp400
 SNA,Industrials,sp500
 SNDK,Information Technology,sp500
 SNDR,Industrials,sp600
@@ -1282,7 +1282,6 @@ SYY,Consumer Staples,sp500
 T,Communication Services,sp500
 TALO,Energy,sp600
 TBBK,Financials,sp600
-TCBI,Financials,sp400
 TDC,Information Technology,sp600
 TDG,Industrials,sp500
 TDS,Communication Services,sp600
@@ -1340,6 +1339,7 @@ TTEK,Industrials,sp400
 TTMI,Information Technology,sp400
 TTWO,Communication Services,sp500
 TWLO,Information Technology,sp500
+TXCP[35],Financials,sp400
 TXN,Information Technology,sp500
 TXNM,Utilities,sp400
 TXRH,Consumer Discretionary,sp400
@@ -1383,7 +1383,6 @@ UTL,Utilities,sp600
 UVV,Consumer Staples,sp600
 V,Financials,sp500
 VAC,Consumer Discretionary,sp600
-VAL,Energy,sp400
 VC,Consumer Discretionary,sp400
 VCEL,Health Care,sp600
 VCTR,Financials,sp600
