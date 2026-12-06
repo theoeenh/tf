@@ -53,7 +53,7 @@ account meets the criteria above. Then small, with the repository made private f
 
 - **2026-12-06, bug fix (accounts A, C, D could not run):** the nightly update of today's index lists read a
   footnote marker as part of a new S&P 400 ticker ("TXCP[35]"). From 12:50 UTC Alpaca refused every daily-bars
-  request that held it, so the runs of A, C and D stopped before trading (3 runs each, 9 phone alerts; their
+  request that held it, so the runs of A, C and D stopped before trading (4 runs each, 12 phone alerts; their
   stops stayed at Alpaca; no session, nothing missed). Fixed, tests first: the list keeps only real tickers
   (wide._members_table), the two member files corrected, and a symbol Alpaca does not know is now left out of
   the bars with a warning instead of stopping the whole download (wide._bars). Regression check: the replays
