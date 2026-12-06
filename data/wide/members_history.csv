@@ -2751,7 +2751,7 @@ TWNK,sp600,2022-02-01,2023-12-01,Consumer Staples
 TWO,sp600,2021-07-01,2026-08-01,Financials
 TWTR,sp500,2018-07-01,2022-11-01,Communication Services
 TWX,sp500,2015-12-01,2018-07-01,Consumer Discretionary
-TXCP[35],sp400,2026-12-06,,Financials
+TXCP,sp400,2026-12-06,,Financials
 TXN,sp500,2015-12-01,,Information Technology
 TXNM,sp400,2025-02-01,,Utilities
 TXRH,sp400,2016-12-01,,Consumer Discretionary

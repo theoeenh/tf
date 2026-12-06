@@ -51,6 +51,13 @@ account meets the criteria above. Then small, with the repository made private f
 
 ## Changes agreed during the freeze
 
+- **2026-12-06, bug fix (accounts A, C, D could not run):** the nightly update of today's index lists read a
+  footnote marker as part of a new S&P 400 ticker ("TXCP[35]"). From 12:50 UTC Alpaca refused every daily-bars
+  request that held it, so the runs of A, C and D stopped before trading (3 runs each, 9 phone alerts; their
+  stops stayed at Alpaca; no session, nothing missed). Fixed, tests first: the list keeps only real tickers
+  (wide._members_table), the two member files corrected, and a symbol Alpaca does not know is now left out of
+  the bars with a warning instead of stopping the whole download (wide._bars). Regression check: the replays
+  of A, C and D give the same plans as their last runs before the fault.
 - **2026-12-06, the end of the freeze (user's go: "Write the review. I agree on all changes. Make also a full
   check up of the code ... For the vault test ... it's the good time to run it on the three strategy even if
   they didn't pass the 14 test"):** the review is paper/research/2026-12-06-review.md.

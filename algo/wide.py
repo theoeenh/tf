@@ -26,6 +26,7 @@ import io
 import json
 import logging
 import os
+import re
 import time
 import urllib.request
 import zipfile
@@ -77,8 +78,12 @@ INDEXES = ("500", "400", "600")  # large, mid and small companies (S&P 1500)
 def _members_table(index: str) -> pd.DataFrame:
     html = _get(f"https://en.wikipedia.org/wiki/List_of_S%26P_{index}_companies").decode()
     t = next(t for t in pd.read_html(io.StringIO(html)) if {"Symbol", "GICS Sector"} <= set(t.columns) and len(t) > 300)
-    return pd.DataFrame({"symbol": t["Symbol"].astype(str).str.replace(".", "-", regex=False),
-                         "sector": t["GICS Sector"], "index": f"sp{index}"})
+    # a footnote marker on a ticker ("TXCP[35]", 2026-12-06) is not part of it; anything that is still not a
+    # ticker afterwards is left out (wide_pit.parse_members does the same for the history)
+    sym = (t["Symbol"].astype(str).str.replace(r"\[.*?\]", "", regex=True).str.strip().str.upper()
+           .str.replace(".", "-", regex=False))
+    ok = sym.str.fullmatch(r"[A-Z]{1,5}(-[A-Z]{1,2})?")
+    return pd.DataFrame({"symbol": sym[ok], "sector": t["GICS Sector"][ok], "index": f"sp{index}"})
 
 
 def _table() -> pd.DataFrame:
@@ -128,15 +133,29 @@ def segment(name: str):
 # ------------------------------------------------------------------ daily bars
 
 def _bars(symbols: list[str], start: str) -> pd.DataFrame:
-    from .alpaca import get_data
+    """Daily bars of `symbols` (up to 50). A symbol Alpaca does not know ("invalid symbol: X", 400) is left
+    out with a warning and the others are asked again: one bad ticker must not stop the download, and with
+    it every account's run (2026-12-06: "TXCP[35]" from the member list stopped A, C and D for three runs)."""
+    from . import alpaca
 
     end = (pd.Timestamp.now(tz="UTC") - pd.Timedelta(minutes=20)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    symbols = list(symbols)
     rows, token = [], None
-    while True:
+    while symbols:
         q = {"symbols": ",".join(s.replace("-", ".") for s in symbols), "timeframe": "1Day",
              "start": f"{start}T00:00:00Z", "end": end, "limit": 10000, "feed": "sip", "adjustment": "all",
              **({"page_token": token} if token else {})}
-        d = get_data("/v2/stocks/bars", q)
+        try:
+            d = alpaca.get_data("/v2/stocks/bars", q)
+        except alpaca.AlpacaError as e:
+            bad = re.search(r"invalid symbol: ([^\s\"'}]+)", str(e))
+            name = bad.group(1).replace(".", "-") if bad else None
+            if " 400:" not in str(e) or name not in symbols:
+                raise
+            log.warning("Alpaca does not know %s: left out of the daily bars", name)
+            symbols.remove(name)
+            rows, token = [], None  # asked again from the first page, without it
+            continue
         for sym, bars in (d.get("bars") or {}).items():
             rows += [{"symbol": sym.replace(".", "-"), **b} for b in bars]
         token = d.get("next_page_token")

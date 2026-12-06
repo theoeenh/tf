@@ -177,3 +177,41 @@ def test_roll_gives_a_reclassified_member_its_new_sector(table):
     assert h.loc[("AAA", "sp500"), "sector"] == "Utilities"
     assert h.loc[("LATE", "sp400"), "sector"] == "Energy"     # no sector on today's list: keep the known one
     assert h.loc[("LATE", "sp600"), "sector"] == "Energy" and h.loc[("GONE", "sp500"), "sector"] == "Financials"
+
+
+def test_a_footnote_on_a_ticker_in_todays_list_is_removed(monkeypatch):
+    """2026-12-06: the S&P 400 page had a footnote marker on a new member ("TXCP[35]"); the list saved it
+    as the ticker, Alpaca refused the whole bars request with it, and A, C and D could not trade."""
+    from algo import wide
+
+    rows = "".join(f"<tr><td>{s}</td><td>Financials</td></tr>" for s in
+                   ["TXCP[35]", "BRK.B", " AAPL ", "N/A"] + [f"Z{i:03d}" for i in range(400)])
+    html = f"<table><tr><th>Symbol</th><th>GICS Sector</th></tr>{rows}</table>"
+    monkeypatch.setattr(wide, "_get", lambda url: html.encode())
+    syms = wide._members_table("400")["symbol"].tolist()
+    assert "TXCP" in syms and "BRK-B" in syms and "AAPL" in syms
+    assert not any("[" in s or " " in s for s in syms) and "N/A" not in syms
+
+
+def test_a_symbol_alpaca_refuses_is_left_out_of_the_bars_not_the_whole_batch(monkeypatch):
+    """One symbol Alpaca does not know must not stop the download of the other 49 (and the account)."""
+    import json as _json
+
+    from algo import alpaca, wide
+
+    asked = []
+
+    def get_data(path, q):
+        syms = q["symbols"].split(",")
+        asked.append(syms)
+        if "BAD[1]" in syms:
+            raise alpaca.AlpacaError(f"GET {path} -> 400: " + _json.dumps({"message": "invalid symbol: BAD[1]"}))
+        return {"bars": {s: [{"t": "2026-12-04T05:00:00Z", "o": 1, "h": 1, "l": 1, "c": 1, "v": 10}] for s in syms}}
+
+    monkeypatch.setattr(alpaca, "get_data", get_data)
+    df = wide._bars(["AAA", "BAD[1]", "BBB"], "2026-12-01")
+    assert sorted(df["symbol"].unique()) == ["AAA", "BBB"] and asked[-1] == ["AAA", "BBB"]
+    monkeypatch.setattr(alpaca, "get_data", lambda path, q: (_ for _ in ()).throw(
+        alpaca.AlpacaError(f"GET {path} -> 403: forbidden")))
+    with pytest.raises(alpaca.AlpacaError):  # any other refusal still fails the run (and alerts)
+        wide._bars(["AAA"], "2026-12-01")
