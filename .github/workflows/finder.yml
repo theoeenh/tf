@@ -3,8 +3,8 @@
 # Every attempt is written to paper/finder/registry.csv, with its weekly returns in paper/finder/returns/
 # (the luck check counts every attempt: algo/luck.py). The S&P 1500 research uses the members of each day
 # (algo/wide_pit.py; data/wide/members_history.csv is brought up to date here every night).
-# The vault period stays sealed: only `python -m algo.finder vault <id>`, run by hand once per
-# candidate that passed every gate, ever loads it.
+# The vault period stays sealed: only the vault step below loads it, once per idea, for a strategy that
+# passed every gate or that the user named in paper/finder/vault_go.json (algo.finder.promote).
 name: finder
 
 on:

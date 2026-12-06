@@ -1,0 +1,5 @@
+{
+ "1591c2bcb6": {"go": "2026-12-06", "why": "the rule accounts A and D trade (insider_low_short, 12/14 checks)"},
+ "3ce4f83a88": {"go": "2026-12-06", "why": "the rule account C trades (insider_underwater, 13/14 checks)"},
+ "5aca4825d9": {"go": "2026-12-06", "why": "the rule account E trades (insider_cluster, Industrials, 12/14 checks)"}
+}

@@ -477,7 +477,10 @@ def test_insider_recent_skips_days_missing_from_the_sec_listing(tmp_path, monkey
     monkeypatch.setattr(wide, "WIDE_DIR", tmp_path)
     monkeypatch.setattr(wide, "_bulk_end", lambda: pd.Timestamp("2026-06-30"))
     monkeypatch.setattr(insider, "cik", lambda t: 1)
+    # its own company list, not the SEC download in data/insider/ (absent on a fresh checkout)
+    monkeypatch.setattr(insider, "INSIDER_DIR", tmp_path / "insider")
     (insider.INSIDER_DIR).mkdir(parents=True, exist_ok=True)
+    (insider.INSIDER_DIR / "company_tickers.json").write_text(_json.dumps({"0": {"cik_str": 1, "ticker": "AAA"}}))
     asked = []
 
     def sec(url):
@@ -512,6 +515,58 @@ def test_a_strategy_passing_every_gate_alerts_the_phone_before_its_vault_test(mo
     F.promote()
     assert sent[0] == f"finder: a strategy passed all {len(F.GATES)} checks" and order[:2] == ["alert", "vault"]
     assert len(sent) == 2  # only the 14/14 one: its alert, then its vault result
+
+
+def test_the_users_go_sends_a_named_strategy_below_14_checks_to_its_one_vault_test(monkeypatch, tmp_path):
+    from algo import finder as F, forward, notify
+
+    reg = pd.DataFrame({"id": ["a1", "c1", "x1"], "label": ["A's rule", "C's rule", "other"],
+                        "family": ["fam_a", "fam_c", "fam_x"], "gates_passed": [len(F.GATES) - 1] * 3})
+    (tmp_path / "vault_go.json").write_text(json.dumps(
+        {"a1": {"go": "2026-12-06", "why": "the rule account A trades"},
+         "c1": {"go": "2026-12-06", "why": "the rule account C trades"}}))
+    monkeypatch.setattr(F, "OUT", tmp_path)
+    monkeypatch.setattr(F, "registry", lambda: reg)
+    monkeypatch.setattr(F, "score", lambda r: r)
+    monkeypatch.setattr(F, "same_idea", lambda *a: "a1")  # even if they move together: each was named
+    sent, tested, started = [], [], []
+    monkeypatch.setattr(notify, "send", lambda title, *a, **k: sent.append(title) or True)
+    monkeypatch.setattr(F, "vault", lambda i, approved=False: tested.append((i, approved)) or {
+        "result": "PASS", "return": 0.1, "avg_r": 0.2, "icir": 0.5, "search_icir": 0.6})
+    monkeypatch.setattr(forward, "start", lambda i: started.append(i))
+    out = F.promote()
+    assert sorted(tested) == [("a1", True), ("c1", True)]  # x1 (not named, 13/14) stays out
+    assert not any("passed all" in s for s in sent)        # they did not pass the 14 checks: no such alert
+    assert len(sent) == 2 and not started                  # one result alert each; they already trade live
+    assert {o["id"] for o in out} == {"a1", "c1"}
+
+
+def test_a_named_strategy_already_tested_is_not_tested_again(monkeypatch, tmp_path):
+    from algo import finder as F, notify
+
+    reg = pd.DataFrame({"id": ["a1"], "label": ["A's rule"], "family": ["fam_a"], "gates_passed": [len(F.GATES) - 1]})
+    (tmp_path / "vault_go.json").write_text(json.dumps({"a1": {"go": "2026-12-06"}}))
+    (tmp_path / "vault_log.json").write_text(json.dumps({"a1": {"date": "2026-12-06", "result": "FAIL"}}))
+    monkeypatch.setattr(F, "OUT", tmp_path)
+    monkeypatch.setattr(F, "registry", lambda: reg)
+    monkeypatch.setattr(F, "score", lambda r: r)
+    monkeypatch.setattr(notify, "send", lambda *a, **k: True)
+    monkeypatch.setattr(F, "vault", lambda *a, **k: (_ for _ in ()).throw(AssertionError("tested twice")))
+    assert F.promote() == []
+
+
+def test_the_vault_refuses_a_strategy_below_14_checks_without_the_users_go(monkeypatch, tmp_path):
+    from algo import finder as F
+
+    reg = pd.DataFrame({"id": ["a1"], "label": ["A's rule"], "family": ["fam_a"],
+                        "gates_passed": [len(F.GATES) - 1], "failed": ["luck"]})
+    monkeypatch.setattr(F, "OUT", tmp_path)
+    monkeypatch.setattr(F, "registry", lambda: reg)
+    monkeypatch.setattr(F, "score", lambda r: r)
+    with pytest.raises(SystemExit, match="does not go to the vault"):
+        F.vault("a1")
+    with pytest.raises(SystemExit, match="does not go to the vault"):
+        F.vault("a1", approved=True)  # approved only counts when the id is in vault_go.json
 
 
 def test_insider_fresh_counts_only_first_buys_in_the_gap_and_known_filings(monkeypatch):

@@ -838,18 +838,29 @@ def same_idea(cid: str, reg: pd.DataFrame, used: dict) -> str | None:
     return None
 
 
-def vault(cid: str) -> dict:
+def vault_go() -> dict:
+    """Strategies the user named for their one vault test although they did not pass every gate
+    (paper/finder/vault_go.json, id -> {"go": date, "why": ...}). 2026-12-06: the three rules the
+    accounts trade (A/D, C, E), all at 13 of 14 checks (they fail only the luck check)."""
+    p = OUT / "vault_go.json"
+    return json.loads(p.read_text()) if p.exists() else {}
+
+
+def vault(cid: str, approved: bool = False) -> dict:
+    """The one vault test of `cid` (see same_idea). `approved`: the user named it in vault_go.json,
+    so it goes to the vault without passing every gate, and other named ones do not block it."""
     reg = score(registry())
     row = reg[reg["id"] == cid]
     if row.empty:
         raise SystemExit(f"{cid} is not in the registry")
-    if row.iloc[0]["gates_passed"] < len(GATES):
+    named = approved and cid in vault_go()
+    if row.iloc[0]["gates_passed"] < len(GATES) and not named:
         raise SystemExit(f"{cid} failed gates ({row.iloc[0]['failed']}): it does not go to the vault")
     log_path = OUT / "vault_log.json"
     used = json.loads(log_path.read_text()) if log_path.exists() else {}
     if cid in used:
         raise SystemExit(f"{cid} already had its vault test on {used[cid]['date']}: {used[cid]['result']}")
-    twin = same_idea(cid, reg, used)
+    twin = None if named else same_idea(cid, reg, used)
     if twin:
         raise SystemExit(f"{cid} is the same idea as {twin} ({used[twin]['label']}), which took the idea's one "
                          f"vault test on {used[twin]['date']}: {used[twin]['result']}")
@@ -867,7 +878,8 @@ def vault(cid: str) -> dict:
     ok = (st["return"] > 0 and st["avg_r"] > np.nanmean([r["avg_r"] for r in rnd]) and ic.mean() > 0
           and np.nan_to_num(icir, nan=-9) >= 0.5 * s_icir)
     used[cid] = {"date": str(pd.Timestamp.now().date()), "label": c.label(), "family": c.family,
-                 "result": "PASS" if ok else "FAIL",
+                 "result": "PASS" if ok else "FAIL", "gates": int(row.iloc[0]["gates_passed"]),
+                 "named_by_user": named,
                  "return": st["return"], "avg_r": st["avg_r"], "ic": float(ic.mean()), "icir": icir,
                  "search_icir": s_icir}
     log_path.write_text(json.dumps(used, indent=1, default=float))
@@ -1020,6 +1032,19 @@ def promote() -> list[dict]:
             notify.send("finder: a strategy passed the vault, paper trading starts", msg, "tada", "high")
         else:
             notify.send("finder: a strategy failed its vault test", msg, "x", "default")
+    # the rules the user named (vault_go.json): one test each, even below 14 checks and even if they
+    # move together (each was named). No forward paper trading: they already trade in an account.
+    for cid, go in vault_go().items():
+        if cid in used or not (reg["id"] == cid).any():
+            continue
+        res = vault(cid, approved=True)
+        label = reg.loc[reg["id"] == cid, "label"].iloc[0]
+        used[cid] = {"label": label} | res
+        out.append(res | {"id": cid})
+        notify.send(f"finder: vault test of {go.get('why', cid)} (your go {go.get('go', '')}): {res['result']}",
+                    f"{label}: vault (data from {VAULT_START}, never seen) return {res['return']:+.1%}, "
+                    f"avg {res['avg_r']:+.2f}R, ICIR {res['icir']:+.2f} vs {res['search_icir']:+.2f} in the search.",
+                    "test_tube", "high")
     return out
 
 
