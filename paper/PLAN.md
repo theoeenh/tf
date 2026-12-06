@@ -66,7 +66,9 @@ account meets the criteria above. Then small, with the repository made private f
   - **Vault test of the three rules the accounts trade** (paper/finder/vault_go.json: `1591c2bcb6` A/D,
     `3ce4f83a88` C, `5aca4825d9` E), although none passed all 14 checks: their one test each, in the nightly
     finder job (started by hand on 6 December); no forward paper trading (they already trade). Their families
-    are then closed to the vault.
+    are then closed to the vault. **Results (6 Dec): A/D's rule PASS (+5.4% in 17 months, +0.05R a trade), E's
+    PASS (+9.4%, +0.67R), C's FAIL (-1.0%, -0.03R)**; SPY +17.8% over the same months. C's rule is up for
+    replacement at the January verdict (or earlier with the user's go).
   - From now on: bug fixes still need a test first and a check that the accounts' decisions do not change unless
     that is the fix; any other change to a live account needs the user's go.
 
