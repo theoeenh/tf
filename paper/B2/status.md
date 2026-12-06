@@ -22,7 +22,7 @@ From 26 Oct 2026 (user's go 2026-10-24; until then B traded the hourly ML system
 | GLD | gold | -14.4% | no | 0% |
 | SHY | short Treasuries (cash) | | | 100% |
 
-Next decision: the last close of the month; traded at the next open (opening auction).
+Next decision: the last close of the month; sales at the next open, buys 15 minutes after it.
 
 ## Closed (monthly rebalances)
 
