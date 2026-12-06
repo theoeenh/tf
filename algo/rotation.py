@@ -150,7 +150,7 @@ def write_status(cfg: dict, book: dict, close: pd.DataFrame, equity: float, orde
             lines.append(f"| {a} | {NAMES[a]} | {mom12[a]:+.1%} | {'yes' if m.iloc[-1][a] > sma10[a] else 'no'} "
                          f"| {w.get(a, 0):.0%} |")
         lines.append(f"| {CASH} | {NAMES[CASH]} | | | {w.get(CASH, 0):.0%} |")
-    lines += ["", "Next decision: the last close of the month; traded at the next open (opening auction)."]
+    lines += ["", "Next decision: the last close of the month; sales at the next open, buys 15 minutes after it."]
     if book["trades"]:
         lines += ["", "## Closed (monthly rebalances)", ""] + [
             f"- {t['exit_date']} {t['asset']}: {t['qty']:.2f} shares, {t['entry']:.2f} → {t['exit']:.2f}, ${t['pnl']:+,.0f}"

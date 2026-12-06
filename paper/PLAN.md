@@ -2,6 +2,10 @@
 
 Agreed with the user on 2026-10-11, after the first live week.
 
+**The freeze ended on 6 December 2026** (review: paper/research/2026-12-06-review.md). A, C and E keep their
+rules until the verdict in early January 2027; what changed on 7 December is in the first entry of "Changes
+agreed during the freeze" below.
+
 ## Freeze
 
 The live accounts A, B, C, D, E and F keep their rules for 8 weeks (changes the user agreed since: below). Allowed: bug fixes (a test first, and a
@@ -46,6 +50,25 @@ Only after a strategy has passed all 14 checks, its vault test and 6 weeks of fo
 account meets the criteria above. Then small, with the repository made private first.
 
 ## Changes agreed during the freeze
+
+- **2026-12-06, the end of the freeze (user's go: "Write the review. I agree on all changes. Make also a full
+  check up of the code ... For the vault test ... it's the good time to run it on the three strategy even if
+  they didn't pass the 14 test"):** the review is paper/research/2026-12-06-review.md.
+  - **A, C and E keep their rules until the verdict in early January 2027** (the success criteria below; 8
+    weeks gave A 21 closed trades, C and E none, far from the ~100 needed).
+  - **D becomes a timing test from Monday 7 December:** the same rule as A, its buys at the open (config
+    "buy_after_open_min": 0), A's 15 minutes after it. Same stocks and days, so the two timings are compared
+    trade by trade. No other finder strategy was worth D's slot (the review, section 3). Every other account
+    keeps buying 15 minutes after the open.
+  - **The finder adds new strategy families again** (the evening routine), as its search had run dry; versions
+    that can never run are recorded (paper/finder/unrunnable.csv) and no longer offered.
+  - **F is judged on profit against SPY from 7 December** (its SPY put-spread playbook runs since 20 October).
+  - **Vault test of the three rules the accounts trade** (paper/finder/vault_go.json: `1591c2bcb6` A/D,
+    `3ce4f83a88` C, `5aca4825d9` E), although none passed all 14 checks: their one test each, in the nightly
+    finder job (started by hand on 6 December); no forward paper trading (they already trade). Their families
+    are then closed to the vault.
+  - From now on: bug fixes still need a test first and a check that the accounts' decisions do not change unless
+    that is the fix; any other change to a live account needs the user's go.
 
 - **2026-11-14 (user's go on five open points: "1. Yes / 2. Agree / 3. Change the rule per idea / 4. Fix it /
   5. fix it and make it useful for some account. Review the whole code and trading strategy, if things can
