@@ -108,7 +108,7 @@ jobs:
           - account: C
             folder: C2
             update: python -m algo.runner update --no-fetch  # filings: workflow insider-backfill
-          # D: early test of the most active 13/14 candidate, insider + low short selling (daily runner)
+          # D: A's rule (insider + low short selling) with its buys at the open, A's at 9:50: a timing test (from 7 Dec 2026)
           - account: D
             folder: D
             update: python -m algo.runner update --no-fetch  # filings + FINRA: workflow insider-backfill

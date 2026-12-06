@@ -319,10 +319,23 @@ def at_the_open(orders: list[dict]) -> list[dict]:
 BUY_AFTER_OPEN_MIN = 15
 
 
+def buy_wait_minutes() -> int:
+    """This account's wait: config "buy_after_open_min", else BUY_AFTER_OPEN_MIN. From 2026-12-06 (user's go)
+    account D, which trades A's rule, buys at the open (0) while A buys at 9:50: the two timings compared
+    trade by trade on the same stocks and days."""
+    try:
+        cfg = json.loads((PAPER_DIR / "config.json").read_text())
+    except (OSError, ValueError):
+        return BUY_AFTER_OPEN_MIN
+    return int(cfg.get("buy_after_open_min", BUY_AFTER_OPEN_MIN))
+
+
 def buys_wait(clock: dict | None) -> bool:
-    """Do stock buys wait for later? Yes while the market is closed and in the first BUY_AFTER_OPEN_MIN
-    minutes of the session. Without a clock (it could not be read), or without its time: no, as before."""
-    if not clock:
+    """Do stock buys wait for later? Yes while the market is closed and in the first buy_wait_minutes()
+    minutes of the session (an account set to 0 never waits: its buys go at the open). Without a clock
+    (it could not be read), or without its time: no, as before."""
+    wait = buy_wait_minutes()
+    if not clock or wait <= 0:
         return False
     if not clock.get("is_open"):
         return True
@@ -335,7 +348,7 @@ def buys_wait(clock: dict | None) -> bool:
 
     now = dt.datetime.fromisoformat(re.sub(r"(\.\d{6})\d+", r"\1", ts)).astimezone(ZoneInfo("America/New_York"))
     opened = now.replace(hour=9, minute=30, second=0, microsecond=0)
-    return (now - opened).total_seconds() < 60 * BUY_AFTER_OPEN_MIN
+    return (now - opened).total_seconds() < 60 * wait
 
 
 def hold_buys(orders: list[dict], have: dict[str, float]) -> tuple[list[dict], list[dict]]:
@@ -779,7 +792,7 @@ def _trade_and_protect(send: bool, trades: list[dict], prices: dict[str, float])
         print(f"Market time unreadable ({e}); buys go out now.")
     for o in later:
         print(f"{o['side'].upper():4s} {o['qty']:>12,.6f} {o['symbol']:8s} market {o['note']}  -> waits until "
-              f"{BUY_AFTER_OPEN_MIN} minutes after the open (the first quotes are wide)")
+              f"{buy_wait_minutes()} minutes after the open (the first quotes are wide)")
     sent, errors = {}, []
     todo = sorted(todo, key=lambda o: o["side"] != "sell")  # sells first: they free the cash buys need
     for o in todo:
@@ -938,7 +951,7 @@ def verify(alert: bool = False) -> list[str]:
         if short_of_cash:  # crypto cannot use margin: smaller than the plan when the cash is in stocks
             print(f"{sym}: plan wants {w:g}, Alpaca has {h:g} (crypto needs cash: ${cash:,.0f} left)")
         elif gap and waiting and sym not in crypto and w > h and held_now >= 0:
-            print(f"{sym}: plan wants {w:g}, Alpaca has {h:g}: the buy waits until {BUY_AFTER_OPEN_MIN} minutes "
+            print(f"{sym}: plan wants {w:g}, Alpaca has {h:g}: the buy waits until {buy_wait_minutes()} minutes "
                   f"after the open")
         elif gap:
             problems.append(f"{sym}: plan wants {w:g}, Alpaca has {h:g}")

@@ -577,6 +577,23 @@ def _safe(fn, r) -> bool:
         return False
 
 
+def unrunnable() -> set[str]:
+    """Versions that can never be scored (paper/finder/unrunnable.csv), e.g. a sector too small for the
+    backtest window. The loop does not offer them again (until Dec 2026 two such versions came back every
+    round and every night). Not in the registry: never scored, they do not count in the luck check."""
+    p = OUT / "unrunnable.csv"
+    return set(pd.read_csv(p)["id"]) if p.exists() else set()
+
+
+def unrunnable_add(c: Candidate, exc: Exception) -> None:
+    p = OUT / "unrunnable.csv"
+    old = pd.read_csv(p) if p.exists() else pd.DataFrame(columns=["id", "label", "error", "date"])
+    if c.id in set(old["id"]):
+        return
+    row = pd.DataFrame([{"id": c.id, "label": c.label(), "error": repr(exc), "date": f"{pd.Timestamp.now():%Y-%m-%d}"}])
+    pd.concat([old, row], ignore_index=True).to_csv(p, index=False)
+
+
 def run(candidates: list[Candidate]) -> pd.DataFrame:
     OUT.mkdir(parents=True, exist_ok=True)
     data: dict[str, dict] = {}  # each data set loaded once, when first needed
@@ -595,6 +612,8 @@ def run(candidates: list[Candidate]) -> pd.DataFrame:
             new.append(evaluate(c, data[c.data], weekly.setdefault(c.data, {})))
         except (OSError, KeyError, ValueError) as exc:  # e.g. research data missing tonight: skip, not counted
             log.warning("skipped %s: %r", c.label(), exc)
+            if isinstance(exc, ValueError) and "fewer than 2 bars" in str(exc):
+                unrunnable_add(c, exc)  # it can never run (too little data in its segment): not offered again
             continue
         reg = pd.concat([reg, pd.DataFrame(new[-1:])], ignore_index=True)
         reg.to_csv(OUT / "registry.csv", index=False)  # saved after every attempt
@@ -771,7 +790,7 @@ def loop(rounds: int = 3, parents: int = 12, per_round: int = 48) -> pd.DataFram
     run(grid())  # any family or exit not tried yet goes first (already tried ones are skipped)
     for rnd in range(1, rounds + 1):
         reg = score(registry())
-        done = set(reg["id"])
+        done = set(reg["id"]) | unrunnable()
         rows = {r["id"]: r for r in reg.to_dict("records")}
         depth = dict(zip(reg["id"], lineage(reg)["round"]))
         todo: dict[str, list] = {}

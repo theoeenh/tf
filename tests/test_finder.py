@@ -207,6 +207,34 @@ def test_campaign_refines_its_best_version_and_drops_weak_ideas(monkeypatch, tmp
     assert tried and all(k.notes.startswith(f"from {better.id}") for k in tried)  # only the survivor's best
 
 
+def test_a_version_that_cannot_run_is_recorded_and_not_offered_again(monkeypatch, tmp_path):
+    """Dec 2026: two single-sector insider_ml versions failed every night ('backtest window has fewer than 2
+    bars': too little data in one sector) and were offered again each round and each night, so the loop never
+    said it had run dry. Such a version is now recorded once (unrunnable.csv) and not offered again; a skip
+    for missing data (the research data not there tonight) is still retried."""
+    rule = dict(F.RULES["target 2R"])
+    idea = F.Candidate("rsi2", {"rsi_n": 3, "threshold": 5.0, "trend_ma": 100}, rule)
+    monkeypatch.setattr(F, "OUT", tmp_path)
+    pd.DataFrame([_row(idea, 0.4)]).to_csv(tmp_path / "registry.csv", index=False)
+    monkeypatch.setattr(F, "load", lambda data="hourly", include_vault=False: {})
+    monkeypatch.setattr(F, "report", lambda reg: None)
+    kids = [k for k, _ in F.mutate(idea, "", {})][:2]
+
+    def evaluate(c, prices, weekly):
+        raise ValueError("backtest window has fewer than 2 bars") if c.id == kids[0].id else OSError("no data tonight")
+
+    monkeypatch.setattr(F, "evaluate", evaluate)
+    F.run(kids)
+    gone = pd.read_csv(tmp_path / "unrunnable.csv")
+    assert list(gone["id"]) == [kids[0].id]                       # the data-missing one is not recorded
+    tried = []
+    monkeypatch.setattr(F, "run", lambda cands: tried.extend(cands) or F.registry())
+    monkeypatch.setattr(F, "grid", lambda: [])
+    monkeypatch.setattr(F, "backfill", lambda: None)
+    F.loop(rounds=1)
+    assert kids[0].id not in {k.id for k in tried} and kids[1].id in {k.id for k in tried}
+
+
 def test_campaign_stops_after_the_round_cap(monkeypatch, tmp_path):
     c = F.Candidate("rsi2", {"rsi_n": 3, "threshold": 5.0, "trend_ma": 100}, dict(F.RULES["target 2R"]))
     chain = [c]

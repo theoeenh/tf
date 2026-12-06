@@ -1011,6 +1011,36 @@ def test_stock_buys_wait_until_a_quarter_hour_after_the_open():
     assert [o["symbol"] for o in go] == ["AAPL", "TSLA", "BTC/USD"]  # a sale, a short covered, crypto: at once
 
 
+def test_an_account_set_to_buy_at_the_open_does_not_wait(monkeypatch, tmp_path):
+    """2026-12-06 (user's go): account D trades A's rule with its buys at the open, A at 9:50, so the two
+    timings are compared trade by trade. config "buy_after_open_min": 0; any other account: 15, as before."""
+    import json
+
+    from algo import alpaca
+
+    monkeypatch.setattr(alpaca, "PAPER_DIR", tmp_path)
+    (tmp_path / "config.json").write_text(json.dumps({"name": "D", "buy_after_open_min": 0}))
+    assert alpaca.buy_wait_minutes() == 0
+    assert not alpaca.buys_wait(_clock(is_open=False)) and not alpaca.buys_wait(_clock("09:31"))
+    (tmp_path / "config.json").write_text(json.dumps({"name": "A"}))
+    assert alpaca.buy_wait_minutes() == alpaca.BUY_AFTER_OPEN_MIN == 15
+    assert alpaca.buys_wait(_clock(is_open=False)) and alpaca.buys_wait(_clock("09:31"))
+    (tmp_path / "config.json").unlink()                            # no config (the research book): as before
+    assert alpaca.buys_wait(_clock("09:31"))
+
+
+def test_an_account_buying_at_the_open_sends_its_buy_before_the_open(monkeypatch, tmp_path):
+    import json
+
+    from algo import alpaca
+
+    trades, sent = _monday(monkeypatch, tmp_path, _clock("09:12", is_open=False))
+    (tmp_path / "config.json").write_text(json.dumps({"name": "D", "buy_after_open_min": 0}))
+    alpaca._trade_and_protect(True, trades, {"NVDA": 160.0})
+    kinds = [(o["symbol"], o["side"], o["type"]) for o in sent]
+    assert ("AAPL", "sell", "market") in kinds and ("NVDA", "buy", "market") in kinds
+
+
 def _monday(monkeypatch, tmp_path, clock):
     """Account A on Monday before the open: AAPL held and sold at the open (its exit), NVDA bought."""
     import json
