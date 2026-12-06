@@ -1679,6 +1679,36 @@ def news_good_day(prices: dict, rise: float = 2.0, articles: int = 2) -> dict:
     return out
 
 
+def net_buyback(prices: dict, shrink: float = 0.02, trend: int = 200) -> dict:
+    """The net buyback effect (Pontiff-Woodgate 2008, Daniel-Titman 2006; among the few anomalies Fama-French
+    2008 found in big and small stocks alike): companies that shrink their share count outperform those that
+    issue shares, because managers buy back when they know the shares are cheap (the insiders' idea, done by
+    the company). At each month end, buy a stock whose share count (10-Q / 10-K, algo/fundamentals.py, filed
+    before that day) is at least `shrink` below the count known a year earlier, but not more than 25% below
+    (a fall that big is a reverse split or a data error, not a buyback); with `trend`, only above its
+    `trend`-day average. One idea written down before scoring (2026-12-06), few versions."""
+    from . import fundamentals
+
+    close = _panel(prices)
+    days = close.index.to_series()
+    ends = close.index[(days.dt.to_period("M") != days.shift(-1).dt.to_period("M")).to_numpy()]
+    fd = fundamentals.load()
+    shares = fd[fd["item"] == "shares"] if len(fd) else fd
+    sig = pd.DataFrame(False, close.index, close.columns)
+    year_ago = pd.DatetimeIndex(ends - pd.Timedelta(days=365))
+    for a, g in shares.groupby("ticker"):
+        if a not in sig.columns:
+            continue
+        now = fundamentals._known(g, pd.DatetimeIndex(ends)).to_numpy()
+        then = fundamentals._known(g, year_ago).to_numpy()
+        with np.errstate(divide="ignore", invalid="ignore"):
+            chg = np.where(then > 0, now / then - 1, np.nan)
+        sig.loc[ends[(chg <= -shrink) & (chg >= -0.25)], a] = True
+    if trend:
+        sig &= (close > close.rolling(trend, min_periods=trend).mean()).fillna(False)
+    return _own(sig.astype(int), prices)
+
+
 WIDE_FAMILIES = {
     "insider_cluster": (insider_cluster, {"buyers": [2, 3], "days": [30, 90]}),
     "insider_big_buy": (insider_big_buy, {"min_value": [100_000, 500_000], "officer": [True, False]}),
@@ -1967,4 +1997,9 @@ WIDE_FAMILIES = {
     "news_good_day": (news_good_day, {"rise": [2.0, 3.0], "articles": [1, 3]},
                       {"rules": ["hold 20 days", "trailing 3 ATR, out in 60 days"], "segments": ["sp1500"],
                        "trend": False}),
+    # after the review of 6 Dec 2026: one published idea with an economic reason, few versions (every one
+    # counts in the luck check). Companies buying back their own shares, monthly.
+    "net_buyback": (net_buyback, {"shrink": [0.02, 0.05], "trend": [0, 200]},
+                    {"rules": ["hold 20 days", "trailing 3 ATR, out in 60 days"], "segments": ["sp1500"],
+                     "trend": False}),
 }

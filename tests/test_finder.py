@@ -1648,3 +1648,31 @@ def test_insider_reclaim_buys_back_at_the_insiders_price_after_the_dip(monkeypat
     assert ff.insider_reclaim(prices, dip=0.25, within=20)["S"].sum() == 0    # never 25% under
     early = ff.insider_reclaim({"S": prices["S"].iloc[:back]}, dip=0.15, within=20)["S"]
     assert early.sum() == 0
+
+
+def test_net_buyback_buys_shrinking_share_counts_at_month_end_with_filed_counts_only(monkeypatch):
+    """2026-12-06: the net buyback effect (Pontiff-Woodgate 2008). A company whose share count fell 2-25% in
+    a year is bought at the month end; a count filed after the day is not used, and a fall over 25% (a
+    reverse split, not a buyback) is left out."""
+    from algo import finder_families as ff, fundamentals
+
+    days = pd.bdate_range("2022-01-03", "2023-03-31")
+    t = np.arange(len(days))
+    prices = {a: pd.DataFrame({"Close": pd.Series(50 + 0.05 * t, index=days)}) for a in ["BUY", "ISSUE", "REV"]}
+    d = lambda s: pd.Timestamp(s)  # noqa: E731
+    sh = pd.DataFrame([
+        ("BUY", "2021-12-31", "2022-02-10", 1000.0), ("BUY", "2022-12-31", "2023-02-15", 950.0),  # -5%
+        ("ISSUE", "2021-12-31", "2022-02-10", 1000.0), ("ISSUE", "2022-12-31", "2023-02-15", 1100.0),
+        ("REV", "2021-12-31", "2022-02-10", 1000.0), ("REV", "2022-12-31", "2023-02-15", 100.0),  # 1:10 reverse split
+    ], columns=["ticker", "end", "filed", "val"]).assign(item="shares")
+    sh["end"], sh["filed"] = pd.to_datetime(sh["end"]), pd.to_datetime(sh["filed"])
+    monkeypatch.setattr(fundamentals, "load", lambda: sh)
+    out = ff.net_buyback(prices, shrink=0.02, trend=0)
+    hits = out["BUY"].index[out["BUY"] == 1]
+    assert d("2023-02-28") in hits and all(h > d("2023-02-15") for h in hits)  # only once the count is filed
+    assert all(h.to_period("M") != (h + pd.offsets.BDay(1)).to_period("M") for h in hits if h != days[-1])
+    assert out["ISSUE"].sum() == 0 and out["REV"].sum() == 0
+    assert ff.net_buyback(prices, shrink=0.10, trend=0)["BUY"].sum() == 0
+    part = ff.net_buyback({a: df.loc[:"2023-02-28"] for a, df in prices.items()}, shrink=0.02, trend=0)
+    assert (part["BUY"] == out["BUY"].loc[:"2023-02-28"]).all()  # later closes change nothing before
+    assert "net_buyback" in ff.WIDE_FAMILIES
