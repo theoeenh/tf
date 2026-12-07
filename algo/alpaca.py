@@ -1019,6 +1019,18 @@ def record_check(problems: list[str], alert: bool, now=None) -> None:
         path.write_text(json.dumps(state, indent=1))
 
 
+def recent_fills(days: int = 5) -> list[str]:
+    """This account's fills of the last `days` days, one line each, for the job log (read only). From
+    2026-12-07 the timing test (D buys at the open, A 15 minutes after) compares each buy's fill with the
+    paper's opening price, and only D's own job can read D's account."""
+    import datetime as dt
+
+    after = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    acts = request("GET", f"/v2/account/activities/FILL?after={after}&direction=asc&page_size=100")
+    return [f"FILL {str(a['transaction_time'])[:19]} {a['symbol']} {a['side']} {float(a['qty']):.10g} @ {float(a['price']):.10g}"
+            for a in acts or []]
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -1027,7 +1039,12 @@ def main() -> None:
     p.add_argument("--send", action="store_true", help="really send the orders (default: dry run)")
     v = sub.add_parser("verify", help="check Alpaca matches the plan and every position has a stop")
     v.add_argument("--alert", action="store_true", help="send problems to the phone (ntfy)")
+    f = sub.add_parser("fills", help="list this account's fills of the last days (read only)")
+    f.add_argument("--days", type=int, default=5)
     args = ap.parse_args()
+    if args.cmd == "fills":
+        print("\n".join(recent_fills(args.days)) or "no fills")
+        return
     if args.cmd == "check":
         acct = request("GET", "/v2/account")
         print(f"Alpaca PAPER account {acct.get('account_number')}: status {acct.get('status')}, "

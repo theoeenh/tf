@@ -1171,3 +1171,20 @@ def test_a_stop_alpaca_filled_ends_the_trade_even_without_minute_bars(monkeypatc
     monkeypatch.setattr(alpaca, "request", lambda *a, **k: (_ for _ in ()).throw(alpaca.AlpacaError("down")))
     assert alpaca.filled_exits({"THRM": __import__("datetime").datetime(2026, 11, 14,
                                                                        tzinfo=__import__("datetime").timezone.utc)}) == {}
+
+
+def test_recent_fills_are_listed_for_the_job_log_read_only(monkeypatch):
+    """2026-12-07: the timing test (D buys at the open, A at 9:50) needs D's fill prices, and only D's job
+    can read D's account: each run lists the account's fills of the last days in its log (GET only)."""
+    from algo import alpaca
+
+    asked = []
+
+    def request(method, path, body=None, base=None):
+        asked.append((method, path))
+        return [{"transaction_time": "2026-12-07T14:30:01.123Z", "symbol": "HSIC", "side": "buy",
+                 "qty": "51.681715", "price": "86.1"}]
+
+    monkeypatch.setattr(alpaca, "request", request)
+    assert alpaca.recent_fills(days=5) == ["FILL 2026-12-07T14:30:01 HSIC buy 51.681715 @ 86.1"]
+    assert all(m == "GET" and p.startswith("/v2/account/activities/FILL?after=") for m, p in asked)
