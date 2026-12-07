@@ -42,7 +42,6 @@ AEE,Utilities,sp500
 AEIS,Information Technology,sp400
 AEO,Consumer Discretionary,sp600
 AEP,Utilities,sp500
-AES,Utilities,sp500
 AESI,Energy,sp600
 AFG,Financials,sp400
 AFL,Financials,sp500
@@ -1146,6 +1145,7 @@ RHP,Real Estate,sp600
 RIG,Energy,sp400
 RITM,Financials,sp600
 RJF,Financials,sp500
+RKT,Financials,sp500
 RL,Consumer Discretionary,sp500
 RLI,Financials,sp400
 RMBS,Information Technology,sp400
@@ -1231,6 +1231,7 @@ SMG,Materials,sp400
 SMP,Consumer Discretionary,sp600
 SMPL,Consumer Staples,sp600
 SMTC,Information Technology,sp400
+SN,Consumer Discretionary,sp500
 SNA,Industrials,sp500
 SNDK,Information Technology,sp500
 SNDR,Industrials,sp600
@@ -1287,7 +1288,6 @@ TDG,Industrials,sp500
 TDS,Communication Services,sp600
 TDW,Energy,sp600
 TDY,Information Technology,sp500
-TECH,Health Care,sp500
 TEL,Information Technology,sp500
 TER,Information Technology,sp500
 TEX,Industrials,sp400

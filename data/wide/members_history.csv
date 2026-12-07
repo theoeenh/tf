@@ -77,7 +77,7 @@ AEL,sp600,2018-09-01,2024-06-01,Financials
 AEO,sp400,2015-12-01,2022-10-01,Consumer Discretionary
 AEO,sp600,2022-10-01,,Consumer Discretionary
 AEP,sp500,2015-12-01,,Utilities
-AES,sp500,2015-12-01,,Utilities
+AES,sp500,2015-12-01,2026-12-07,Utilities
 AESI,sp600,2024-12-01,,Energy
 AET,sp500,2015-12-01,2019-01-01,Health Care
 AFG,sp400,2015-12-01,,Financials
@@ -2321,6 +2321,7 @@ RITM,sp600,2026-04-01,,Financials
 RJF,sp400,2015-12-01,2017-04-01,Financials
 RJF,sp500,2017-04-01,,Financials
 RKT,sp400,2015-12-01,2017-01-01,Materials
+RKT,sp500,2026-12-07,,Financials
 RL,sp500,2015-12-01,,Consumer Discretionary
 RLGY,sp400,2018-11-01,2019-10-01,Real Estate
 RLGY,sp600,2021-04-01,2022-07-01,Real Estate
@@ -2492,6 +2493,7 @@ SMTC,sp400,2019-10-01,2023-01-01,Information Technology
 SMTC,sp600,2023-01-01,2026-08-01,Information Technology
 SMTC,sp400,2026-07-01,,Information Technology
 SN,sp400,2026-06-01,2026-12-06,Consumer Discretionary
+SN,sp500,2026-12-07,,Consumer Discretionary
 SNA,sp500,2015-12-01,,Industrials
 SNBR,sp600,2018-09-01,2023-12-01,Consumer Discretionary
 SNCY,sp600,2022-08-01,2026-06-01,Industrials
@@ -2633,7 +2635,7 @@ TDY,sp500,2020-08-01,,Information Technology
 TE,sp500,2015-12-01,2016-08-01,Utilities
 TECD,sp400,2015-12-01,2021-01-01,Information Technology
 TECH,sp400,2015-12-01,2021-09-01,Health Care
-TECH,sp500,2021-09-01,,Health Care
+TECH,sp500,2021-09-01,2026-12-07,Health Care
 TEL,sp500,2015-12-01,,Information Technology
 TER,sp400,2015-12-01,2021-01-01,Information Technology
 TER,sp500,2020-10-01,,Information Technology
