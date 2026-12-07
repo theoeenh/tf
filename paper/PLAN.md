@@ -51,6 +51,9 @@ account meets the criteria above. Then small, with the repository made private f
 
 ## Changes agreed during the freeze
 
+- **2026-12-07, for the timing test (user's go of 6 Dec):** D's fill prices were not in its job log and only
+  D's own job can read D's account, so each trading run now lists its account's fills of the last days
+  (`python -m algo.alpaca fills`, a read-only step after the check). No order or plan changes.
 - **2026-12-06, bug fix (accounts A, C, D could not run):** the nightly update of today's index lists read a
   footnote marker as part of a new S&P 400 ticker ("TXCP[35]"). From 12:50 UTC Alpaca refused every daily-bars
   request that held it, so the runs of A, C and D stopped before trading (4 runs each, 12 phone alerts; their

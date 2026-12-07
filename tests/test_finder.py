@@ -1676,3 +1676,26 @@ def test_net_buyback_buys_shrinking_share_counts_at_month_end_with_filed_counts_
     part = ff.net_buyback({a: df.loc[:"2023-02-28"] for a, df in prices.items()}, shrink=0.02, trend=0)
     assert (part["BUY"] == out["BUY"].loc[:"2023-02-28"]).all()  # later closes change nothing before
     assert "net_buyback" in ff.WIDE_FAMILIES
+
+
+def test_insider_buyback_keeps_insider_buys_in_shrinking_companies_with_filed_counts_only(monkeypatch):
+    """2026-12-07: insiders buying while the company buys back its shares (Babenko-Tserlukevich-Vedrashko
+    2012). The share counts are those filed before the signal day; a later filing changes nothing."""
+    from algo import finder_families as ff, fundamentals
+
+    days = pd.bdate_range("2022-01-03", "2023-06-30")
+    prices = {a: pd.DataFrame({"Close": 50.0}, index=days) for a in ["BUY", "FLAT", "LATE"]}
+    on = pd.Timestamp("2023-03-15")
+    monkeypatch.setattr(ff, "insider_cluster", lambda p, buyers, days: {
+        a: pd.Series((p[a].index == on).astype(int), p[a].index) for a in p})
+    sh = pd.DataFrame([
+        ("BUY", "2021-12-31", "2022-02-10", 1000.0), ("BUY", "2022-12-31", "2023-02-15", 950.0),     # -5%, known
+        ("FLAT", "2021-12-31", "2022-02-10", 1000.0), ("FLAT", "2022-12-31", "2023-02-15", 1000.0),
+        ("LATE", "2021-12-31", "2022-02-10", 1000.0), ("LATE", "2022-12-31", "2023-03-20", 950.0),   # filed later
+    ], columns=["ticker", "end", "filed", "val"]).assign(item="shares")
+    sh["end"], sh["filed"] = pd.to_datetime(sh["end"]), pd.to_datetime(sh["filed"])
+    monkeypatch.setattr(fundamentals, "load", lambda: sh)
+    out = ff.insider_buyback(prices, buyers=1, shrink=0.02)
+    assert out["BUY"].loc[on] == 1 and out["BUY"].sum() == 1
+    assert out["FLAT"].sum() == 0 and out["LATE"].sum() == 0
+    assert "insider_buyback" in ff.WIDE_FAMILIES

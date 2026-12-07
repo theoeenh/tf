@@ -1709,6 +1709,32 @@ def net_buyback(prices: dict, shrink: float = 0.02, trend: int = 200) -> dict:
     return _own(sig.astype(int), prices)
 
 
+def insider_buyback(prices: dict, buyers: int = 1, shrink: float = 0.02) -> dict:
+    """Insiders buy while the company buys back its own shares (Babenko-Tserlukevich-Vedrashko 2012: buybacks
+    backed by insider purchases earn more): an insider purchase (insider_cluster, `buyers` within 90 days, the
+    filing day) in a company whose share count, from the 10-Q / 10-K filed before that day, is at least
+    `shrink` below the count known a year earlier (not more than 25%: a reverse split). Two kinds of
+    management money pointing the same way. Filings up to the signal day only (2026-12-07)."""
+    from . import fundamentals
+
+    sig = insider_cluster(prices, buyers=buyers, days=90)
+    fd = fundamentals.load()
+    shares = fd[fd["item"] == "shares"] if len(fd) else fd
+    by = dict(tuple(shares.groupby("ticker"))) if len(shares) else {}
+    out = {}
+    for a, s in sig.items():
+        keep = pd.Series(0, s.index)
+        on = s.index[s.to_numpy() > 0]
+        if len(on) and a in by:
+            now = fundamentals._known(by[a], pd.DatetimeIndex(on)).to_numpy()
+            then = fundamentals._known(by[a], pd.DatetimeIndex(on - pd.Timedelta(days=365))).to_numpy()
+            with np.errstate(divide="ignore", invalid="ignore"):
+                chg = np.where(then > 0, now / then - 1, np.nan)
+            keep.loc[on[(chg <= -shrink) & (chg >= -0.25)]] = 1
+        out[a] = keep.astype(int)
+    return out
+
+
 WIDE_FAMILIES = {
     "insider_cluster": (insider_cluster, {"buyers": [2, 3], "days": [30, 90]}),
     "insider_big_buy": (insider_big_buy, {"min_value": [100_000, 500_000], "officer": [True, False]}),
@@ -2002,4 +2028,9 @@ WIDE_FAMILIES = {
     "net_buyback": (net_buyback, {"shrink": [0.02, 0.05], "trend": [0, 200]},
                     {"rules": ["hold 20 days", "trailing 3 ATR, out in 60 days"], "segments": ["sp1500"],
                      "trend": False}),
+    # 2026-12-07: net_buyback alone failed (5/14 at best; a slow effect for 20-60 day trades). Here in the
+    # format that works, insider purchases, kept when the company is buying back its shares too.
+    "insider_buyback": (insider_buyback, {"buyers": [1, 2], "shrink": [0.02]},
+                        {"rules": ["hold 40 days", "trailing 3 ATR, out in 60 days"], "segments": ["sp1500"],
+                         "trend": False}),
 }
