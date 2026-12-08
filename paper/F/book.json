@@ -188,6 +188,28 @@
    "desc": "BKR Jan 15 2027 45 Call, delta +0.71",
    "opened": "2026-12-08 15:53",
    "id": "long_call-BKR-2026-12-08"
+  },
+  {
+   "playbook": "spy_put_spread",
+   "underlying": "SPY",
+   "legs": [
+    {
+     "symbol": "SPY270108P00665000",
+     "qty": 1,
+     "price": 4.13
+    },
+    {
+     "symbol": "SPY270108P00692000",
+     "qty": -1,
+     "price": 7.61
+    }
+   ],
+   "expiry": "2027-01-08",
+   "cost": -348.0,
+   "max_loss": 2366.0,
+   "desc": "sell 692 / buy 665 puts, 2027-01-08, credit 3.34 on width 27",
+   "opened": "2026-12-08 16:24",
+   "id": "spy_put_spread-SPY-2026-12-08"
   }
  ],
  "closed": [
