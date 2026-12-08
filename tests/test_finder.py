@@ -1699,3 +1699,35 @@ def test_insider_buyback_keeps_insider_buys_in_shrinking_companies_with_filed_co
     assert out["BUY"].loc[on] == 1 and out["BUY"].sum() == 1
     assert out["FLAT"].sum() == 0 and out["LATE"].sum() == 0
     assert "insider_buyback" in ff.WIDE_FAMILIES
+
+
+def test_insider_cash_earnings_keeps_insider_buys_with_cash_backed_profits_filed_before_the_day(monkeypatch):
+    """2026-12-08: insiders buying in a company whose last 4 quarters of operating cash flow exceed its net
+    income (low accruals, Sloan 1996). Only quarters filed before the signal day count; a company with a
+    negative cash flow, profits above its cash flow, or a quarter filed after the day is left out."""
+    from algo import finder_families as ff, fundamentals
+
+    days = pd.bdate_range("2022-01-03", "2023-06-30")
+    names = ["CASH", "ACCR", "BURN", "LATE"]
+    prices = {a: pd.DataFrame({"Close": 50.0}, index=days) for a in names}
+    on = pd.Timestamp("2023-03-15")
+    monkeypatch.setattr(ff, "insider_cluster", lambda p, buyers, days: {
+        a: pd.Series((p[a].index == on).astype(int), p[a].index) for a in p})
+    ends = ["2022-03-31", "2022-06-30", "2022-09-30", "2022-12-31"]
+    filed = ["2022-05-10", "2022-08-10", "2022-11-10", "2023-02-20"]
+    late = filed[:3] + ["2023-03-20"]  # the 4th quarter filed after the signal day
+    per = {  # ticker: (net income a quarter, operating cash flow a quarter, filing dates)
+        "CASH": (10.0, 20.0, filed), "ACCR": (20.0, 5.0, filed), "BURN": (-30.0, -10.0, filed), "LATE": (10.0, 20.0, late)}
+    rows = []
+    for a, (ni, cfo, fl) in per.items():
+        for e, f in zip(ends, fl):
+            rows += [(a, "ni_q", e, f, ni), (a, "cfo_q", e, f, cfo)]
+        rows.append((a, "assets", "2022-12-31", fl[-1], 1000.0))
+    fd = pd.DataFrame(rows, columns=["ticker", "item", "end", "filed", "val"])
+    fd["end"], fd["filed"] = pd.to_datetime(fd["end"]), pd.to_datetime(fd["filed"])
+    monkeypatch.setattr(fundamentals, "load", lambda: fd)
+    out = ff.insider_cash_earnings(prices, buyers=1, max_accr=0.0)
+    assert out["CASH"].loc[on] == 1 and out["CASH"].sum() == 1  # (40 - 80) / 1000 = -0.04 <= 0
+    assert out["ACCR"].sum() == 0 and out["BURN"].sum() == 0 and out["LATE"].sum() == 0
+    assert ff.insider_cash_earnings(prices, buyers=1, max_accr=-0.05)["CASH"].sum() == 0
+    assert "insider_cash_earnings" in ff.WIDE_FAMILIES

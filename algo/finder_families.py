@@ -1735,6 +1735,38 @@ def insider_buyback(prices: dict, buyers: int = 1, shrink: float = 0.02) -> dict
     return out
 
 
+def insider_cash_earnings(prices: dict, buyers: int = 1, max_accr: float = -0.05) -> dict:
+    """Insiders buy a company whose profits are backed by cash: an insider purchase (insider_cluster,
+    `buyers` within 90 days, the filing day) in a company whose last 4 quarters of operating cash flow are
+    positive and at least its net income, by `max_accr` of its assets ((net income - cash flow) / assets
+    <= max_accr). The accrual anomaly (Sloan 1996; Richardson-Sloan-Soliman-Tuna 2005): earnings made of
+    accruals rather than cash do not last, and the market prices them as if they would. Beneish-Vargus
+    2002 found insider buying makes high accruals more persistent, so this asks a different question: do
+    insider buys do better when the earnings are already cash? Quarters filed before the signal day only
+    (fundamentals._ttm / _known). -0.05 keeps about the most cash-rich 30% (0.0 kept 72%: depreciation puts
+    most companies' cash flow above their profit). Written down before scoring (2026-12-08), few versions."""
+    from . import fundamentals
+
+    sig = insider_cluster(prices, buyers=buyers, days=90)
+    fd = fundamentals.load()
+    by = dict(tuple(fd[fd["item"].isin(["ni_q", "cfo_q", "assets"])].groupby("ticker"))) if len(fd) else {}
+    out = {}
+    for a, s in sig.items():
+        keep = pd.Series(0, s.index)
+        on = pd.DatetimeIndex(s.index[s.to_numpy() > 0])
+        if len(on) and a in by:
+            it = dict(tuple(by[a].groupby("item")))
+            if {"ni_q", "cfo_q", "assets"} <= set(it):
+                ni = fundamentals._known(fundamentals._ttm(it["ni_q"]), on).to_numpy()
+                cfo = fundamentals._known(fundamentals._ttm(it["cfo_q"]), on).to_numpy()
+                assets = fundamentals._known(it["assets"], on).to_numpy()
+                with np.errstate(divide="ignore", invalid="ignore"):
+                    accr = np.where(assets > 0, (ni - cfo) / assets, np.nan)
+                keep.loc[on[(accr <= max_accr) & (cfo > 0)]] = 1
+        out[a] = keep.astype(int)
+    return out
+
+
 WIDE_FAMILIES = {
     "insider_cluster": (insider_cluster, {"buyers": [2, 3], "days": [30, 90]}),
     "insider_big_buy": (insider_big_buy, {"min_value": [100_000, 500_000], "officer": [True, False]}),
@@ -2033,4 +2065,9 @@ WIDE_FAMILIES = {
     "insider_buyback": (insider_buyback, {"buyers": [1, 2], "shrink": [0.02]},
                         {"rules": ["hold 40 days", "trailing 3 ATR, out in 60 days"], "segments": ["sp1500"],
                          "trend": False}),
+    # 2026-12-08: another company-accounts fact in the insider format: insider buys where the profits are
+    # cash (low accruals), not book entries. The same small grid and rules as insider_buyback.
+    "insider_cash_earnings": (insider_cash_earnings, {"buyers": [1, 2], "max_accr": [-0.05]},
+                              {"rules": ["hold 40 days", "trailing 3 ATR, out in 60 days"], "segments": ["sp1500"],
+                               "trend": False}),
 }
