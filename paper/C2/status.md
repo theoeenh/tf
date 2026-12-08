@@ -7,7 +7,7 @@ From 9 Nov 2026 (user's go 2026-11-09; until then C traded the hourly ML system,
 
 ## Open positions
 
-- **BANC** 262.45 shares, entry 16.52, stop 15.19, now 15.35 (-0.87R)
+- **BANC** 262.43 shares, entry 16.52, stop 15.19, now 15.35 (-0.87R)
 - **ENPH** 57.98 shares, entry 21.49, stop 17.90, now 21.13 (-0.06R)
 - **FICO** 2.50 shares, entry 705.05, stop 632.78, now 653.25 (-0.37R)
 - **FMC** 220.61 shares, entry 4.11, stop 3.14, now 3.75 (-0.22R)
