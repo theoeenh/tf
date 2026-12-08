@@ -1,25 +1,6 @@
 {
  "open": [
   {
-   "playbook": "long_call",
-   "underlying": "BKR",
-   "source": "D",
-   "legs": [
-    {
-     "symbol": "BKR261218C00045000",
-     "qty": 6,
-     "price": 4.2
-    }
-   ],
-   "expiry": "2026-12-18",
-   "cost": 2520.0000000000005,
-   "max_loss": 2556.0,
-   "desc": "BKR Dec 18 2026 45 Call, delta +0.71",
-   "opened": "2026-11-10 16:24",
-   "id": "long_call-BKR-2026-11-10",
-   "partial": 0.0
-  },
-  {
    "playbook": "spy_put_spread",
    "underlying": "SPY",
    "legs": [
@@ -1218,6 +1199,31 @@
    "closed": "2026-12-08 14:57",
    "why_closed": "10 days to expiry",
    "pnl": -10.0
+  },
+  {
+   "playbook": "long_call",
+   "underlying": "BKR",
+   "source": "D",
+   "legs": [
+    {
+     "symbol": "BKR261218C00045000",
+     "qty": 6,
+     "price": 4.2
+    }
+   ],
+   "expiry": "2026-12-18",
+   "cost": 2520.0000000000005,
+   "max_loss": 2556.0,
+   "desc": "BKR Dec 18 2026 45 Call, delta +0.71",
+   "opened": "2026-11-10 16:24",
+   "id": "long_call-BKR-2026-11-10",
+   "partial": 0.0,
+   "done_legs": [
+    "BKR261218C00045000"
+   ],
+   "closed": "2026-12-08 15:27",
+   "why_closed": "10 days to expiry",
+   "pnl": -840.0000000000007
   }
  ]
 }
