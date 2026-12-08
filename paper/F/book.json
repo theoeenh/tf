@@ -170,6 +170,24 @@
    "desc": "BX Jan 15 2027 115 Call, delta +0.66",
    "opened": "2026-12-08 14:58",
    "id": "long_call-BX-2026-12-08"
+  },
+  {
+   "playbook": "long_call",
+   "underlying": "BKR",
+   "source": "D",
+   "legs": [
+    {
+     "symbol": "BKR270115C00045000",
+     "qty": 6,
+     "price": 4.2
+    }
+   ],
+   "expiry": "2027-01-15",
+   "cost": 2520.0000000000005,
+   "max_loss": 2550.0,
+   "desc": "BKR Jan 15 2027 45 Call, delta +0.71",
+   "opened": "2026-12-08 15:53",
+   "id": "long_call-BKR-2026-12-08"
   }
  ],
  "closed": [
