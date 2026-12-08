@@ -1608,7 +1608,7 @@ LEA,sp400,2020-11-01,,Consumer Discretionary
 LECO,sp400,2015-12-01,,Industrials
 LEG,sp500,2015-12-01,2022-01-01,Consumer Discretionary
 LEG,sp400,2022-01-01,2024-07-01,Consumer Discretionary
-LEG,sp600,2024-07-01,,Consumer Discretionary
+LEG,sp600,2024-07-01,2026-12-08,Consumer Discretionary
 LEN,sp500,2015-12-01,,Consumer Discretionary
 LESL,sp600,2022-10-01,2025-03-01,Consumer Discretionary
 LEU,sp600,2026-08-01,,Energy
@@ -2637,6 +2637,7 @@ TECD,sp400,2015-12-01,2021-01-01,Information Technology
 TECH,sp400,2015-12-01,2021-09-01,Health Care
 TECH,sp500,2021-09-01,2026-12-07,Health Care
 TEL,sp500,2015-12-01,,Information Technology
+TENB,sp600,2026-12-08,,Information Technology
 TER,sp400,2015-12-01,2021-01-01,Information Technology
 TER,sp500,2020-10-01,,Information Technology
 TEX,sp400,2015-12-01,,Industrials

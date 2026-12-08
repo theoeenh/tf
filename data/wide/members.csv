@@ -785,7 +785,6 @@ LCII,Consumer Discretionary,sp600
 LDOS,Industrials,sp500
 LEA,Consumer Discretionary,sp400
 LECO,Industrials,sp400
-LEG,Consumer Discretionary,sp600
 LEN,Consumer Discretionary,sp500
 LEU,Energy,sp600
 LFST,Health Care,sp600
@@ -1289,6 +1288,7 @@ TDS,Communication Services,sp600
 TDW,Energy,sp600
 TDY,Information Technology,sp500
 TEL,Information Technology,sp500
+TENB,Information Technology,sp600
 TER,Information Technology,sp500
 TEX,Industrials,sp400
 TFC,Financials,sp500
