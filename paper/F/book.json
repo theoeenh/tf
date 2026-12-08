@@ -2,23 +2,6 @@
  "open": [
   {
    "playbook": "long_call",
-   "underlying": "AAPL",
-   "legs": [
-    {
-     "symbol": "AAPL261218C00335000",
-     "qty": 1,
-     "price": 18.05
-    }
-   ],
-   "expiry": "2026-12-18",
-   "cost": 1805.0,
-   "max_loss": 1807.0,
-   "desc": "AAPL Dec 18 2026 335 Call, delta +0.61",
-   "opened": "2026-10-20 16:56",
-   "id": "long_call-AAPL-2026-10-20"
-  },
-  {
-   "playbook": "long_call",
    "underlying": "BKR",
    "source": "D",
    "legs": [
@@ -33,7 +16,8 @@
    "max_loss": 2556.0,
    "desc": "BKR Dec 18 2026 45 Call, delta +0.71",
    "opened": "2026-11-10 16:24",
-   "id": "long_call-BKR-2026-11-10"
+   "id": "long_call-BKR-2026-11-10",
+   "partial": 0.0
   },
   {
    "playbook": "spy_put_spread",
@@ -187,6 +171,24 @@
    "desc": "sell 330 / buy 310 puts, 2027-01-15, credit 4.00 on width 20",
    "opened": "2026-12-02 15:25",
    "id": "bull_put_spread-ETN-2026-12-02"
+  },
+  {
+   "playbook": "long_call",
+   "underlying": "BX",
+   "source": "D",
+   "legs": [
+    {
+     "symbol": "BX270115C00115000",
+     "qty": 2,
+     "price": 9.25
+    }
+   ],
+   "expiry": "2027-01-15",
+   "cost": 1850.0,
+   "max_loss": 1860.0000000000002,
+   "desc": "BX Jan 15 2027 115 Call, delta +0.66",
+   "opened": "2026-12-08 14:58",
+   "id": "long_call-BX-2026-12-08"
   }
  ],
  "closed": [
@@ -1193,6 +1195,29 @@
    "closed": "2026-12-03 16:23",
    "why_closed": "21 days to expiry",
    "pnl": 15.0
+  },
+  {
+   "playbook": "long_call",
+   "underlying": "AAPL",
+   "legs": [
+    {
+     "symbol": "AAPL261218C00335000",
+     "qty": 1,
+     "price": 18.05
+    }
+   ],
+   "expiry": "2026-12-18",
+   "cost": 1805.0,
+   "max_loss": 1807.0,
+   "desc": "AAPL Dec 18 2026 335 Call, delta +0.61",
+   "opened": "2026-10-20 16:56",
+   "id": "long_call-AAPL-2026-10-20",
+   "done_legs": [
+    "AAPL261218C00335000"
+   ],
+   "closed": "2026-12-08 14:57",
+   "why_closed": "10 days to expiry",
+   "pnl": -10.0
   }
  ]
 }

@@ -366,3 +366,7 @@ time,playbook,underlying,symbol,side,qty,filled_qty,avg_price,status,why
 2026-12-03 15:54:23,spy_put_spread,SPY,SPY261224P00720000,buy,1,0,,canceled,"close: 21 days to expiry"
 2026-12-03 16:23:04,spy_put_spread,SPY,SPY261224P00720000,buy,1,1,5.54,filled,"close: 21 days to expiry"
 2026-12-03 16:23:06,spy_put_spread,SPY,SPY261224P00690000,sell,1,1,2,filled,"close: 21 days to expiry"
+2026-12-08 14:57:45,long_call,AAPL,AAPL261218C00335000,sell,1,1,17.95,filled,"close: 10 days to expiry"
+2026-12-08 14:58:12,long_call,BKR,BKR261218C00045000,sell,6,0,,canceled,"close: 10 days to expiry"
+2026-12-08 14:58:20,long_call,BX,BX270115C00115000,buy,2,2,9.25,filled,"open: BX Jan 15 2027 115 Call, delta +0.66"
+2026-12-08 14:58:47,spy_put_spread,SPY,SPY270122P00665000,buy,1,0,,canceled,"open: sell 692 / buy 665 puts, 2027-01-22, credit 3.56 on width 27"
