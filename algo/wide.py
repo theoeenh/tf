@@ -444,7 +444,10 @@ def update_insider_recent(days: int | None = None, tickers=None, name: str = "in
             try:
                 items = json.loads(_sec(f"https://www.sec.gov/Archives/edgar/daily-index/{yq[0]}/QTR{yq[1]}/index.json"))
                 listed[yq] = {i["name"] for i in items["directory"]["item"]}
-            except (OSError, ValueError, KeyError):
+                log.info("SEC daily index %dQ%d: %d files, the last form lists %s", yq[0], yq[1], len(listed[yq]),
+                         sorted(n for n in listed[yq] if n.startswith("form."))[-3:])
+            except (OSError, ValueError, KeyError) as exc:
+                log.info("SEC daily index %dQ%d listing unreadable (%s)", yq[0], yq[1], exc)
                 listed[yq] = None
         return None if listed[yq] is None else f"form.{d:%Y%m%d}.idx" in listed[yq]
 
@@ -456,6 +459,8 @@ def update_insider_recent(days: int | None = None, tickers=None, name: str = "in
         if published(d) is False:
             if d < today - pd.Timedelta(days=5):
                 done.add(key)  # a holiday: no index will come
+            else:
+                log.info("%s: not on SEC's daily index list yet", key)
             continue
         try:
             raw = _sec(f"https://www.sec.gov/Archives/edgar/daily-index/{d.year}/QTR{q}/form.{key}.idx")
@@ -463,6 +468,7 @@ def update_insider_recent(days: int | None = None, tickers=None, name: str = "in
             if "refused" in str(exc):  # still blocked after the long waits: keep what we have, next run goes on
                 log.warning("SEC keeps refusing: stopping at %s, progress saved", key)
                 return save()
+            log.info("%s: no daily index (%s)", key, exc)
             continue  # holiday / not published yet
         seen = set()
         for line in raw.decode("latin-1").splitlines():

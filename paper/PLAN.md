@@ -51,6 +51,10 @@ account meets the criteria above. Then small, with the repository made private f
 
 ## Changes agreed during the freeze
 
+- **2026-12-09, logging only (insider download):** SEC's lists of Monday 7 and Tuesday 8 Dec filings had not
+  arrived after 30 hours (normally by 05:00 UTC the next day), and the download skipped a missing day without a
+  word. It now logs what SEC's quarter listing holds (its last daily form lists) and why each recent day was
+  skipped, so the next run shows whether SEC is late or something changed. Nothing it reads or saves changes.
 - **2026-12-07, for the timing test (user's go of 6 Dec):** D's fill prices were not in its job log and only
   D's own job can read D's account, so each trading run now lists its account's fills of the last days
   (`python -m algo.alpaca fills`, a read-only step after the check). No order or plan changes.
