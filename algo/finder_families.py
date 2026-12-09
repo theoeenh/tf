@@ -296,6 +296,35 @@ def earnings_reaction(prices: dict, z: float = 2.0, volume: float = 1.5, side: s
     return out
 
 
+def earnings_run_up(prices: dict, lead: int = 5) -> dict:
+    """The earnings announcement premium (Frazzini-Lamont 2007; Barber-De George-Lehavy-Trueman 2013, in 18
+    countries): stocks earn more in the days before and at their scheduled earnings release, when attention
+    and buying pressure peak. Companies keep their calendar, so the next release is expected 52 weeks after
+    last year's (364 days: the same weekday); buy at the close `lead` business days before that date. Only
+    releases already out are used (wide.load_earnings, SEC 8-K item 2.02); if the company has reported in
+    the last 45 days, this quarter is done and there is no signal. Not an insider idea: a different source
+    of edge, written down before scoring (2026-12-09), two versions."""
+    from . import wide
+
+    e = wide.load_earnings()
+    out = {}
+    for a, df in prices.items():
+        s = pd.Series(0, df.index)
+        rel = pd.DatetimeIndex(e.loc[e["ticker"] == a, "day"]).dropna().unique().sort_values()
+        if len(rel) and len(df):
+            for r in rel:
+                sig = r + pd.Timedelta(days=364) - pd.offsets.BDay(lead)
+                if sig < df.index[0] or sig > df.index[-1]:
+                    continue
+                if ((rel > sig - pd.Timedelta(days=45)) & (rel <= sig)).any():
+                    continue  # already reported this quarter (only releases out by the signal day count)
+                p = df.index.searchsorted(sig)  # that day, or the next session if it is a holiday
+                if p < len(df):
+                    s.iloc[p] = 1
+        out[a] = s
+    return out
+
+
 def earnings_overreaction(prices: dict, z: float = 2.0, volume: float = 1.5) -> dict:
     """Buy the stocks that fell hard on their earnings (earnings_reaction with side='down')."""
     return earnings_reaction(prices, z=z, volume=volume, side="down")
@@ -2070,4 +2099,8 @@ WIDE_FAMILIES = {
     "insider_cash_earnings": (insider_cash_earnings, {"buyers": [1, 2], "max_accr": [-0.05]},
                               {"rules": ["hold 40 days", "trailing 3 ATR, out in 60 days"], "segments": ["sp1500"],
                                "trend": False}),
+    # 2026-12-09: not insiders. The earnings announcement premium, bought a few days before the date last
+    # year's release predicts and held through it (short holds: the effect is around the release).
+    "earnings_run_up": (earnings_run_up, {"lead": [3, 6]},
+                        {"rules": ["hold 5 days", "hold 10 days"], "segments": ["sp1500"], "trend": False}),
 }

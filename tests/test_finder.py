@@ -1731,3 +1731,26 @@ def test_insider_cash_earnings_keeps_insider_buys_with_cash_backed_profits_filed
     assert out["ACCR"].sum() == 0 and out["BURN"].sum() == 0 and out["LATE"].sum() == 0
     assert ff.insider_cash_earnings(prices, buyers=1, max_accr=-0.05)["CASH"].sum() == 0
     assert "insider_cash_earnings" in ff.WIDE_FAMILIES
+
+
+def test_earnings_run_up_buys_before_the_date_last_year_predicts_from_past_releases_only(monkeypatch):
+    """2026-12-09: the earnings announcement premium (Frazzini-Lamont 2007, Barber et al. 2013). The next
+    release is expected 52 weeks after last year's (same weekday); buy `lead` business days before. Only
+    releases already out are used; a release in the last 45 days (this quarter already reported) cancels it,
+    and later closes change nothing before."""
+    from algo import finder_families as ff, wide
+
+    days = pd.bdate_range("2022-01-03", "2023-12-29")
+    prices = {a: pd.DataFrame({"Close": 50.0, "Volume": 1e6}, index=days) for a in ["ON", "EARLY", "NONE"]}
+    rel = pd.DataFrame({"ticker": ["ON", "EARLY", "EARLY"],
+                        "day": pd.to_datetime(["2022-04-28", "2022-04-28", "2023-04-14"])})
+    monkeypatch.setattr(wide, "load_earnings", lambda: rel)
+    out = ff.earnings_run_up(prices, lead=5)
+    expected = pd.Timestamp("2023-04-27") - pd.offsets.BDay(5)  # 2022-04-28 + 364 days, 5 sessions before
+    hits = out["ON"].index[out["ON"] == 1]
+    assert list(hits) == [expected]
+    assert out["EARLY"].sum() == 0  # reported on 14 Apr 2023, 6 days before: this quarter is done
+    assert out["NONE"].sum() == 0
+    part = ff.earnings_run_up({a: df.loc[:expected] for a, df in prices.items()}, lead=5)
+    assert part["ON"].loc[expected] == 1 and part["ON"].sum() == 1  # known on the day itself
+    assert "earnings_run_up" in ff.WIDE_FAMILIES
