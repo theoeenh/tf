@@ -1,4 +1,4 @@
-# Leaderboard – 2026-12-08 14:24 UTC
+# Leaderboard – 2026-12-09 14:25 UTC
 
 All versions paper-traded side by side since 2026-09-30 19:00:00 UTC (1h bars), same bars, same $100,000 and 0.40% risk per trade. The live account trades **long + trend + blackout + ML**. Early days are noise: look for a version that stays ahead for weeks, and that beats the random-entry twins.
 
@@ -6,27 +6,27 @@ All versions paper-traded side by side since 2026-09-30 19:00:00 UTC (1h bars), 
 
 | version | return | max_dd | trades | win_rate | avg_r | open | skipped |
 |---|---|---|---|---|---|---|---|
-| L/S + news + trend | -2.29% | -15.26% | 192 | 27% | -0.07 | 13 | 246 |
-| long/short | -8.46% | -23.09% | 403 | 29% | -0.13 | 28 | 0 |
-| L/S + trend + blackout + intraday + ML | -9.07% | -12.21% | 121 | 32% | -0.25 | 5 | 740 |
-| long/short + learner | -9.30% | -16.32% | 230 | 27% | -0.18 | 17 | 355 |
+| L/S + news + trend | -3.44% | -15.26% | 194 | 26% | -0.08 | 12 | 253 |
+| L/S + trend + blackout + intraday + ML | -9.23% | -12.21% | 122 | 33% | -0.24 | 5 | 756 |
 | long + trend + blackout + ML + brake 10% | -9.34% | -10.07% | 46 | 17% | -0.55 | 0 | 51 |
-| L/S + news + ML | -11.72% | -14.66% | 101 | 26% | -0.30 | 5 | 496 |
-| L/S + news + trend + blackout + ML | -12.05% | -14.55% | 101 | 25% | -0.36 | 2 | 392 |
-| long/short + learner + news | -13.29% | -15.32% | 168 | 24% | -0.31 | 13 | 428 |
+| long/short + learner | -10.26% | -16.32% | 234 | 26% | -0.19 | 18 | 362 |
+| long/short | -10.62% | -23.09% | 412 | 28% | -0.14 | 28 | 0 |
+| L/S + news + ML | -11.33% | -14.18% | 101 | 27% | -0.29 | 7 | 507 |
+| L/S + news + trend + blackout + ML | -12.41% | -14.55% | 101 | 25% | -0.36 | 3 | 400 |
 | long + trend + blackout + ML + global | -13.43% | -14.49% | 67 | 21% | -0.51 | 0 | 82 |
-| long + trend + blackout + intraday + ML + global | -13.65% | -15.37% | 87 | 26% | -0.43 | 0 | 153 |
+| long + trend + blackout + intraday + ML + global | -13.65% | -15.37% | 87 | 26% | -0.43 | 0 | 154 |
 | long + trend + blackout + ML | -14.39% | -15.68% | 65 | 15% | -0.61 | 0 | 84 |
-| L/S + news + trend + blackout | -14.58% | -15.47% | 166 | 27% | -0.24 | 8 | 323 |
-| long + trend + blackout + intraday + ML | -15.72% | -17.09% | 88 | 20% | -0.55 | 1 | 151 |
-| long + trend + blackout + intraday + ML + insider | -15.95% | -17.01% | 87 | 21% | -0.45 | 0 | 154 |
-| L/S + news + trend + blackout + ML sizing | -16.93% | -19.82% | 95 | 24% | -0.38 | 2 | 395 |
-| L/S + news + blackout | -16.95% | -18.48% | 165 | 28% | -0.30 | 6 | 504 |
+| long/short + learner + news | -14.44% | -15.32% | 170 | 24% | -0.32 | 13 | 437 |
+| long + trend + blackout + intraday + ML | -15.47% | -17.09% | 89 | 21% | -0.53 | 0 | 151 |
+| L/S + news + trend + blackout | -15.90% | -15.90% | 168 | 27% | -0.25 | 11 | 329 |
+| long + trend + blackout + intraday + ML + insider | -15.95% | -17.01% | 87 | 21% | -0.45 | 0 | 155 |
+| L/S + news + trend + blackout + ML sizing | -17.40% | -19.88% | 95 | 24% | -0.38 | 3 | 403 |
+| L/S + news + blackout | -17.50% | -18.48% | 166 | 28% | -0.31 | 11 | 514 |
 | long + trend + blackout + ML + insider | -18.17% | -18.94% | 73 | 14% | -0.66 | 0 | 77 |
-| long only + learner | -28.66% | -28.97% | 107 | 8% | -0.84 | 5 | 123 |
-| random entries, long/short (avg of 5) | -33.32% | -34.45% | 850 | 34% | -0.20 | 0 | 0 |
-| long only | -36.21% | -37.37% | 198 | 11% | -0.77 | 7 | 0 |
-| random entries, long only (avg of 5) | -46.93% | -49.78% | 489 | 19% | -0.62 | 0 | 0 |
+| long only + learner | -28.44% | -28.98% | 107 | 8% | -0.84 | 9 | 123 |
+| random entries, long/short (avg of 5) | -28.70% | -31.06% | 840 | 36% | -0.19 | 0 | 0 |
+| long only | -35.81% | -37.37% | 198 | 11% | -0.77 | 13 | 0 |
+| random entries, long only (avg of 5) | -40.24% | -45.18% | 503 | 21% | -0.56 | 0 | 0 |
 
 ## Strategy leaderboard (long + trend + blackout + ML)
 
@@ -86,5 +86,5 @@ Sum of R (1R = the planned loss) per strategy and asset. *Skipped* = trades the 
 ## ML learner, out of sample
 
 Refitted 46 times. 5287 trades judged before their outcome was known.
-AUC 0.53 (0.50 = no better than chance). Taken: 2305 trades, avg +0.04R. Skipped: 2982, avg -0.04R.
+AUC 0.53 (0.50 = no better than chance). Taken: 2309 trades, avg +0.04R. Skipped: 2978, avg -0.04R.
 

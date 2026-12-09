@@ -1,0 +1,224 @@
+[
+ {
+  "asset": "BTC",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "Fed (FOMC) rate decision, Wed 9 Dec"
+  ],
+  "reasoning": "No view. Down 27% in a month, below its 200-day average; headlines mix ETF buyers returning with quantum-security fears, and a Fed hike is expected today. Nothing in the brief says which way it goes. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "ETH",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "Fed (FOMC) rate decision, Wed 9 Dec"
+  ],
+  "reasoning": "No view. Down 21.6% in a month; the headlines are an SEC custody proposal and new perpetual futures, neither with a clear direction for the next weeks. The Fed decision today can move all risk assets. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "SOL",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "Fed (FOMC) rate decision, Wed 9 Dec"
+  ],
+  "reasoning": "No view. Down 20.6% in a month; its news tone data stop at 29 Oct, and the headlines are about bitcoin and other coins. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "NVDA",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "NVDA delayed 10-Q deadline, Wed 9 Dec",
+   "Fed (FOMC) rate decision, Wed 9 Dec"
+  ],
+  "reasoning": "No view. Down 30% in a month; headlines say today is its delayed 10-Q deadline and some analysts expect it to miss it. That can gap the price either way, and the brief cannot say which. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "TSLA",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "Fed (FOMC) rate decision, Wed 9 Dec"
+  ],
+  "reasoning": "No view. The SpaceX merger is off and a large stake unlocks this month; headlines pull both ways and the brief gives no way to weigh them. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "GOLD",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "Fed (FOMC) rate decision, Wed 9 Dec"
+  ],
+  "reasoning": "No view. Up 4.2% in a week, down 7.5% in a month, below its 200-day average; headlines tie it to today's Fed decision, which the brief cannot call. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "SILVER",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "Fed (FOMC) rate decision, Wed 9 Dec"
+  ],
+  "reasoning": "No view. Up 4.4% in a week after a long fall; news tone data stop at 19 Nov and the headlines are opinion pieces. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "AAPL",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "Fed (FOMC) rate decision, Wed 9 Dec"
+  ],
+  "reasoning": "No view. Up 3.5% in a month, above its 200-day average, weak trend (ADX 12); headlines are market-size forecasts and a 10-year return piece. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "MSFT",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "Fed (FOMC) rate decision, Wed 9 Dec"
+  ],
+  "reasoning": "No view. Down 10% in a month, above its 200-day average; the headlines are about staff policy and other companies. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "AMZN",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "Fed (FOMC) rate decision, Wed 9 Dec"
+  ],
+  "reasoning": "No view. Flat, no trend (ADX 8); the headlines are a grocery delivery expansion and opinion pieces. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "META",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "Fed (FOMC) rate decision, Wed 9 Dec"
+  ],
+  "reasoning": "No view. Up 8.3% in a month; one headline says it rose 6% while chipmakers fell, another that it lost an EU court challenge on behavioural ads. Mixed news, no edge. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "GOOGL",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "Fed (FOMC) rate decision, Wed 9 Dec"
+  ],
+  "reasoning": "No view. Flat over a month, below its 200-day average; the headlines are general AI pieces and market forecasts. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "AMD",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "Fed (FOMC) rate decision, Wed 9 Dec"
+  ],
+  "reasoning": "No view. Down 9.6% in a week; leadership changes and an ARK purchase are in the news, neither a clear signal. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "AVGO",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "AVGO earnings, Wed 9 Dec",
+   "Fed (FOMC) rate decision, Wed 9 Dec"
+  ],
+  "reasoning": "No view. Earnings today, on the same day as the Fed decision; a headline calls it a 'major test' and another says AI capex has peaked. The report can gap the price either way. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "NFLX",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "Fed (FOMC) rate decision, Wed 9 Dec"
+  ],
+  "reasoning": "No view. Down 6.2% in a month; ad revenue missed its own forecast but the forward P/E is low. Nothing scheduled. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "JPM",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "Fed (FOMC) rate decision, Wed 9 Dec"
+  ],
+  "reasoning": "No view. Down 6.9% in a month; the headlines are about its research and ETFs, not the bank. The Fed decision today can move banks either way. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "XOM",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "Fed (FOMC) rate decision, Wed 9 Dec"
+  ],
+  "reasoning": "No view. Flat over a week and a month, above its 200-day average; the headlines are old and general. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "COIN",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "Fed (FOMC) rate decision, Wed 9 Dec"
+  ],
+  "reasoning": "No view. Down 26.8% in a month with bitcoin; ARK keeps buying and Binance is close to overtaking it; its price follows crypto, which the brief cannot call. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "QQQ",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "Fed (FOMC) rate decision, Wed 9 Dec"
+  ],
+  "reasoning": "No view. Down 3% in a week, below its 200-day average; futures fell pre-bell ahead of the Fed decision and Nvidia's delayed report. The brief does not say which way they resolve. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "IWM",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "Fed (FOMC) rate decision, Wed 9 Dec"
+  ],
+  "reasoning": "No view. Flat; the headlines are old and generic. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "TLT",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "Fed (FOMC) rate decision, Wed 9 Dec"
+  ],
+  "reasoning": "No view. Headlines expect a Fed hike today, possibly bigger than expected, while others say inflation has peaked; bonds will move on the decision, but the brief cannot tell what is priced in. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "USO",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "Fed (FOMC) rate decision, Wed 9 Dec"
+  ],
+  "reasoning": "No view. Down 7.6% in a month, above its 200-day average; the headlines are a week old. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ }
+]
