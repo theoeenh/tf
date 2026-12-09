@@ -1,6 +1,6 @@
 # F – Options
 
-Updated 2026-12-09 14:08 UTC. **Equity $88,482** (-11.52% since start). From 20 Oct: one SPY put spread a week (selling insurance on the S&P 500), plus calls and put spreads on account D's insider signals. Bearish playbooks paused (no tested bearish signal); positions opened before keep their own exit rules.
+Updated 2026-12-09 14:14 UTC. **Equity $88,482** (-11.52% since start). From 20 Oct: one SPY put spread a week (selling insurance on the S&P 500), plus calls and put spreads on account D's insider signals. Bearish playbooks paused (no tested bearish signal); positions opened before keep their own exit rules.
 
 Active playbooks: spy_put_spread, long_call, bull_put_spread; stock signals from account D.
 
@@ -10,7 +10,7 @@ Active playbooks: spy_put_spread, long_call, bull_put_spread; stock signals from
 | long_put | 0 | 6 | $-1,046 | $+0 | 2 / 6 |
 | bull_put_spread | 3 | 14 | $-7,369 | $-1,136 | 4 / 14 |
 | bear_call_spread | 0 | 6 | $-317 | $+0 | 4 / 6 |
-| spy_put_spread | 4 | 4 | $-1,016 | $-133 | 1 / 4 |
+| spy_put_spread | 4 | 4 | $-1,016 | $-115 | 1 / 4 |
 
 ## Open positions
 
@@ -27,7 +27,7 @@ Active playbooks: spy_put_spread, long_call, bull_put_spread; stock signals from
 
 ## Alpaca vs book
 
-Alpaca values the positions at $1,672; at the quotes' mid they are worth $2,778 (difference $-1,106).
+Alpaca values the positions at $1,672; at the quotes' mid they are worth $2,822 (difference $-1,150).
 
 | leg | Alpaca qty | Alpaca value | value at mid | check |
 |---|---|---|---|---|
@@ -40,11 +40,11 @@ Alpaca values the positions at $1,672; at the quotes' mid they are worth $2,778 
 | ETN270115P00310000 | 1 | $1,030 | $1,076 | ok |
 | ETN270115P00330000 | -1 | $-1,930 | $-1,882 | ok |
 | FUN270115C00010000 | 14 | $1,960 | $2,170 | ok |
-| SPY261231P00649000 | 1 | $159 | $164 | ok |
-| SPY261231P00676000 | 1 | $311 | $326 | ok |
-| SPY261231P00679000 | -1 | $-364 | $-356 | ok |
-| SPY261231P00707000 | -1 | $-819 | $-788 | ok |
-| SPY270108P00665000 | 1 | $329 | $344 | ok |
-| SPY270108P00680000 | 1 | $467 | $488 | ok |
-| SPY270108P00692000 | -1 | $-671 | $-656 | ok |
-| SPY270108P00711000 | -1 | $-1,090 | $-1,058 | ok |
+| SPY261231P00649000 | 1 | $157 | $164 | ok |
+| SPY261231P00676000 | 1 | $304 | $321 | ok |
+| SPY261231P00679000 | -1 | $-363 | $-350 | ok |
+| SPY261231P00707000 | -1 | $-795 | $-768 | ok |
+| SPY270108P00665000 | 1 | $309 | $328 | ok |
+| SPY270108P00680000 | 1 | $456 | $480 | ok |
+| SPY270108P00692000 | -1 | $-667 | $-640 | ok |
+| SPY270108P00711000 | -1 | $-1,079 | $-1,026 | ok |
