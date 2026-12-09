@@ -189,7 +189,6 @@ BKNG,Consumer Discretionary,sp500
 BKR,Energy,sp500
 BKU,Financials,sp600
 BL,Information Technology,sp600
-BLFS,Health Care,sp600
 BLK,Financials,sp500
 BLKB,Information Technology,sp600
 BMI,Information Technology,sp600
@@ -365,7 +364,6 @@ CVSA,Consumer Discretionary,sp600
 CVX,Energy,sp500
 CW,Industrials,sp400
 CWEN,Utilities,sp600
-CWEN-A,Utilities,sp600
 CWK,Real Estate,sp600
 CWST,Industrials,sp600
 CWT,Utilities,sp600
@@ -554,6 +552,7 @@ FOXA,Communication Services,sp500
 FOXF,Consumer Discretionary,sp600
 FR,Real Estate,sp400
 FRPT,Consumer Staples,sp600
+FRSH,Information Technology,sp600
 FRT,Real Estate,sp500
 FSLR,Information Technology,sp500
 FSS,Industrials,sp600
@@ -1170,6 +1169,7 @@ RSI,Consumer Discretionary,sp600
 RTX,Industrials,sp500
 RUN,Industrials,sp600
 RUSHA,Industrials,sp600
+RUSHB,Industrials,sp600
 RVTY,Health Care,sp500
 RXO,Industrials,sp600
 RYAN,Financials,sp400

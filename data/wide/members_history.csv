@@ -370,7 +370,7 @@ BLD,sp600,2018-09-01,2021-04-01,Consumer Discretionary
 BLD,sp400,2021-01-01,2026-08-01,Consumer Discretionary
 BLDR,sp400,2021-01-01,2024-01-01,Industrials
 BLDR,sp500,2024-01-01,2026-10-01,Industrials
-BLFS,sp600,2021-09-01,,Health Care
+BLFS,sp600,2021-09-01,2026-12-09,Health Care
 BLK,sp500,2015-12-01,,Financials
 BLKB,sp400,2017-07-01,2026-07-01,Information Technology
 BLKB,sp600,2026-08-01,,Information Technology
@@ -739,7 +739,7 @@ CVSA,sp600,2026-05-01,,Consumer Discretionary
 CVX,sp500,2015-12-01,,Energy
 CW,sp400,2017-01-01,,Industrials
 CWEN,sp600,2023-12-01,,Utilities
-CWEN-A,sp600,2023-12-01,,Utilities
+CWEN-A,sp600,2023-12-01,2026-12-09,Utilities
 CWK,sp600,2023-01-01,,Real Estate
 CWST,sp600,2026-01-01,,Industrials
 CWT,sp600,2018-09-01,,Utilities
@@ -1124,6 +1124,7 @@ FRAN,sp600,2018-09-01,2021-04-01,Consumer Discretionary
 FRC,sp500,2019-02-01,2023-05-01,Financials
 FRGI,sp600,2018-09-01,2022-05-01,Consumer Discretionary
 FRPT,sp600,2025-04-01,,Consumer Staples
+FRSH,sp600,2026-12-09,,Information Technology
 FRT,sp400,2015-12-01,2017-01-01,Financials
 FRT,sp500,2016-02-01,,Real Estate
 FSB,sp600,2018-09-01,2021-04-01,Financials
@@ -2370,6 +2371,7 @@ RTX,sp500,2020-05-01,,Industrials
 RUN,sp400,2021-01-01,2024-04-01,Industrials
 RUN,sp600,2024-05-01,,Industrials
 RUSHA,sp600,2024-02-01,,Industrials
+RUSHB,sp600,2026-12-09,,Industrials
 RUTH,sp600,2018-09-01,2023-07-01,Consumer Discretionary
 RVTY,sp500,2023-06-01,,Health Care
 RWT,sp600,2018-09-01,2026-08-01,Real Estate
