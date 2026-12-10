@@ -5,8 +5,6 @@ Started 2026-10-05 with $100,000. Data through 2026-12-09. **Equity $99,747** (-
 
 Early test of the finder's best candidate (13/14 checks, NOT graduated: it fails the luck check): buy an Industrials stock (S&P 1500) the day 3+ insiders have bought it in the open market within 90 days, hold 60 sessions, stop 2.5 ATR, 0.4% of equity at risk per trade. User's go 2026-10-05.
 
-**No new entries: insider filings missing between 2026-12-04 and 2026-12-10 (the data download is catching up).**
-
 ## Open positions
 
 - **BA** 31.02 shares, entry 163.88, stop 151.01, now 162.40 (-0.12R)
