@@ -444,8 +444,12 @@ def update_insider_recent(days: int | None = None, tickers=None, name: str = "in
             try:
                 items = json.loads(_sec(f"https://www.sec.gov/Archives/edgar/daily-index/{yq[0]}/QTR{yq[1]}/index.json"))
                 listed[yq] = {i["name"] for i in items["directory"]["item"]}
-                log.info("SEC daily index %dQ%d: %d files, the last form lists %s", yq[0], yq[1], len(listed[yq]),
-                         sorted(n for n in listed[yq] if n.startswith("form."))[-3:])
+                forms = sorted(n for n in listed[yq] if n.startswith("form."))
+                last = forms[-1].split(".")[1] if forms else ""
+                newer = sorted(n for n in listed[yq] if not n.startswith("form.") and n.count(".") >= 2
+                               and n.split(".")[1].isdigit() and n.split(".")[1] > last)
+                log.info("SEC daily index %dQ%d: %d files, the last form lists %s; other files after it: %s",
+                         yq[0], yq[1], len(listed[yq]), forms[-3:], newer[:12])
             except (OSError, ValueError, KeyError) as exc:
                 log.info("SEC daily index %dQ%d listing unreadable (%s)", yq[0], yq[1], exc)
                 listed[yq] = None
