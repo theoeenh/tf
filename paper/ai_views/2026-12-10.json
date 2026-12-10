@@ -1,0 +1,222 @@
+[
+ {
+  "asset": "BTC",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "US inflation data, Thu 10 Dec"
+  ],
+  "reasoning": "No view. Up 11% in a week after a 27% monthly fall; a headline says it jumped on today's inflation data and gave it all back in minutes. Nothing in the brief says which way the next weeks go. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "ETH",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "US inflation data, Thu 10 Dec"
+  ],
+  "reasoning": "No view. Up 6.9% in a week, down 14.9% in a month; the headlines are about ETF flows and banks, no clear direction. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "SOL",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "US inflation data, Thu 10 Dec"
+  ],
+  "reasoning": "No view. Up 8.3% in a week; its news tone data stop at 29 Oct and the headlines are not about it. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "NVDA",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "US inflation data, Thu 10 Dec"
+  ],
+  "reasoning": "No view. Its delayed 10-Q was filed (headlines discuss its details) and the CEO faces a House hearing; down 25% in a month. The brief gives no way to tell how the market will take either. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "TSLA",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "US inflation data, Thu 10 Dec"
+  ],
+  "reasoning": "No view. Down 17.8% in a week; the headlines are opinion pieces both ways. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "GOLD",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "US inflation data, Thu 10 Dec"
+  ],
+  "reasoning": "No view. Up 5.2% in a week; a headline says it jumped on today's inflation data and gave it back. Below its 200-day average. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "SILVER",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "US inflation data, Thu 10 Dec"
+  ],
+  "reasoning": "No view. Up 5.6% in a week after a long fall; the headlines are old opinion pieces. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "AAPL",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "US inflation data, Thu 10 Dec"
+  ],
+  "reasoning": "No view. Flat, weak trend (ADX 11), above its 200-day average; a headline says it is up 29% this year while tech slumps, which is not an edge for the next weeks. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "MSFT",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "US inflation data, Thu 10 Dec"
+  ],
+  "reasoning": "No view. Down 15.8% in a month; a headline says its spending warning worries Wall Street again, but the brief gives no figures. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "AMZN",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "US inflation data, Thu 10 Dec"
+  ],
+  "reasoning": "No view. Flat, no trend (ADX 8); opinion pieces only. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "META",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "US inflation data, Thu 10 Dec"
+  ],
+  "reasoning": "No view. Flat; an EU court ruling on information requests and general AI news, nothing that moves the next weeks. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "GOOGL",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "US inflation data, Thu 10 Dec"
+  ],
+  "reasoning": "No view. Below its 200-day average; general AI pieces. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "AMD",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "US inflation data, Thu 10 Dec"
+  ],
+  "reasoning": "No view. Down 13.9% in a month; it says AI chip demand is limited by supply and expects 80%+ growth in 2027, but that guidance is already public and the stock fell with the chip sector. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "AVGO",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "US inflation data, Thu 10 Dec"
+  ],
+  "reasoning": "No view. Earnings are out: headlines say it beat forecasts and raised its AI outlook, but chip stocks were 'mixed' and the Dow fell 600 points on inflation data. The reaction is already in the price by the time this is read. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "NFLX",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "US inflation data, Thu 10 Dec"
+  ],
+  "reasoning": "No view. Down 6.3% in a month; a well-known investor bought shares, which is not a dated event. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "JPM",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "US inflation data, Thu 10 Dec"
+  ],
+  "reasoning": "No view. Down 8.6% in a month; a headline says the yield curve is the flattest since 2024, which hurts banks' margins, but the brief does not say how much is priced in. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "XOM",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "US inflation data, Thu 10 Dec"
+  ],
+  "reasoning": "No view. Flat, above its 200-day average; no news that matters. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "COIN",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "US inflation data, Thu 10 Dec"
+  ],
+  "reasoning": "No view. Down 21% in a month; quantum-security headlines and a 'winning big' piece pull both ways; its price follows crypto. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "QQQ",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "US inflation data, Thu 10 Dec"
+  ],
+  "reasoning": "No view. Headlines say the Dow fell 600 points on inflation data today, after hawkish Fed signals; whether that continues the brief cannot say. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "IWM",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "US inflation data, Thu 10 Dec"
+  ],
+  "reasoning": "No view. Down 3.6% in a month; old generic headlines. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "TLT",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "US inflation data, Thu 10 Dec"
+  ],
+  "reasoning": "No view. Up 1.6% in a week; the Fed raised its signals to hawkish and today's inflation data moved markets, but the brief does not give the figures or what is priced in. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "USO",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "US inflation data, Thu 10 Dec"
+  ],
+  "reasoning": "No view. Down 5.7% in a week; week-old generic headlines. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ }
+]
