@@ -748,6 +748,30 @@ def test_insider_repeat_fires_on_the_same_owners_second_buy(monkeypatch):
     assert ff.insider_repeat(prices, buys=3, window=60)["AAA"].sum() == 0
 
 
+def test_insider_track_record_counts_only_past_buys_whose_outcome_is_already_known(monkeypatch):
+    """2026-12-10: an insider whose earlier purchases worked (the stock higher 60 sessions later) buys
+    again. An earlier buy counts only once its 60 sessions have passed by the signal day."""
+    from algo import finder_families as ff
+
+    days = pd.bdate_range("2021-01-04", periods=400)
+    i = np.arange(len(days))
+    prices = {"UP": pd.DataFrame({"Close": pd.Series(100.0 + i, index=days)}),
+              "DOWN": pd.DataFrame({"Close": pd.Series(100.0 - 0.1 * i, index=days)}),
+              "NEW": pd.DataFrame({"Close": pd.Series(50.0, index=days)})}
+    buy = lambda o, a, k: dict(ticker=a, owner=o, filed=days[k], code="P", price=1.0, shares=1)  # noqa: E731
+    t = pd.DataFrame([buy("good", "UP", 10), buy("good", "UP", 20), buy("good", "NEW", 100),     # 2 known wins
+                      buy("bad", "DOWN", 10), buy("bad", "DOWN", 20), buy("bad", "NEW", 230),    # 2 known losses
+                      buy("early", "UP", 10), buy("early", "UP", 20), buy("early", "NEW", 75)])  # 1 known by day 75
+    monkeypatch.setattr(ff, "_insider", lambda code="P": t)
+    out = ff.insider_track_record(prices, past=2, hit=0.67)
+    assert list(out["NEW"].index[out["NEW"] == 1]) == [days[100]]
+    assert out["UP"].sum() == 0 and out["DOWN"].sum() == 0
+    part = ff.insider_track_record({a: df.iloc[:101] for a, df in prices.items()}, past=2, hit=0.67)
+    assert part["NEW"].iloc[100] == 1 and part["NEW"].sum() == 1  # known on the day itself
+    assert ff.insider_track_record(prices, past=3, hit=0.67)["NEW"].sum() == 0
+    assert "insider_track_record" in ff.WIDE_FAMILIES
+
+
 def test_insider_market_stress_needs_a_falling_market_up_to_that_day(monkeypatch):
     from algo import finder_families as ff
 

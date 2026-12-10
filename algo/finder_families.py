@@ -645,6 +645,41 @@ def insider_repeat(prices: dict, buys: int = 2, window: int = 60) -> dict:
     return out
 
 
+def insider_track_record(prices: dict, past: int = 2, hit: float = 0.67, horizon: int = 60) -> dict:
+    """An insider with a record buys again: the filing day of an open-market purchase by someone whose
+    earlier purchases (any of our stocks, at least `past` of them) ended higher `horizon` sessions after
+    their filing day at least `hit` of the time. Insiders differ (Cohen-Malloy-Pomorski 2012: routine
+    buyers carry no information, the others do); a record of buys that worked is a plain way to tell them
+    apart. An earlier buy counts only once its `horizon` sessions have closed by the signal day, so the
+    record uses closes up to that day only. One signal per stock per 90 days. Written down before scoring
+    (2026-12-10), a few versions."""
+    t = _insider("P")
+    out = {a: pd.Series(0, df.index) for a, df in prices.items()}
+    t = t[t["ticker"].isin(list(prices))] if len(t) else t
+    if not len(t):
+        return out
+    buys = t.assign(day=pd.to_datetime(t["filed"]).dt.normalize())[["owner", "ticker", "day"]].drop_duplicates()
+    rec = []
+    for a, g in buys.groupby("ticker"):
+        idx, close = prices[a].index, prices[a]["Close"].to_numpy(dtype=float)
+        for (o, _), p in zip(g[["owner", "day"]].itertuples(index=False), _on_days(g["day"], idx)):
+            if p < len(idx):
+                q = p + horizon
+                rec.append((o, a, idx[p], int(p), idx[q] if q < len(idx) else pd.NaT,
+                            close[q] / close[p] - 1 if q < len(idx) and close[p] > 0 else np.nan))
+    r = pd.DataFrame(rec, columns=["owner", "ticker", "on", "p", "known", "ret"])
+    hits = {a: [] for a in prices}
+    for _, g in r.groupby("owner"):
+        done = g.dropna(subset=["known", "ret"])
+        for row in g.itertuples(index=False):
+            prev = done[done["known"] <= row.on]  # outcomes closed by this filing day's close
+            if len(prev) >= past and (prev["ret"] > 0).mean() >= hit:
+                hits[row.ticker].append(row.p)
+    for a, df in prices.items():
+        out[a] = pd.Series(_once_per(hits[a], df.index), df.index)
+    return out
+
+
 def insider_market_stress(prices: dict, buyers: int = 1, drop: float = 0.05) -> dict:
     """Insiders buying while the whole market is falling: an insider cluster (insider_cluster, 30 days)
     kept only when the median stock of the universe lost at least `drop` over the last 20 sessions
@@ -2103,4 +2138,9 @@ WIDE_FAMILIES = {
     # year's release predicts and held through it (short holds: the effect is around the release).
     "earnings_run_up": (earnings_run_up, {"lead": [3, 6]},
                         {"rules": ["hold 5 days", "hold 10 days"], "segments": ["sp1500"], "trend": False}),
+    # 2026-12-10: back to insiders, the strongest source so far, but asking who buys: someone whose earlier
+    # buys worked (their outcome known by the signal day). The rules of the insider families.
+    "insider_track_record": (insider_track_record, {"past": [2, 3], "hit": [0.67]},
+                             {"rules": ["hold 40 days", "trailing 3 ATR, out in 60 days"], "segments": ["sp1500"],
+                              "trend": False}),
 }
