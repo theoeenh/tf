@@ -36,6 +36,18 @@
   "bar": "2026-12-09"
  },
  {
+  "asset": "CMI",
+  "ticker": "CMI",
+  "strategy": "insider_low_short",
+  "qty": 7.921745595421487,
+  "stop": 395.56963022941085,
+  "target": null,
+  "mark": 441.97,
+  "entry": 438.63921,
+  "r": 0.07070180100868326,
+  "bar": "2026-12-09"
+ },
+ {
   "asset": "CNH",
   "ticker": "CNH",
   "strategy": "insider_low_short",
@@ -81,6 +93,18 @@
   "mark": 387.73,
   "entry": 384.51216,
   "r": 0.07121793754834504,
+  "bar": "2026-12-09"
+ },
+ {
+  "asset": "ESE",
+  "ticker": "ESE",
+  "strategy": "insider_low_short",
+  "qty": 13.929744565902196,
+  "stop": 199.1865179907953,
+  "target": null,
+  "mark": 225.58,
+  "entry": 220.760645,
+  "r": 0.17990994780631284,
   "bar": "2026-12-09"
  },
  {

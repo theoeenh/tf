@@ -1,21 +1,21 @@
 # D – Insider + low short, bought at the open (timing test)
 
 Strategy: `1591c2bcb6` insider_low_short(buyers=1, max_rank=0.3) | stop_atr=3.0, rr=None, trail_atr=3.0, max_bars=60 | no trend filter | S&P 1500, daily
-Started 2026-10-12 with $100,000. Data through 2026-12-09. **Equity $94,070** (-5.93%).
+Started 2026-10-12 with $100,000. Data through 2026-12-09. **Equity $94,164** (-5.84%).
 
 Since 12 Oct 2026 the finder's most active 13/14 candidate (`1591c2bcb6`, NOT graduated: it fails the luck check): buy an S&P 1500 stock the day an insider buys it in the open market (first purchase in 90 days) while short sellers are not betting against it (20-day short share of off-exchange volume, FINRA, in the lowest 30% of the S&P 1500). Stop 3 ATR trailing, out after 60 sessions, 0.4% of equity at risk per trade. From 7 Dec 2026 (user's go 2026-12-06): the same rule as account A, so D tests the other buy timing: its buys go at the open, A's 15 minutes after it (from 16 Nov). Same stocks, same days: the fill against the paper's opening price is compared trade by trade (paper/research/2026-12-06-review.md). A finder graduate would take this account over.
-
-**No new entries: insider filings missing between 2026-12-04 and 2026-12-10 (the data download is catching up).**
 
 ## Open positions
 
 - **ALG** 23.17 shares, entry 133.19, stop 135.03, now 148.28 (+0.94R)
 - **BKR** 60.68 shares, entry 46.28, stop 44.66, now 48.72 (+0.38R)
 - **BX** 31.23 shares, entry 120.02, stop 112.23, now 118.93 (-0.09R)
+- **CMI** 7.92 shares, entry 438.64, stop 395.57, now 441.97 (+0.07R)
 - **CNH** 230.10 shares, entry 11.47, stop 10.87, now 12.06 (+0.35R)
 - **COHR** 5.59 shares, entry 229.86, stop 199.15, now 240.76 (+0.15R)
 - **DOCN** 14.94 shares, entry 78.98, stop 61.95, now 80.69 (+0.07R)
 - **ELV** 8.03 shares, entry 384.51, stop 351.23, now 387.73 (+0.07R)
+- **ESE** 13.93 shares, entry 220.76, stop 199.19, now 225.58 (+0.18R)
 - **ETN** 7.04 shares, entry 337.80, stop 308.65, now 336.56 (-0.02R)
 - **FICO** 2.79 shares, entry 705.05, stop 635.64, now 643.17 (-0.44R)
 - **FUN** 167.11 shares, entry 11.64, stop 9.72, now 11.01 (-0.26R)
