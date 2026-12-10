@@ -403,6 +403,28 @@ def _sec(url: str) -> bytes:
     raise OSError(f"SEC refused {url}")
 
 
+def _form4_entries(text: str, kind: str = "form") -> list[tuple[int, str]]:
+    """(filer CIK, file name) of the Form 4 lines of an SEC daily index. form.<day>.idx starts each line
+    with the form type; company.<day>.idx has it in a fixed column after the company name, found from the
+    header ("Form Type" up to "CIK"). Amendments (4/A) and other forms are left out."""
+    lines = text.splitlines()
+    if kind == "company":
+        head = next((h for h in lines if h.startswith("Company Name") and "Form Type" in h and "CIK" in h), None)
+        if head is None:
+            return []
+        a, b = head.index("Form Type"), head.index("CIK")
+    out = []
+    for line in lines:
+        if (line[a:b].strip() != "4") if kind == "company" else not line.startswith("4 "):
+            continue
+        parts = line.split()
+        try:
+            out.append((int(parts[-3]), parts[-1]))
+        except (ValueError, IndexError):
+            continue
+    return out
+
+
 def update_insider_recent(days: int | None = None, tickers=None, name: str = "insider_recent") -> pd.DataFrame:
     """Form 4 filings since the last published quarter, from the SEC's daily indexes: the filings of
     our companies (issuer CIK), parsed like the insider module (open-market P / S). Days already read
@@ -436,9 +458,11 @@ def update_insider_recent(days: int | None = None, tickers=None, name: str = "in
 
     listed: dict[tuple, set | None] = {}
 
-    def published(d) -> bool | None:
-        """Is the day's index on the SEC's quarter listing? (a missing day, e.g. a holiday, answers
-        403 like a block would). None when the listing itself cannot be read."""
+    def daily_file(d) -> str | bool | None:
+        """The day's index on the SEC's quarter listing: form.<day>.idx, or company.<day>.idx when only that
+        one is there (the same filings sorted by company: SEC posted only those for 7-9 Dec 2026). False when
+        neither is (a missing day, e.g. a holiday, answers 403 like a block would); None when the listing
+        itself cannot be read."""
         yq = (d.year, (d.month - 1) // 3 + 1)
         if yq not in listed:
             try:
@@ -453,21 +477,26 @@ def update_insider_recent(days: int | None = None, tickers=None, name: str = "in
             except (OSError, ValueError, KeyError) as exc:
                 log.info("SEC daily index %dQ%d listing unreadable (%s)", yq[0], yq[1], exc)
                 listed[yq] = None
-        return None if listed[yq] is None else f"form.{d:%Y%m%d}.idx" in listed[yq]
+        if listed[yq] is None:
+            return None
+        return next((f"{k}.{d:%Y%m%d}.idx" for k in ("form", "company") if f"{k}.{d:%Y%m%d}.idx" in listed[yq]),
+                    False)
 
     for d in days_:
         key = d.strftime("%Y%m%d")
         if key in done and d < today - pd.Timedelta(days=3):  # the last days are read again (late index)
             continue
         q = (d.month - 1) // 3 + 1
-        if published(d) is False:
+        src = daily_file(d)
+        if src is False:
             if d < today - pd.Timedelta(days=5):
                 done.add(key)  # a holiday: no index will come
             else:
                 log.info("%s: not on SEC's daily index list yet", key)
             continue
+        src = src or f"form.{key}.idx"  # listing unreadable: try the usual file
         try:
-            raw = _sec(f"https://www.sec.gov/Archives/edgar/daily-index/{d.year}/QTR{q}/form.{key}.idx")
+            raw = _sec(f"https://www.sec.gov/Archives/edgar/daily-index/{d.year}/QTR{q}/{src}")
         except OSError as exc:
             if "refused" in str(exc):  # still blocked after the long waits: keep what we have, next run goes on
                 log.warning("SEC keeps refusing: stopping at %s, progress saved", key)
@@ -475,15 +504,11 @@ def update_insider_recent(days: int | None = None, tickers=None, name: str = "in
             log.info("%s: no daily index (%s)", key, exc)
             continue  # holiday / not published yet
         seen = set()
-        for line in raw.decode("latin-1").splitlines():
-            if not line.startswith("4 "):
-                continue
-            parts = line.split()
-            fname = parts[-1]
-            try:
-                cik = int(parts[-3])
-            except ValueError:
-                continue
+        entries = _form4_entries(raw.decode("latin-1"), src.split(".")[0])
+        if src.startswith("company.") and not entries:  # a trading day has hundreds: the layout was not read
+            log.warning("%s: no Form 4 line found in %s, the day stays unread", key, src)
+            continue
+        for cik, fname in entries:
             tick = cik_to_ticker.get(cik)
             acc = fname.rsplit("/", 1)[-1].replace(".txt", "")
             if tick not in ours or acc in seen:
@@ -504,7 +529,7 @@ def update_insider_recent(days: int | None = None, tickers=None, name: str = "in
                              "role": role, "title": ins._tag(xml, "officerTitle"), "code": r["code"],
                              "shares": r["shares"], "price": r["price"], "value": r["value"], "plan": r["plan"]})
         done.add(key)
-        log.info("Form 4 %s: %d of our companies' filings", key, len(seen))
+        log.info("Form 4 %s: %d of our companies' filings (%s)", key, len(seen), src)
         save()  # after every day: an interruption loses nothing
     return save()
 

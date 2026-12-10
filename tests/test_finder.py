@@ -527,6 +527,57 @@ def test_insider_recent_skips_days_missing_from_the_sec_listing(tmp_path, monkey
     assert "20260703" in done and "20260702" in done and "20260706" in done
 
 
+def test_insider_recent_reads_the_company_sorted_index_when_the_form_sorted_one_is_missing(tmp_path, monkeypatch):
+    """2026-12-10: SEC posted only company.<day>.idx for 7-9 Dec (the same filings, sorted by company name,
+    the form type in a column after the name). A day without form.<day>.idx is read from it; only Form 4
+    lines count (not 4/A, not S-4), and a day with neither list is still skipped."""
+    import json as _json
+    from algo import insider, wide
+
+    monkeypatch.setattr(wide, "WIDE_DIR", tmp_path)
+    monkeypatch.setattr(wide, "_bulk_end", lambda: pd.Timestamp("2026-06-30"))
+    monkeypatch.setattr(insider, "cik", lambda t: 1)
+    monkeypatch.setattr(insider, "INSIDER_DIR", tmp_path / "insider")
+    insider.INSIDER_DIR.mkdir(parents=True, exist_ok=True)
+    (insider.INSIDER_DIR / "company_tickers.json").write_text(_json.dumps(
+        {"0": {"cik_str": 1, "ticker": "AAA"}, "1": {"cik_str": 2, "ticker": "BBB"}}))
+    head = ("Description:           Daily Index of EDGAR Dissemination Feed by Company Name\n\n"
+            f"{'Company Name':<62}{'Form Type':<12}{'CIK':<12}{'Date Filed':<12}File Name\n" + "-" * 140 + "\n")
+    row = lambda name, form, cik, f: f"{name:<62}{form:<12}{cik:<12}{'20260706':<12}edgar/data/{cik}/{f}.txt\n"  # noqa: E731
+    company = head + row("AAA CORP", "4", 1, "0001-26-000001") + row("AAA CORP", "4/A", 1, "0001-26-000002") \
+        + row("BBB HOLDINGS INC", "S-4", 2, "0002-26-000003") + row("BBB HOLDINGS INC", "8-K", 2, "0002-26-000004")
+    asked = []
+
+    def sec(url):
+        asked.append(url)
+        if url.endswith("index.json"):
+            names = ["form.20260702.idx", "company.20260702.idx", "company.20260706.idx", "company.20260707.idx"]
+            return _json.dumps({"directory": {"item": [{"name": n} for n in names]}}).encode()
+        if "form.20260702" in url:
+            return b"header\n"
+        if "company.20260706" in url:
+            return company.encode("latin-1")
+        if "company.20260707" in url:
+            return b"a layout we cannot read\n"  # must not count as a day read with no filings
+        if url.endswith(".txt"):
+            return b"<issuerTradingSymbol>AAA</issuerTradingSymbol><isOfficer>1</isOfficer>"
+        raise OSError("SEC refused " + url)
+
+    monkeypatch.setattr(wide, "_sec", sec)
+    monkeypatch.setattr(insider, "parse", lambda xml: [
+        {"owner": "9", "code": "P", "shares": 100.0, "price": 10.0, "value": 1000.0, "plan": False}])
+    monkeypatch.setattr(pd.Timestamp, "now", classmethod(lambda cls, tz=None: pd.Timestamp("2026-07-08", tz=tz)))
+    df = wide.update_insider_recent(tickers=["AAA", "BBB"])
+    filings = [u for u in asked if u.endswith(".txt")]
+    assert filings == ["https://www.sec.gov/Archives/edgar/data/1/0001-26-000001.txt"]  # the Form 4 only
+    assert not any("form.20260706" in u or "form.20260707" in u for u in asked)
+    assert list(df["ticker"]) == ["AAA"] and pd.Timestamp(df["filed"].iloc[0]) == pd.Timestamp("2026-07-06")
+    done = (tmp_path / "insider_recent_days.txt").read_text().split()
+    assert "20260702" in done and "20260706" in done and "20260707" not in done
+    assert wide._form4_entries("4  AAA CORP  1  20260706  edgar/data/1/x.txt\n4/A  AAA CORP  1  20260706  y\n") \
+        == [(1, "edgar/data/1/x.txt")]  # the form-sorted layout reads as before
+
+
 def test_a_strategy_passing_every_gate_alerts_the_phone_before_its_vault_test(monkeypatch, tmp_path):
     from algo import finder as F, forward, notify
 

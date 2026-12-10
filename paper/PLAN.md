@@ -51,6 +51,15 @@ account meets the criteria above. Then small, with the repository made private f
 
 ## Changes agreed during the freeze
 
+- **2026-12-10, bug fix (A, C, D, E blocked from new entries):** since 7 Dec SEC has posted only the
+  company-sorted daily index (company.<day>.idx), not the form-sorted one the download read (form.<day>.idx):
+  the same filings in another order. With no filing read after 4 Dec, the 9:05 run of 10 Dec blocked new
+  entries in A, C, D and E (gap over 5 days). The download now reads company.<day>.idx when form.<day>.idx is
+  missing (the form type sits in a column there; Form 4 lines only), and a company file it cannot parse leaves
+  the day unread instead of counting it as read with no filings. Days with a form file read exactly as before
+  (test). When 7-9 Dec arrive, the paper replay adds the buys those filings signal (entered at the 8-10 Dec
+  opens) and the sync buys them at the next run's prices: the designed catch-up after late data, measured in
+  the fill gap.
 - **2026-12-09, logging only (insider download):** SEC's lists of Monday 7 and Tuesday 8 Dec filings had not
   arrived after 30 hours (normally by 05:00 UTC the next day), and the download skipped a missing day without a
   word. It now logs what SEC's quarter listing holds (its last daily form lists) and why each recent day was
