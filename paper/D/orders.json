@@ -274,5 +274,18 @@
   "entry": 20.820404999999997,
   "r": -0.5015484733909973,
   "bar": "2026-12-10"
+ },
+ {
+  "asset": "GLPI",
+  "ticker": "GLPI",
+  "strategy": "insider_low_short",
+  "qty": 157.7006493420386,
+  "stop": 34.144676723443204,
+  "target": null,
+  "mark": 36.47,
+  "entry": 36.47,
+  "r": 0.0,
+  "pending": true,
+  "bar": "2026-12-10"
  }
 ]

@@ -33,7 +33,7 @@ Since 12 Oct 2026 the finder's most active 13/14 candidate (`1591c2bcb6`, NOT gr
 
 ## New signals (bought at the next open)
 
-None.
+- **GLPI** 157.70 shares around 36.47, stop 34.14
 
 ## Closed trades
 
