@@ -51,6 +51,12 @@ account meets the criteria above. Then small, with the repository made private f
 
 ## Changes agreed during the freeze
 
+- **2026-12-11, bug fix (sync bought back a stopped-out part):** BX's plan stop was 112.2268, sent to Alpaca
+  as 112.23 (cents). Its fractional-share stop filled at the open; the 14:50 run bought those 0.82 shares
+  back, because the check "has the stop been reached since the last bar?" compared the fill at 112.23 with
+  the unrounded 112.2268. It now compares with the stop and target as the orders carry them (rounded the same
+  way). Cost today: about $0.51. The paper accounts' decisions do not use this check (tests; dry sync of A
+  unchanged).
 - **2026-12-10, bug fix (A, C, D, E blocked from new entries):** since 7 Dec SEC has posted only the
   company-sorted daily index (company.<day>.idx), not the form-sorted one the download read (form.<day>.idx):
   the same filings in another order. With no filing read after 4 Dec, the 9:05 run of 10 Dec blocked new

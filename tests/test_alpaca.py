@@ -833,6 +833,33 @@ def test_daily_account_range_covers_the_session_after_its_last_bar(monkeypatch, 
     assert alpaca.through_stop({"asset": "PRIM", "qty": 32.34, "stop": 63.7567}, {"PRIM": 64.3}, seen)
 
 
+def test_a_stop_filled_at_its_rounded_price_is_not_bought_back(monkeypatch, tmp_path, real_filled_exits):
+    """2026-12-11: BX's plan stop was 112.2268, sent to Alpaca as 112.23 (cents). The fractional stop
+    filled at the open (stop 112.23, at 112.36) and the 14:50 run bought it back, because 112.23 is not at
+    or below 112.2268. The guard judges Alpaca's order, so it compares with the price that order carries."""
+    import json
+
+    trades = [{"asset": "BX", "strategy": "insider_low_short", "qty": 29.823751, "stop": 112.226793306053,
+               "target": None, "bar": "2026-12-10"}]
+    (tmp_path / "orders.json").write_text(json.dumps(trades))
+    monkeypatch.setattr(alpaca, "PAPER_DIR", tmp_path)
+    monkeypatch.setitem(alpaca.SYMBOLS, "BX", "BX")
+    monkeypatch.setattr(alpaca, "get_data", lambda path, params: {"bars": {"BX": [
+        {"t": "2026-12-11T14:31:00Z", "l": 112.31, "h": 113.2}]}})                        # IEX never at 112.23
+    closed = [{"symbol": "BX", "side": "sell", "type": "stop", "status": "filled", "qty": "0.823544",
+               "stop_price": "112.23", "filled_avg_price": "112.36", "filled_at": "2026-12-11T14:30:13Z",
+               "legs": None}]
+    monkeypatch.setattr(alpaca, "request", lambda m, p, b=None, base=None: closed if "status=closed" in p else [])
+    seen = alpaca.bar_range(["BX"])
+    assert seen == {"BX": (112.23, 113.2)}
+    assert alpaca.through_stop(trades[0], {"BX": 112.98}, seen)
+    assert alpaca.wanted({"BX": 112.98}, seen) == {}                                    # not bought back
+    # a stop rounded down (112.2232 -> 112.22) is not reached by a low of 112.225, as at Alpaca
+    low = {"asset": "BX", "qty": 29.8, "stop": 112.2232, "target": None}
+    assert not alpaca.through_stop(low, {"BX": 112.5}, {"BX": (112.225, 113.0)})
+    assert alpaca.through_stop(low, {"BX": 112.5}, {"BX": (112.22, 113.0)})
+
+
 def test_holdings_without_a_stop_need_no_stop_order(monkeypatch, tmp_path):
     """From 26 Oct 2026: A keeps its idle cash in SPY and B holds monthly ETFs, both without stops."""
     import json

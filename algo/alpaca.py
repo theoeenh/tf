@@ -132,12 +132,15 @@ def through_stop(t: dict, live: dict[str, float] | None,
     if lo is None or hi is None:
         return False
     long_ = float(t["qty"]) > 0
-    stop, target = t.get("stop"), t.get("target")
-    if stop is not None and (lo <= float(stop) if long_ else hi >= float(stop)):
+    # the levels as Alpaca's orders carry them (cents: protect() sends _px(stop)); 2026-12-11: BX's stop
+    # 112.2268 went out as 112.23, filled there, and 112.23 > 112.2268 let the 14:50 run buy it back
+    stop = None if t.get("stop") is None else _px(float(t["stop"]))
+    target = None if t.get("target") is None else _px(float(t["target"]))
+    if stop is not None and (lo <= stop if long_ else hi >= stop):
         return True
     # the same for a target: the OCO's limit filled at Alpaca (2026-10-12: XOM sold at its target at
     # 13:49 UTC, bought back by the 13:55 run, sold again at 13:58)
-    return target is not None and (hi >= float(target) if long_ else lo <= float(target))
+    return target is not None and (hi >= target if long_ else lo <= target)
 
 
 def _regular_hours(t: str | None) -> bool:
