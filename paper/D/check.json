@@ -1,7 +1,11 @@
 {
- "ok": true,
- "problems": [],
- "keys": [],
- "since": null,
- "alerted": null
+ "ok": false,
+ "problems": [
+  "BX: 31.2256 held, only 0.225626 covered by a stop"
+ ],
+ "keys": [
+  "BX|stop"
+ ],
+ "since": "2026-12-11T09:23:13.588904+00:00",
+ "alerted": "2026-12-11T09:23:13.588904+00:00"
 }
