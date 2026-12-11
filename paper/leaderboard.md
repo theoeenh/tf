@@ -1,4 +1,4 @@
-# Leaderboard – 2026-12-10 14:24 UTC
+# Leaderboard – 2026-12-11 14:26 UTC
 
 All versions paper-traded side by side since 2026-09-30 19:00:00 UTC (1h bars), same bars, same $100,000 and 0.40% risk per trade. The live account trades **long + trend + blackout + ML**. Early days are noise: look for a version that stays ahead for weeks, and that beats the random-entry twins.
 
@@ -6,27 +6,27 @@ All versions paper-traded side by side since 2026-09-30 19:00:00 UTC (1h bars), 
 
 | version | return | max_dd | trades | win_rate | avg_r | open | skipped |
 |---|---|---|---|---|---|---|---|
-| L/S + news + trend | -3.20% | -15.26% | 194 | 26% | -0.08 | 14 | 258 |
-| L/S + trend + blackout + intraday + ML | -9.38% | -11.77% | 127 | 34% | -0.21 | 0 | 791 |
-| long + trend + blackout + ML + brake 10% | -9.85% | -10.58% | 52 | 17% | -0.56 | 0 | 59 |
-| long/short + learner | -11.35% | -16.32% | 238 | 26% | -0.20 | 14 | 368 |
-| long/short | -12.51% | -23.43% | 421 | 28% | -0.15 | 24 | 0 |
+| L/S + news + trend | +0.47% | -15.26% | 193 | 26% | -0.10 | 15 | 262 |
+| long/short + learner | -7.81% | -16.32% | 240 | 25% | -0.21 | 17 | 380 |
+| L/S + trend + blackout + intraday + ML | -9.09% | -11.75% | 126 | 34% | -0.23 | 5 | 794 |
+| long + trend + blackout + ML + brake 10% | -9.34% | -10.07% | 46 | 17% | -0.55 | 0 | 51 |
+| long/short | -10.40% | -23.59% | 432 | 28% | -0.15 | 29 | 0 |
+| long/short + learner + news | -11.13% | -15.42% | 168 | 24% | -0.33 | 16 | 466 |
+| L/S + news + ML | -12.55% | -16.18% | 98 | 26% | -0.32 | 7 | 538 |
 | long + trend + blackout + ML + global | -12.83% | -14.01% | 70 | 20% | -0.55 | 0 | 80 |
-| long + trend + blackout + ML | -13.46% | -14.41% | 63 | 16% | -0.60 | 0 | 88 |
-| L/S + news + trend + blackout + ML | -14.80% | -16.31% | 109 | 25% | -0.36 | 0 | 421 |
-| long + trend + blackout + intraday + ML + global | -15.43% | -16.87% | 95 | 26% | -0.41 | 0 | 152 |
-| long/short + learner + news | -15.49% | -15.59% | 172 | 24% | -0.32 | 14 | 447 |
-| L/S + news + trend + blackout | -15.56% | -16.59% | 181 | 29% | -0.22 | 0 | 345 |
-| L/S + news + ML | -15.61% | -17.84% | 96 | 23% | -0.39 | 8 | 525 |
-| long + trend + blackout + intraday + ML | -16.09% | -16.86% | 90 | 21% | -0.50 | 0 | 156 |
-| long + trend + blackout + ML + insider | -17.01% | -17.87% | 71 | 13% | -0.69 | 0 | 80 |
-| L/S + news + blackout | -17.53% | -18.48% | 180 | 29% | -0.28 | 0 | 542 |
-| long + trend + blackout + intraday + ML + insider | -17.55% | -18.15% | 85 | 18% | -0.58 | 0 | 163 |
-| L/S + news + trend + blackout + ML sizing | -18.52% | -20.86% | 102 | 23% | -0.44 | 0 | 424 |
-| random entries, long/short (avg of 5) | -25.02% | -26.89% | 889 | 37% | -0.16 | 0 | 0 |
-| long only + learner | -29.46% | -29.48% | 113 | 9% | -0.82 | 4 | 124 |
-| long only | -36.50% | -37.44% | 204 | 11% | -0.76 | 8 | 0 |
-| random entries, long only (avg of 5) | -42.14% | -46.01% | 502 | 21% | -0.57 | 0 | 0 |
+| long + trend + blackout + ML | -13.78% | -14.72% | 63 | 16% | -0.60 | 1 | 88 |
+| L/S + news + trend + blackout | -13.88% | -16.06% | 177 | 29% | -0.22 | 7 | 350 |
+| L/S + news + trend + blackout + ML | -14.49% | -16.50% | 111 | 25% | -0.38 | 2 | 419 |
+| long + trend + blackout + intraday + ML + global | -15.48% | -17.03% | 95 | 26% | -0.41 | 1 | 152 |
+| long + trend + blackout + intraday + ML | -16.14% | -16.86% | 90 | 21% | -0.50 | 1 | 156 |
+| L/S + news + blackout | -16.20% | -18.48% | 177 | 30% | -0.27 | 4 | 552 |
+| L/S + news + trend + blackout + ML sizing | -16.40% | -19.80% | 105 | 25% | -0.40 | 2 | 420 |
+| long + trend + blackout + ML + insider | -17.48% | -18.34% | 72 | 12% | -0.69 | 0 | 80 |
+| long + trend + blackout + intraday + ML + insider | -17.60% | -18.31% | 85 | 18% | -0.58 | 1 | 163 |
+| random entries, long/short (avg of 5) | -29.78% | -31.65% | 892 | 36% | -0.17 | 0 | 0 |
+| long only + learner | -30.21% | -30.24% | 115 | 9% | -0.82 | 4 | 132 |
+| long only | -38.21% | -39.23% | 211 | 11% | -0.76 | 6 | 0 |
+| random entries, long only (avg of 5) | -42.82% | -45.37% | 505 | 19% | -0.60 | 0 | 0 |
 
 ## Strategy leaderboard (long + trend + blackout + ML)
 
@@ -34,7 +34,7 @@ Sum of R (1R = the planned loss) per strategy and asset. *Skipped* = trades the 
 
 | strategy | asset | R 7d | R 30d | R all | trades | win % | avg R | skipped | skipped avg R |
 |---|---|---|---|---|---|---|---|---|---|
-| donchian_trend | TSLA | +1.19 | +1.19 | -0.20 | 2 | 50% | -0.10 | 2 | -0.19 |
+| donchian_trend | TSLA | +0.00 | +1.19 | -0.20 | 2 | 50% | -0.10 | 2 | -0.19 |
 | donchian_trend | AMD | +0.00 | +0.00 | -1.01 | 1 | 0% | -1.01 | 1 | -1.00 |
 | donchian_trend | ETH | +0.00 | +0.00 | +0.00 | 0 | – | – | 2 | -1.00 |
 | donchian_trend | BTC | +0.00 | +0.00 | -1.72 | 1 | 0% | -1.72 | 3 | -1.17 |
@@ -76,7 +76,7 @@ Sum of R (1R = the planned loss) per strategy and asset. *Skipped* = trades the 
 | squeeze_breakout | MSFT | +0.00 | +0.00 | -0.50 | 1 | 0% | -0.50 | 0 | – |
 | squeeze_breakout | XOM | +0.00 | +0.00 | +0.00 | 0 | – | – | 1 | +2.91 |
 | squeeze_breakout | SOL | +0.00 | +0.00 | +0.00 | 0 | – | – | 4 | -0.75 |
-| rsi2_reversion | AAPL | -0.11 | -0.11 | -1.22 | 3 | 0% | -0.41 | 2 | +1.14 |
+| rsi2_reversion | AAPL | +0.00 | -0.11 | -1.22 | 3 | 0% | -0.41 | 2 | +1.14 |
 | rsi2_reversion | META | -0.35 | -0.35 | -1.59 | 6 | 17% | -0.26 | 0 | – |
 | squeeze_breakout | JPM | +0.00 | -1.02 | -1.02 | 1 | 0% | -1.02 | 0 | – |
 | rsi2_reversion | TLT | +0.00 | -1.03 | -0.04 | 2 | 50% | -0.02 | 5 | -0.93 |
@@ -86,5 +86,5 @@ Sum of R (1R = the planned loss) per strategy and asset. *Skipped* = trades the 
 ## ML learner, out of sample
 
 Refitted 46 times. 5289 trades judged before their outcome was known.
-AUC 0.53 (0.50 = no better than chance). Taken: 2314 trades, avg +0.04R. Skipped: 2975, avg -0.04R.
+AUC 0.53 (0.50 = no better than chance). Taken: 2311 trades, avg +0.04R. Skipped: 2978, avg -0.04R.
 
