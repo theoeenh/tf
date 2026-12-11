@@ -1,7 +1,7 @@
 # D – Insider + low short, bought at the open (timing test)
 
 Strategy: `1591c2bcb6` insider_low_short(buyers=1, max_rank=0.3) | stop_atr=3.0, rr=None, trail_atr=3.0, max_bars=60 | no trend filter | S&P 1500, daily
-Started 2026-10-12 with $100,000. Data through 2026-12-10. **Equity $91,676** (-8.32%).
+Started 2026-10-12 with $100,000. Data through 2026-12-10. **Equity $91,677** (-8.32%).
 
 Since 12 Oct 2026 the finder's most active 13/14 candidate (`1591c2bcb6`, NOT graduated: it fails the luck check): buy an S&P 1500 stock the day an insider buys it in the open market (first purchase in 90 days) while short sellers are not betting against it (20-day short share of off-exchange volume, FINRA, in the lowest 30% of the S&P 1500). Stop 3 ATR trailing, out after 60 sessions, 0.4% of equity at risk per trade. From 7 Dec 2026 (user's go 2026-12-06): the same rule as account A, so D tests the other buy timing: its buys go at the open, A's 15 minutes after it (from 16 Nov). Same stocks, same days: the fill against the paper's opening price is compared trade by trade (paper/research/2026-12-06-review.md). A finder graduate would take this account over.
 
@@ -28,7 +28,7 @@ Since 12 Oct 2026 the finder's most active 13/14 candidate (`1591c2bcb6`, NOT gr
 - **PLD** 51.06 shares, entry 123.71, stop 121.57, now 124.54 (+0.11R)
 - **SANM** 9.86 shares, entry 157.19, stop 133.13, now 156.67 (-0.01R)
 - **SYY** 58.59 shares, entry 75.11, stop 78.08, now 79.15 (+0.60R)
-- **WMB** 52.87 shares, entry 65.86, stop 67.65, now 71.18 (+0.77R)
+- **WMB** 53.23 shares, entry 65.37, stop 67.15, now 70.66 (+0.78R)
 - **WY** 222.66 shares, entry 20.82, stop 19.19, now 19.93 (-0.50R)
 
 ## New signals (bought at the next open)
