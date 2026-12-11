@@ -1,7 +1,7 @@
 # A – Insiders + SPY
 
 Strategy: `1591c2bcb6` insider_low_short(buyers=1, max_rank=0.3) | stop_atr=3.0, rr=None, trail_atr=3.0, max_bars=60 | no trend filter | S&P 1500, daily
-Started 2026-10-23 with $94,600. Data through 2026-12-10. **Equity $87,068** (-7.96%).
+Started 2026-10-23 with $94,600. Data through 2026-12-10. **Equity $87,069** (-7.96%).
 
 From 26 Oct 2026 (user's go 2026-10-24; until then A traded the hourly ML system, now paper/ as a research book): account D's insider rule (`1591c2bcb6`, insider_low_short: an insider buys an S&P 1500 stock in the open market, short sellers are not betting against it; 3 ATR trailing stop, 60 sessions, 0.4% of equity at risk a trade), and the money the trades leave idle held in SPY. Backtest: 15.3% a year vs SPY 11.2% in 2017-2022 (Sharpe 0.72 vs 0.63), 27.1% vs 23.3% in 2023 to mid-2025 (Sharpe 1.32 vs 1.38): reports/2026-10-20-insider-spy/. Starts with A's paper equity at the switch.
 
@@ -28,7 +28,7 @@ From 26 Oct 2026 (user's go 2026-10-24; until then A traded the hourly ML system
 - **PLD** 48.87 shares, entry 123.71, stop 121.57, now 124.54 (+0.11R)
 - **SANM** 9.42 shares, entry 157.19, stop 133.13, now 156.67 (-0.01R)
 - **SYY** 55.95 shares, entry 75.11, stop 78.08, now 79.15 (+0.60R)
-- **WMB** 50.56 shares, entry 65.86, stop 67.65, now 71.18 (+0.77R)
+- **WMB** 50.90 shares, entry 65.37, stop 67.15, now 70.66 (+0.78R)
 - **WY** 212.33 shares, entry 20.82, stop 19.19, now 19.93 (-0.50R)
 - **SPY** (idle cash) 27.24 shares, now 703.50
 
