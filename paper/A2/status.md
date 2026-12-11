@@ -30,11 +30,11 @@ From 26 Oct 2026 (user's go 2026-10-24; until then A traded the hourly ML system
 - **SYY** 55.95 shares, entry 75.11, stop 78.08, now 79.15 (+0.60R)
 - **WMB** 50.56 shares, entry 65.86, stop 67.65, now 71.18 (+0.77R)
 - **WY** 212.33 shares, entry 20.82, stop 19.19, now 19.93 (-0.50R)
-- **SPY** (idle cash) 35.07 shares, now 703.50
+- **SPY** (idle cash) 27.24 shares, now 703.50
 
 ## New signals (bought at the next open)
 
-None.
+- **GLPI** 151.02 shares around 36.47, stop 34.14
 
 ## Closed trades
 

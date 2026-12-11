@@ -276,10 +276,23 @@
   "bar": "2026-12-10"
  },
  {
+  "asset": "GLPI",
+  "ticker": "GLPI",
+  "strategy": "insider_low_short",
+  "qty": 151.01850745923343,
+  "stop": 34.144676723443354,
+  "target": null,
+  "mark": 36.47,
+  "entry": 36.47,
+  "r": 0.0,
+  "pending": true,
+  "bar": "2026-12-10"
+ },
+ {
   "asset": "SPY",
   "ticker": "SPY",
   "strategy": "idle_cash_spy",
-  "qty": 35.065764846123756,
+  "qty": 27.236845205699815,
   "stop": null,
   "target": null,
   "mark": 703.5,
