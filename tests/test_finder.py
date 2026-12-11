@@ -772,6 +772,28 @@ def test_insider_track_record_counts_only_past_buys_whose_outcome_is_already_kno
     assert "insider_track_record" in ff.WIDE_FAMILIES
 
 
+def test_insider_tax_loss_keeps_december_buys_in_the_years_big_losers_from_past_closes(monkeypatch):
+    """2026-12-11: insider buys from 15 Nov to 31 Dec in a stock down at least `drop` since the last close
+    of the previous year (closes up to the signal day). A July buy, or a December buy in a stock that is
+    not down, is left out; later closes change nothing."""
+    from algo import finder_families as ff
+
+    days = pd.bdate_range("2021-12-01", "2023-01-31")
+    loser = pd.Series(100.0, index=days)
+    loser[days >= "2022-01-03"] = np.linspace(100.0, 55.0, int((days >= "2022-01-03").sum()))
+    prices = {"LOSER": pd.DataFrame({"Close": loser}), "FLAT": pd.DataFrame({"Close": pd.Series(100.0, index=days)})}
+    on = {pd.Timestamp("2022-07-15"), pd.Timestamp("2022-12-12")}
+    monkeypatch.setattr(ff, "insider_cluster", lambda p, buyers, days: {
+        a: pd.Series(p[a].index.isin(on).astype(int), p[a].index) for a in p})
+    out = ff.insider_tax_loss(prices, buyers=1, drop=0.25)
+    assert list(out["LOSER"].index[out["LOSER"] == 1]) == [pd.Timestamp("2022-12-12")]
+    assert out["FLAT"].sum() == 0
+    part = ff.insider_tax_loss({a: df.loc[:"2022-12-12"] for a, df in prices.items()}, buyers=1, drop=0.25)
+    assert part["LOSER"].loc["2022-12-12"] == 1 and part["LOSER"].sum() == 1
+    assert ff.insider_tax_loss(prices, buyers=1, drop=0.6)["LOSER"].sum() == 0
+    assert "insider_tax_loss" in ff.WIDE_FAMILIES
+
+
 def test_insider_market_stress_needs_a_falling_market_up_to_that_day(monkeypatch):
     from algo import finder_families as ff
 

@@ -680,6 +680,25 @@ def insider_track_record(prices: dict, past: int = 2, hit: float = 0.67, horizon
     return out
 
 
+def insider_tax_loss(prices: dict, buyers: int = 1, drop: float = 0.25) -> dict:
+    """Insiders buying the year's big losers while tax-loss selling presses on them: an insider purchase
+    (insider_cluster, `buyers` within 30 days, the filing day) from 15 November to 31 December, in a stock
+    down at least `drop` since the last close of the previous year (closes up to the signal day). Selling
+    to book tax losses pushes the year's losers down into December and they tend to recover in January
+    (Roll 1983, Reinganum 1983); an insider buying then says the fall is not about the company. Written
+    down before scoring (2026-12-11), a few versions."""
+    sig = insider_cluster(prices, buyers=buyers, days=30)
+    out = {}
+    for a, s in sig.items():
+        close = prices[a]["Close"]
+        year_end = close.groupby(close.index.year).last()  # each year's last close
+        prev = pd.Series(close.index.year - 1, close.index).map(year_end)  # the previous year's, by day
+        ytd = close / prev - 1
+        season = ((close.index.month == 11) & (close.index.day >= 15)) | (close.index.month == 12)
+        out[a] = ((s > 0) & season & (ytd <= -drop)).astype(int)
+    return out
+
+
 def insider_market_stress(prices: dict, buyers: int = 1, drop: float = 0.05) -> dict:
     """Insiders buying while the whole market is falling: an insider cluster (insider_cluster, 30 days)
     kept only when the median stock of the universe lost at least `drop` over the last 20 sessions
@@ -2143,4 +2162,9 @@ WIDE_FAMILIES = {
     "insider_track_record": (insider_track_record, {"past": [2, 3], "hit": [0.67]},
                              {"rules": ["hold 40 days", "trailing 3 ATR, out in 60 days"], "segments": ["sp1500"],
                               "trend": False}),
+    # 2026-12-11: a seasonal reason for a price to be too low (tax-loss selling in December) met by insiders
+    # buying; few signals a year, so a looser and a stricter version of the fall only
+    "insider_tax_loss": (insider_tax_loss, {"buyers": [1], "drop": [0.2, 0.35]},
+                         {"rules": ["hold 40 days", "trailing 3 ATR, out in 60 days"], "segments": ["sp1500"],
+                          "trend": False}),
 }
