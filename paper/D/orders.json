@@ -262,5 +262,31 @@
   "entry": 20.820404999999997,
   "r": -0.29876721045923116,
   "bar": "2026-12-11"
+ },
+ {
+  "asset": "SF",
+  "ticker": "SF",
+  "strategy": "insider_low_short",
+  "qty": 66.52156937361909,
+  "stop": 56.99224661211441,
+  "target": null,
+  "mark": 62.51,
+  "entry": 62.51,
+  "r": 0.0,
+  "pending": true,
+  "bar": "2026-12-11"
+ },
+ {
+  "asset": "WDC",
+  "ticker": "WDC",
+  "strategy": "insider_low_short",
+  "qty": 5.004320675186885,
+  "stop": 230.5434583607503,
+  "target": null,
+  "mark": 303.89,
+  "entry": 303.89,
+  "r": 0.0,
+  "pending": true,
+  "bar": "2026-12-11"
  }
 ]
