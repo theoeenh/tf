@@ -794,6 +794,30 @@ def test_insider_tax_loss_keeps_december_buys_in_the_years_big_losers_from_past_
     assert "insider_tax_loss" in ff.WIDE_FAMILIES
 
 
+def test_short_retreat_fires_the_session_after_the_drop_is_published_and_once_per_month(monkeypatch):
+    """2026-12-12: short sellers pulling back: the 5-day short share of volume falls to `ratio` of its
+    60-day average. FINRA publishes a day's file that evening, so the signal comes one session later;
+    one signal per 30 days; later data change nothing before."""
+    from algo import finder_families as ff, wide
+
+    days = pd.bdate_range("2022-01-03", periods=200)
+    prices = {a: pd.DataFrame({"Close": pd.Series(50.0, index=days)}) for a in ["DROP", "FLAT"]}
+    share = pd.DataFrame({"DROP": 0.5, "FLAT": 0.5}, index=days)
+    share.loc[days[120]:, "DROP"] = 0.2                                      # shorts leave from day 120
+    monkeypatch.setattr(wide, "load_short_volume", lambda: share)
+    out = ff.short_retreat(prices, ratio=0.6)
+    hits = list(out["DROP"].index[out["DROP"] == 1])
+    # 5-day mean of the published shares <= 0.6 x their 60-day mean first on day 123 (published 120-122 + 2 old)
+    first = hits[0]
+    assert first > days[120] and out["FLAT"].sum() == 0
+    s5 = share["DROP"].shift(1).rolling(5).mean(); s60 = share["DROP"].shift(1).rolling(60).mean()
+    assert first == (s5 <= 0.6 * s60).idxmax()
+    assert all((b - a).days > 30 for a, b in zip(hits, hits[1:]))
+    part = ff.short_retreat({a: df.loc[:first] for a, df in prices.items()}, ratio=0.6)
+    assert part["DROP"].loc[first] == 1 and part["DROP"].sum() == 1
+    assert "short_retreat" in ff.WIDE_FAMILIES
+
+
 def test_insider_market_stress_needs_a_falling_market_up_to_that_day(monkeypatch):
     from algo import finder_families as ff
 

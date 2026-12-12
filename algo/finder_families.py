@@ -987,6 +987,29 @@ def momentum_low_short(prices: dict, top: float = 0.1, max_rank: float = 0.3) ->
     return {a: (s * (rank[a].reindex(s.index) <= max_rank)).astype(int) for a, s in sig.items()}
 
 
+def short_retreat(prices: dict, ratio: float = 0.6, gap: int = 30) -> dict:
+    """Short sellers pulling back: the 5-day average short share of off-exchange volume (FINRA, published
+    each evening, so used from the next session) falls to at most `ratio` of its 60-day average. Short
+    sellers are informed traders (Boehmer-Jones-Zhang 2008, "Which shorts are informed?"): when they leave
+    a stock in numbers, the bad news they bet on is out or was wrong. Market data only, no insiders; one
+    signal per stock per `gap` calendar days. Written down before scoring (2026-12-12), two versions."""
+    from . import wide
+
+    sv = wide.load_short_volume()
+    if sv.empty:
+        return {a: pd.Series(0, df.index) for a, df in prices.items()}
+    idx = pd.DatetimeIndex(sorted(set().union(*(df.index for df in prices.values()))))
+    sv = sv.reindex(index=idx, columns=list(prices)).shift(1)  # published after the close
+    fast = sv.rolling(5, min_periods=5).mean()
+    slow = sv.rolling(60, min_periods=40).mean()
+    hit = (fast <= ratio * slow) & (slow > 0)
+    out = {}
+    for a, df in prices.items():
+        h = hit[a].reindex(df.index).fillna(False).to_numpy()
+        out[a] = pd.Series(_once_per(list(np.flatnonzero(h)), df.index, gap=gap), df.index)
+    return out
+
+
 def insider_wave_low_short(prices: dict, companies: int = 3, max_rank: float = 0.3) -> dict:
     """The best campaign with account D's filter: an insider cluster during a sector-wide wave of insider
     buying (insider_sector_wave, 2 buyers) in a stock short sellers are not betting against (20-day short
@@ -2167,4 +2190,8 @@ WIDE_FAMILIES = {
     "insider_tax_loss": (insider_tax_loss, {"buyers": [1], "drop": [0.2, 0.35]},
                          {"rules": ["hold 40 days", "trailing 3 ATR, out in 60 days"], "segments": ["sp1500"],
                           "trend": False}),
+    # 2026-12-12: short sellers as the informed side, alone: a sharp retreat of shorting. Short holds:
+    # the flow papers find the effect within weeks.
+    "short_retreat": (short_retreat, {"ratio": [0.6, 0.75]},
+                      {"rules": ["hold 10 days", "hold 20 days"], "segments": ["sp1500"], "trend": False}),
 }
