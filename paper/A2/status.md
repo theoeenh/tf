@@ -29,11 +29,12 @@ From 26 Oct 2026 (user's go 2026-10-24; until then A traded the hourly ML system
 - **SANM** 9.42 shares, entry 157.19, stop 133.94, now 159.02 (+0.05R)
 - **WMB** 50.90 shares, entry 65.37, stop 67.15, now 68.64 (+0.48R)
 - **WY** 212.33 shares, entry 20.82, stop 19.19, now 20.29 (-0.30R)
-- **SPY** (idle cash) 38.08 shares, now 705.29
+- **SPY** (idle cash) 30.37 shares, now 705.29
 
 ## New signals (bought at the next open)
 
-None.
+- **SF** 63.70 shares around 62.51, stop 56.99
+- **WDC** 4.79 shares around 303.89, stop 230.54
 
 ## Closed trades
 
