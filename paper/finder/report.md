@@ -1,6 +1,6 @@
-# Strategy finder – 2026-12-12
+# Strategy finder – 2026-12-13
 
-**10273 strategies tried so far** (every attempt counts in the luck check, below). Hourly (live universe): search 2023-01-11 → 2024-12-31, validation 2025-01-01 → 2025-06-30. S&P 500 daily: search 2017-01-01 → 2022-12-31, validation 2023-01-01 → 2025-06-30. Both: vault from 2025-07-01 (sealed). 14 gates; only a candidate passing all of them may take the vault test, and each idea gets one (all the versions of a family, and any strategy whose weekly returns correlate 0.5 or more with a tested one).
+**10277 strategies tried so far** (every attempt counts in the luck check, below). Hourly (live universe): search 2023-01-11 → 2024-12-31, validation 2025-01-01 → 2025-06-30. S&P 500 daily: search 2017-01-01 → 2022-12-31, validation 2023-01-01 → 2025-06-30. Both: vault from 2025-07-01 (sealed). 14 gates; only a candidate passing all of them may take the vault test, and each idea gets one (all the versions of a family, and any strategy whose weekly returns correlate 0.5 or more with a tested one).
 
 | gates | strategy | IC search | ICIR | IC valid. | avg R s / random | avg R v / random | return v | DSR | months + | regimes + | breadth | first failed gate |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -32,16 +32,16 @@
 
 ## The luck check (deflated Sharpe)
 
-- **10273 tries so far; 7458 of them could pass at all** (the 100 signals of the first check). Replaying history with no skill in any of those, the luckiest one reaches a t-statistic of **3.38** on average: that is the bar.
+- **10277 tries so far; 7462 of them could pass at all** (the 100 signals of the first check). Replaying history with no skill in any of those, the luckiest one reaches a t-statistic of **3.38** on average: that is the bar.
 - In round numbers, the bar that **1536 independent tries** would set.
 - A strategy is judged on the part of its weekly returns that the stocks it may trade do not explain (being invested in a rising market is not skill).
 - **0 strategies clear the bar** (deflated Sharpe >= 0.90).
 - Highest t-statistic: 3.12, `1320c0ce23` insider_consensus(votes=3, window=10) · stop_atr=4.0, rr=None, max_bars=40 · no trend filter · sector Utilities, daily (deflated Sharpe 0.38).
-- Stocks each try was tested on: members of the day: 9660, fixed list: 601, not scored again: 12.
+- Stocks each try was tested on: members of the day: 9664, fixed list: 601, not scored again: 12.
 
 ## Campaigns: each idea refined round by round (max 5 rounds)
 
-1561 ideas tried; **459 still improving** (search ICIR >= 0.2), 1004 dropped below the bar, 98 finished their 5 rounds.
+1565 ideas tried; **459 still improving** (search ICIR >= 0.2), 1008 dropped below the bar, 98 finished their 5 rounds.
 
 | idea → best version so far | rounds | tried | gates by round | ICIR | status |
 |---|---|---|---|---|---|
@@ -140,6 +140,7 @@
 | momentum_pullback | 8 | 6/14 | +0.10 | `bc0058b8bb` momentum_pullback(top=0.1, bottom=0.05) · stop_atr=3.0, rr=None, max_bars=20 · no trend filter · S&P 1500, daily |
 | reversal_5d | 36 | 6/14 | +0.08 | `71c1696dd3` reversal_5d(bottom=0.02) · stop_atr=2.5, rr=None, max_bars=5 · S&P 400 (mid), daily |
 | xs_momentum | 30 | 6/14 | +0.05 | `7ffb46fdcc` xs_momentum(lookback=120, top=4) · stop_atr=1.0, rr=1.5, max_bars=6 |
+| short_retreat | 4 | 6/14 | +0.02 | `681bf2ff42` short_retreat(ratio=0.6) · stop_atr=3.0, rr=None, max_bars=20 · no trend filter · S&P 1500, daily |
 | rsi2 | 41 | 6/14 | -0.00 | `9dcb4f23b3` rsi2(rsi_n=3, threshold=5.0, trend_ma=200) · stop_atr=1.5, rr=None, max_bars=1 |
 | momentum_12_1 | 36 | 6/14 | -0.19 | `a78793293b` momentum_12_1(top=0.05) · stop_atr=2.5, rr=None, max_bars=5 · S&P 400 (mid), daily |
 | intraday_momentum | 15 | 6/14 | -0.21 | `67dfe34cd4` intraday_momentum(k=1.0) · stop_atr=2.5, rr=None, trail_atr=3.0 |
@@ -191,20 +192,20 @@
 
 ## Why strategies fail (all attempts)
 
-- search: deflated Sharpe >= 0.90: 10273 of 10273
-- shelf life: positive in every market regime seen: 6664 of 10273
-- shelf life: no decay (2nd half >= half of 1st): 5322 of 10273
-- robust: parameter neighbours keep >= half the edge (2+ tested): 4950 of 10273
-- shelf life: positive in >= 55% of months: 4894 of 10273
-- search: ICIR >= 0.2 (stable month to month): 4400 of 10273
-- decay: edge still >= half its peak at the exit, peak after the first bar: 4309 of 10273
-- shelf life: works on >= 55% of assets (S&P 500: of sectors): 4111 of 10273
-- validation: positive edge: 3864 of 10273
-- validation: makes money after costs: 3535 of 10273
-- validation: beats random entries: 3474 of 10273
-- search: beats random entries (avg R): 3219 of 10273
-- search: at least 100 signals: 2815 of 10273
-- search: positive edge (IC): 1520 of 10273
+- search: deflated Sharpe >= 0.90: 10277 of 10277
+- shelf life: positive in every market regime seen: 6668 of 10277
+- shelf life: no decay (2nd half >= half of 1st): 5326 of 10277
+- robust: parameter neighbours keep >= half the edge (2+ tested): 4954 of 10277
+- shelf life: positive in >= 55% of months: 4896 of 10277
+- search: ICIR >= 0.2 (stable month to month): 4404 of 10277
+- decay: edge still >= half its peak at the exit, peak after the first bar: 4313 of 10277
+- shelf life: works on >= 55% of assets (S&P 500: of sectors): 4115 of 10277
+- validation: positive edge: 3868 of 10277
+- validation: makes money after costs: 3538 of 10277
+- validation: beats random entries: 3475 of 10277
+- search: beats random entries (avg R): 3221 of 10277
+- search: at least 100 signals: 2815 of 10277
+- search: positive edge (IC): 1522 of 10277
 
 ## Vault tests (one per idea, final)
 
