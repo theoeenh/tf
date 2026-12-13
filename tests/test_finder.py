@@ -818,6 +818,26 @@ def test_short_retreat_fires_the_session_after_the_drop_is_published_and_once_pe
     assert "short_retreat" in ff.WIDE_FAMILIES
 
 
+def test_insider_near_high_keeps_buys_within_reach_of_the_52_week_high_from_past_closes(monkeypatch):
+    """2026-12-13: insider buys while the stock trades within `within` of its 52-week high (closes up to
+    the signal day). A buy far below the high is left out; later closes change nothing."""
+    from algo import finder_families as ff
+
+    days = pd.bdate_range("2021-01-04", periods=400)
+    up = pd.Series(np.linspace(50.0, 100.0, 400), index=days)
+    up.iloc[300:] = np.linspace(100.0, 70.0, 100)                            # falls 30% after day 300
+    prices = {"AAA": pd.DataFrame({"Close": up})}
+    on = {days[290], days[380]}                                              # near the high / 25% below
+    monkeypatch.setattr(ff, "insider_cluster", lambda p, buyers, days: {
+        a: pd.Series(p[a].index.isin(on).astype(int), p[a].index) for a in p})
+    out = ff.insider_near_high(prices, buyers=1, within=0.05)
+    assert list(out["AAA"].index[out["AAA"] == 1]) == [days[290]]
+    part = ff.insider_near_high({"AAA": prices["AAA"].iloc[:291]}, buyers=1, within=0.05)
+    assert part["AAA"].iloc[290] == 1 and part["AAA"].sum() == 1
+    assert ff.insider_near_high(prices, buyers=1, within=0.3)["AAA"].sum() == 2
+    assert "insider_near_high" in ff.WIDE_FAMILIES
+
+
 def test_insider_market_stress_needs_a_falling_market_up_to_that_day(monkeypatch):
     from algo import finder_families as ff
 

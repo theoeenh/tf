@@ -1381,6 +1381,22 @@ def insider_underwater_z(prices: dict, buyers: int = 1, z: float = 3.0) -> dict:
     return out
 
 
+def insider_near_high(prices: dict, buyers: int = 1, within: float = 0.05) -> dict:
+    """Insiders buying near the 52-week high: an insider cluster (30 days, the filing day) while the stock
+    closes within `within` of its highest close of the last 252 sessions (closes up to that day). The
+    52-week-high effect (George-Hwang 2004): investors anchor on the high and are slow to price good news
+    near it; an insider paying up there knows something more than a cheap price. Most insider families
+    buy weakness, insider_momentum ranks 120-day returns: this one tests the anchor. Written down before
+    scoring (2026-12-13), a few versions."""
+    sig = insider_cluster(prices, buyers=buyers, days=30)
+    out = {}
+    for a, s in sig.items():
+        close = prices[a]["Close"]
+        near = close >= (1 - within) * close.rolling(252, min_periods=200).max()
+        out[a] = ((s > 0) & near).astype(int)
+    return out
+
+
 def insider_reclaim(prices: dict, dip: float = 0.15, within: int = 40) -> dict:
     """The insiders' price as a floor that holds: a stock fell at least `dip` under the average price
     insiders paid (purchases filed in the last 90 days) at some close in the last `within` sessions, and
@@ -2194,4 +2210,9 @@ WIDE_FAMILIES = {
     # the flow papers find the effect within weeks.
     "short_retreat": (short_retreat, {"ratio": [0.6, 0.75]},
                       {"rules": ["hold 10 days", "hold 20 days"], "segments": ["sp1500"], "trend": False}),
+    # 2026-12-13: insiders buying strength at the anchor (the 52-week high), the opposite of most insider
+    # families; the insider rules
+    "insider_near_high": (insider_near_high, {"buyers": [1, 2], "within": [0.05]},
+                          {"rules": ["hold 40 days", "trailing 3 ATR, out in 60 days"], "segments": ["sp1500"],
+                           "trend": False}),
 }
