@@ -394,3 +394,4 @@ time,playbook,underlying,symbol,side,qty,filled_qty,avg_price,status,why
 2026-12-14 15:50:27,long_call,DOCN,DOCN270122C00071000,buy,1,1,15.2,filled,"open: DOCN Jan 22 2027 71 Call, delta +0.73"
 2026-12-14 15:53:58,bull_put_spread,BX,BX270115P00110000,sell,6,6,3.25,filled,"close: account D closed the stock"
 2026-12-14 15:54:21,bull_put_spread,CMI,CMI270115P00400000,buy,3,0,,canceled,"open: sell 410 / buy 400 puts, 2027-01-15, credit 1.79 on width 10"
+2026-12-14 16:24:30,bull_put_spread,CMI,CMI270115P00400000,buy,3,0,,canceled,"open: sell 410 / buy 400 puts, 2027-01-15, credit 1.90 on width 10"
