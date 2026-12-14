@@ -46,7 +46,7 @@ From 26 Oct 2026 (user's go 2026-10-24; until then A traded the hourly ML system
 - 2026-11-18 HBAN: -0.98R, $-372 (trail)
 - 2026-11-19 BA: -0.90R, $-343 (trail)
 - 2026-11-19 CVS: -0.39R, $-148 (trail)
-- 2026-11-19 FFIN: -0.42R, $-160 (trail)
+- 2026-11-19 FFIN: -0.42R, $-159 (trail)
 - 2026-11-19 TBBK: -0.67R, $-256 (trail)
 - 2026-11-20 SMCI: -0.87R, $-332 (trail)
 - 2026-11-20 CAT: -0.99R, $-376 (trail)
