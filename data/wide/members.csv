@@ -994,6 +994,7 @@ OKE,Energy,sp500
 OKTA,Information Technology,sp500
 OLED,Information Technology,sp400
 OLLI,Consumer Discretionary,sp400
+OLN,Materials,sp600
 OMC,Communication Services,sp500
 OMCL,Health Care,sp600
 ON,Information Technology,sp500
@@ -1113,7 +1114,6 @@ QCOM,Information Technology,sp500
 QDEL,Health Care,sp600
 QLYS,Information Technology,sp400
 QNST,Communication Services,sp600
-QRVO,Information Technology,sp600
 QTWO,Information Technology,sp600
 R,Industrials,sp400
 RAL,Information Technology,sp600
@@ -1451,6 +1451,7 @@ WHD,Energy,sp600
 WHR,Consumer Discretionary,sp400
 WINA,Consumer Discretionary,sp600
 WING,Consumer Discretionary,sp400
+WK,Information Technology,sp600
 WKC,Energy,sp600
 WLK,Materials,sp400
 WLY,Communication Services,sp600

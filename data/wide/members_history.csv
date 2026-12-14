@@ -2031,6 +2031,7 @@ OKTA,sp500,2026-11-01,,Information Technology
 OLED,sp400,2019-10-01,,Information Technology
 OLLI,sp400,2018-08-01,,Consumer Discretionary
 OLN,sp400,2015-12-01,2026-11-01,Materials
+OLN,sp600,2026-12-14,,Materials
 OMC,sp500,2015-12-01,,Communication Services
 OMCL,sp600,2018-09-01,2022-08-01,Health Care
 OMCL,sp400,2022-07-01,2023-11-01,Health Care
@@ -2257,7 +2258,7 @@ QLYS,sp600,2018-09-01,2021-04-01,Information Technology
 QLYS,sp400,2021-01-01,,Information Technology
 QNST,sp600,2018-09-01,,Communication Services
 QRVO,sp500,2015-12-01,2025-01-01,Information Technology
-QRVO,sp600,2025-01-01,,Information Technology
+QRVO,sp600,2025-01-01,2026-12-14,Information Technology
 QSII,sp600,2018-09-01,2018-12-01,
 QTWO,sp600,2025-10-01,,Information Technology
 QURE,sp600,2021-10-01,2023-10-01,Health Care
@@ -2972,6 +2973,7 @@ WINA,sp600,2026-02-01,,Consumer Discretionary
 WING,sp600,2018-09-01,2021-04-01,Consumer Discretionary
 WING,sp400,2021-01-01,,Consumer Discretionary
 WIRE,sp600,2018-09-01,2024-08-01,Industrials
+WK,sp600,2026-12-14,,Information Technology
 WKC,sp600,2023-09-01,,Energy
 WLH,sp600,2018-09-01,2020-08-01,Consumer Discretionary
 WLK,sp400,2022-11-01,,Materials
