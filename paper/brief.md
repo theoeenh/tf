@@ -1,4 +1,4 @@
-# Daily brief — Friday 11 December 2026
+# Daily brief — Monday 14 December 2026
 
 ## Coming up in the next 7 days
 
@@ -6,213 +6,213 @@
 
 ## Core holdings this month (momentum)
 
-- AAPL: 35%
-- AMZN: 21%
-- CSCO: 16%
-- META: 16%
-- TXN: 13%
+- AAPL: 32%
+- PYPL: 23%
+- AMZN: 19%
+- CSCO: 15%
+- TXN: 12%
 
 ## Assets
 
-### BTC — 46,876.63 (2026-12-10)
-1 week +9.0%, 1 month -24.3%; below its 200-day average; ADX 52.
+### BTC — 47,585.77 (2026-12-13)
+1 week +0.6%, 1 month -22.2%; below its 200-day average; ADX 49.
 Signals for the next open: none.
-News (GDELT, to 2026-12-10): tone -1.9σ vs usual, coverage +0.4σ.
+News (GDELT, to 2026-12-12): tone -1.5σ vs usual, coverage -0.4σ.
 Headlines:
-- Bitcoin Heads For Record Losing Streak (Fri, 11 Dec 2026)
-- Goldman Sachs Cancels Bitcoin Income ETF Before It Launches (Fri, 11 Dec 2026)
-- Exchange-Traded Funds Mixed, Equity Futures Higher Pre-Bell Friday as Oil Prices Fall (Fri, 11 Dec 2026)
-- Stock Market Today: Nasdaq Ticks Higher After Market Sell-Off As Oil Plunges; Anthropic Rallies (Live Coverage) (Fri, 11 Dec 2026)
-- Fed, inflation uncertainties persist after brutal sell-off (Fri, 11 Dec 2026)
+- Here’s What Happened the Last Time Cathie Wood Bought the Crypto Crash (Mon, 14 Dec 2026)
+- Crypto App Bamboo Suspends Customer Withdrawals (Mon, 14 Dec 2026)
+- Stock Market Today: Dow Rises But Anthropic Tumbles Ahead Of Firm's IPO Lockup Expiration (Live Coverage) (Mon, 14 Dec 2026)
+- Strategy Buys Another 500 Bitcoin As Price Crumbles (Mon, 14 Dec 2026)
+- Exchange-Traded Funds Higher, Equity Futures Mixed Pre-Bell Monday Amid Recovery in Global Stocks (Mon, 14 Dec 2026)
 
-### ETH — 1,448.06 (2026-12-10)
-1 week +9.1%, 1 month -17.5%; below its 200-day average; ADX 45.
+### ETH — 1,469.53 (2026-12-13)
+1 week +2.8%, 1 month -14.6%; below its 200-day average; ADX 43.
 Signals for the next open: none.
-News (GDELT, to 2026-12-10): tone +1.9σ vs usual, coverage -0.4σ.
+News (GDELT, to 2026-12-11): tone +1.7σ vs usual, coverage -0.2σ.
 Headlines:
-- Tether backs Ethena's digital dollar expansion (Fri, 11 Dec 2026)
-- XRP to $0.16, Ethereum to $250? Famed Analyst Maps ‘Worst Case’ as ‘Extreme Fear’ Persists (Fri, 11 Dec 2026)
-- Bitcoin Drops 4% as Fed Warning Sends Crypto Stocks Tumbling (Fri, 11 Dec 2026)
-- "Rich Dad Poor Dad" Author Robert Kiyosaki Just Sold All His Bitcoin. Here's Why That's a Misguided Move. (Fri, 11 Dec 2026)
-- Analyst sees Bitcoin crashing to $27K (Fri, 11 Dec 2026)
+- Ethereum Climbs Off Its Lows, Yet 3 Signals Point to Lingering Pressure (Mon, 14 Dec 2026)
+- Bitwise aims to expand retail access to crypto ETPs on Borsa Italiana (Mon, 14 Dec 2026)
+- Tom Lee Reveals 7 Picks For 2027 — Sees An AI ‘Demand Shock Ahead’ Amid CoreWeave And Oracle Funding Concerns (Mon, 14 Dec 2026)
+- No Blockchain Can Beat Bitcoin? Former Ripple CTO Calls That Old Idea ‘Silly' (Mon, 14 Dec 2026)
+- Crypto Market Today, Dec. 13: Bitcoin Hovers Near $48,000 as Historic 10-Week Losing Streak Looms (Sun, 13 Dec 2026)
 
-### SOL — 57.88 (2026-12-10)
-1 week +2.4%, 1 month -20.8%; below its 200-day average; ADX 39.
+### SOL — 57.47 (2026-12-13)
+1 week -3.6%, 1 month -18.6%; below its 200-day average; ADX 39.
 Signals for the next open: none.
 News (GDELT, to 2026-12-05): tone +4.8σ vs usual, coverage -0.5σ.
 Headlines:
-- Bitcoin Drops 4% as Fed Warning Sends Crypto Stocks Tumbling (Fri, 11 Dec 2026)
-- Crypto Market Today, Dec. 10: Bitcoin Falls Back Below $50,000 as Sticky Inflation and Quantum Computing Fears Rattle Crypto (Thu, 10 Dec 2026)
-- Could You Soon Hold XRP in the Same Brokerage Account as Your Stocks? (Thu, 10 Dec 2026)
-- Solana targets quantum-proof security by 2027 with Mastercard, Stripe, Coinbase on board (Thu, 10 Dec 2026)
-- Robert Kiyosaki Was Bullish on Bitcoin. Why Has He Now Exited Crypto? (Thu, 10 Dec 2026)
+- Oxbridge’s SurancePlus HCI Re Series A Token on Track for Targeted 228% Annual Return (Mon, 14 Dec 2026)
+- Accretion admits its Hylo audit flagged the flaw behind the $9.86M exploit (Mon, 14 Dec 2026)
+- Bitwise aims to expand retail access to crypto ETPs on Borsa Italiana (Mon, 14 Dec 2026)
+- Crypto Market Today, Dec. 13: Bitcoin Hovers Near $48,000 as Historic 10-Week Losing Streak Looms (Sun, 13 Dec 2026)
+- Can You Exchange XRP for Tokenized Nvidia and Tesla Shares? (Sun, 13 Dec 2026)
 
-### NVDA — 125.57 (2026-12-10)
-1 week -16.6%, 1 month -25.5%; below its 200-day average; ADX 44.
+### NVDA — 127.53 (2026-12-11)
+1 week -8.1%, 1 month -26.5%; below its 200-day average; ADX 44.
 Signals for the next open: none.
-News (GDELT, to 2026-12-10): tone -2.3σ vs usual, coverage +0.6σ.
+News (GDELT, to 2026-12-11): tone -2.2σ vs usual, coverage +0.6σ.
 Headlines:
-- Lawmakers slam Jensen Huang after closed hearing (Fri, 11 Dec 2026)
-- Nvidia stock stabilizes as chip sector attempts rebound (Fri, 11 Dec 2026)
-- The 1 Investing Habit That Matters Far More Than Timing the Market (Fri, 11 Dec 2026)
-- 'I Don't Think He Should Be CEO': Lawmakers Rebuke Jensen Huang After Classified Hearing (Fri, 11 Dec 2026)
-- Dan Ives Says Bears ‘Will Rule’ In Nvidia-Led ‘Category 5 Hurricane’ Of AI Trade, Flags MSFT, AMZN, META, GOOGL Stock As Winners (Fri, 11 Dec 2026)
+- Data Center Accelerator Market Forecast to Grow from $52.08 Billion (2026) to $145.79 Billion by 2032, Profiling NVIDIA, AMD, Intel, Broadcom, Qualcomm & 22 Other Key Players (Mon, 14 Dec 2026)
+- Micron Could Pass Nvidia as the S&P 500’s Fastest Profit Grower (Mon, 14 Dec 2026)
+- Fed Chair Kevin Warsh Just Uttered 11 Words That Terrified The Stock Market. Here's Why Investors Should Be Buying Anyway. (Mon, 14 Dec 2026)
+- If the Stock Market Crashes in 2027, History Says These Investors Will Be the Biggest Winners (Mon, 14 Dec 2026)
+- “I’m Expecting Nvidia To Go To $30,” Says Former Fidelity Fund Manager George Noble, Who Predicts “A Total Meltdown In AI” (Mon, 14 Dec 2026)
 
-### TSLA — 347.87 (2026-12-10)
-1 week -18.1%, 1 month -8.4%; below its 200-day average; ADX 15.
+### TSLA — 349.17 (2026-12-11)
+1 week -15.0%, 1 month -10.7%; below its 200-day average; ADX 16.
 Signals for the next open: none.
-News (GDELT, to 2026-12-09): tone +2.2σ vs usual, coverage +0.1σ.
+News (GDELT, to 2026-12-11): tone +1.2σ vs usual, coverage +0.3σ.
 Headlines:
-- Uber Is Bringing in $9.8 Billion of Free Cash Flow a Year, per Jenny Harrington. Robotaxis Can’t Starve It (Fri, 11 Dec 2026)
-- SpaceX and Tesla Didn't Merge. History Says It's Probably for the Best. (Fri, 11 Dec 2026)
-- VUG Is Down 16%. How Bad Were Past Falls? (Fri, 11 Dec 2026)
-- Wells Fargo cuts Uber, Lyft on Tesla, Waymo robotaxi threat to U.S. rideshare (Fri, 11 Dec 2026)
-- Tesla Stock Is Having a Terrible Week But Worth Buying at This Level (Fri, 11 Dec 2026)
+- Jimmie Johnson has a NASCAR team and investors are lining up (Mon, 14 Dec 2026)
+- Why NASCAR's TV deal is worth more than all of F1's: Jimmie Johnson (Mon, 14 Dec 2026)
+- Tesla Stock Lost $273 Billion After SpaceX Merger Talks Collapsed. Is It a Buy Now? (Mon, 14 Dec 2026)
+- Tesla Stock Is Below $350 as Elon Musk Makes a Big New Robotaxi Claim About AI4 Cars (Mon, 14 Dec 2026)
+- What Can Make Tesla Stock A Buy? (Mon, 14 Dec 2026)
 
-### GOLD — 338.14 (2026-12-10)
-1 week -1.4%, 1 month -8.5%; below its 200-day average; ADX 28.
+### GOLD — 340.79 (2026-12-11)
+1 week -1.8%, 1 month -6.7%; below its 200-day average; ADX 27.
 Signals for the next open: none.
 News (GDELT, to 2026-12-10): tone -0.3σ vs usual, coverage -0.6σ.
 Headlines:
 - Largest gold ETFs by market cap: fees, returns and key differences (Tue, 08 Dec 2026)
+- He Follows Texas Into Gold Bars With His $400,000 IRA. Texas Keeps Its Bars in a Vault, and His Home Safe Makes Every Dollar Taxable (Sun, 13 Dec 2026)
+- Gold Has No CEO, No Earnings and No Dividend. Here’s Why Retirees Still Buy It (Sat, 12 Dec 2026)
 - A 67-Year-Old Moved $100,000 of Her IRA Into Gold the Day It Hit a Record. It’s Worth $71,125 Now, and Selling Would Lock In the Loss (Fri, 11 Dec 2026)
 - Your Gold ETF Has a Tax Surprise Most Retirees Don’t See Coming (Thu, 10 Dec 2026)
-- What Gold’s Selloff Really Means for Your Retirement Portfolio (Thu, 10 Dec 2026)
-- Buy Gold Before The Fed Hike Or Wait? (Wed, 09 Dec 2026)
 
-### SILVER — 39.27 (2026-12-10)
-1 week -5.4%, 1 month -15.5%; below its 200-day average; ADX 30.
+### SILVER — 39.32 (2026-12-11)
+1 week -5.8%, 1 month -15.7%; below its 200-day average; ADX 29.
 Signals for the next open: none.
-News (GDELT, to 2026-12-10): tone -0.4σ vs usual, coverage +0.1σ.
+News (GDELT, to 2026-12-11): tone -1.3σ vs usual, coverage -0.1σ.
 Headlines:
 - Will Silver Get Back to $100 in 2027? (Tue, 08 Dec 2026)
 - The iShares Silver Trust Is Down 65% From Its High. Has It Become a Bargain Buy? (Tue, 24 Nov 2026)
-- Is the iShares Silver Trust a Buy After Falling Nearly 60% From Its High? (Wed, 11 Nov 2026)
 - Does Holding SLV Beside Stocks Lower Your Risk? (Fri, 11 Dec 2026)
 - Pan American Silver Stock After The Fed Hike: Buy? (Thu, 10 Dec 2026)
+- Gold Miners ETF Climbs 16% in Under Two Weeks as Precious Metals Rebound (Thu, 03 Dec 2026)
 
-### AAPL — 341.43 (2026-12-10)
-1 week -1.6%, 1 month -2.0%; above its 200-day average; ADX 12.
-Signals for the next open: squeeze_breakout SELL.
+### AAPL — 338.65 (2026-12-11)
+1 week -2.1%, 1 month -4.7%; above its 200-day average; ADX 13.
+Signals for the next open: squeeze_breakout SELL, rsi2_reversion BUY.
 Headlines:
-- Should You Sell SPHQ After Its 10% Drop? (Fri, 11 Dec 2026)
-- VUG Is Down 16%. How Bad Were Past Falls? (Fri, 11 Dec 2026)
-- Apple Inc. (AAPL) Is a Trending Stock: Facts to Know Before Betting on It (Fri, 11 Dec 2026)
-- Elon Musk raises red flag just hours after Apple, Google and Microsoft team up on joint statement: ‘No longer secure’ (Fri, 11 Dec 2026)
-- These 9 crowded ’quality havens’ are exposed to a bond rotation: BofA’s Hartnett (Fri, 11 Dec 2026)
+- Apple Stock Could Outperform Again In 2027 Despite Smartphone Market Pressure, Citi Says — Raises AAPL Price Target (Mon, 14 Dec 2026)
+- Citi lifts Apple stock target, says it is "poised to outperform again" (Mon, 14 Dec 2026)
+- Why an Autonomous Siri Could Help Apple Outrun a Smartphone Downturn (Mon, 14 Dec 2026)
+- Is Apple Stock High On Profit Or Fewer Shares? (Mon, 14 Dec 2026)
+- Apple Hits $4.96T at 37x Earnings—Meta’s 3.64B Users Cost Half as Much (Mon, 14 Dec 2026)
 
-### MSFT — 441.60 (2026-12-10)
-1 week -5.5%, 1 month -17.0%; below its 200-day average; ADX 26.
+### MSFT — 439.91 (2026-12-11)
+1 week -2.2%, 1 month -15.4%; below its 200-day average; ADX 27.
 Signals for the next open: donchian_trend SELL.
 Headlines:
-- Dan Ives Says Bears ‘Will Rule’ In Nvidia-Led ‘Category 5 Hurricane’ Of AI Trade, Flags MSFT, AMZN, META, GOOGL Stock As Winners (Fri, 11 Dec 2026)
-- Anthropic Takes 55% of Enterprise AI Model API Spending, per Menlo Ventures. Alphabet Has Ground to Make Up (Fri, 11 Dec 2026)
-- Bloomberg Intelligence “Cut Our Hyperscale Cloud Expectations by About $300 Billion.” Bad News for Microsoft and Amazon (Fri, 11 Dec 2026)
-- VUG Is Down 16%. How Bad Were Past Falls? (Fri, 11 Dec 2026)
-- Dan Niles: OpenAI “Missing Their Revenue Targets by 20%” Is the Real AI Story. Bad News for Microsoft (Fri, 11 Dec 2026)
+- Nielsen Unveils Bespoke Measurement Deal With Microsoft Ads (Mon, 14 Dec 2026)
+- Has AI just created its own next major investment opportunity? (Mon, 14 Dec 2026)
+- Should Instagram and WhatsApp Going Down During a Microsoft Azure Outage Worry Meta Investors (Mon, 14 Dec 2026)
+- Is Microsoft Stock At $440 Worth The AI Wait? (Mon, 14 Dec 2026)
+- Oracle, Meta, Microsoft, Anthropic, BP, and More Stocks That Explain Today’s Market (Mon, 14 Dec 2026)
 
-### AMZN — 249.89 (2026-12-10)
-1 week -3.4%, 1 month -7.7%; above its 200-day average; ADX 8.
+### AMZN — 252.39 (2026-12-11)
+1 week -0.8%, 1 month -5.2%; above its 200-day average; ADX 9.
 Signals for the next open: none.
 Headlines:
-- Relativity Space reveals $565 million launch pad, Amazon deal (Fri, 11 Dec 2026)
-- “Better Is Truly Better Than Bigger”: UPS Is Up 13% in a Year. Take Profits, or Buy More? (Fri, 11 Dec 2026)
-- OLEHENRIKSEN Makes Its Amazon Debut (Fri, 11 Dec 2026)
-- Amazon Could Be a Big Winner as AI Cloud Rivals Face $515B Spending Cut, Says Investor Joseph Carlson (Fri, 11 Dec 2026)
-- VUG Is Down 16%. How Bad Were Past Falls? (Fri, 11 Dec 2026)
+- The ‘Chinese Amazon’ trying to take over Christmas (Mon, 14 Dec 2026)
+- Amazon Down on Nvidia Chips With 2 Million GPU Order (Mon, 14 Dec 2026)
+- 2026 Is Almost Over. Here Are 3 Things Every Amazon Investor Should Know Heading Into 2027. (Mon, 14 Dec 2026)
+- AWS Executive Highlights XRP Ledger as Analyst Draws Amazon Parallel (Mon, 14 Dec 2026)
+- Nielsen Unveils Bespoke Measurement Deal With Microsoft Ads (Mon, 14 Dec 2026)
 
-### META — 649.34 (2026-12-10)
-1 week +3.5%, 1 month +1.2%; above its 200-day average; ADX 17.
+### META — 687.34 (2026-12-11)
+1 week +9.9%, 1 month +9.3%; above its 200-day average; ADX 16.
 Signals for the next open: none.
 Headlines:
-- Why Meta will win the AI agent race (Fri, 11 Dec 2026)
-- VUG Is Down 16%. How Bad Were Past Falls? (Fri, 11 Dec 2026)
-- Investors Heavily Search Meta Platforms, Inc. (META): Here is What You Need to Know (Fri, 11 Dec 2026)
-- These are JPMorgan’s top internet picks for 2027 (Fri, 11 Dec 2026)
-- Meta Is Closing WhatsApp to Outside AI Assistants. Who Loses and What Meta Gains. (Fri, 11 Dec 2026)
+- Meta Says WhatsApp, Instagram And Facebook Outage Was Not A Cyberattack — Says Internal Technical Issue Resolved (Mon, 14 Dec 2026)
+- Update: Market Chatter: Meta Platforms Services Hit by Widespread US Disruptions (Mon, 14 Dec 2026)
+- Should Instagram and WhatsApp Going Down During a Microsoft Azure Outage Worry Meta Investors (Mon, 14 Dec 2026)
+- Apple Hits $4.96T at 37x Earnings—Meta’s 3.64B Users Cost Half as Much (Mon, 14 Dec 2026)
+- Oracle, Meta, Microsoft, Anthropic, BP, and More Stocks That Explain Today’s Market (Mon, 14 Dec 2026)
 
-### GOOGL — 271.98 (2026-12-10)
-1 week -6.7%, 1 month -5.3%; below its 200-day average; ADX 16.
+### GOOGL — 268.85 (2026-12-11)
+1 week -5.7%, 1 month -8.3%; below its 200-day average; ADX 17.
 Signals for the next open: none.
 Headlines:
-- Foreigners blocked from accessing powerful Chinese AI tool (Fri, 11 Dec 2026)
-- TeraWulf Is Down 19% in a Month. Its CEO Pushes Back: “Don’t Put Me in the NeoCloud ETF” (Fri, 11 Dec 2026)
-- Is the AI Bubble About to Burst? 3 Hyperscaler Trends Investors Should Watch in 2027. (Fri, 11 Dec 2026)
-- Data center cooling startup Karman hits $1.6B valuation in $320M round - Bloomberg (Fri, 11 Dec 2026)
-- Karman Industries Raises $320 Million to Build Modern Thermal and Power Infrastructure with over 3GW of Data Center Demand (Fri, 11 Dec 2026)
+- Google's new AI predicts how our cells talk to each other (Mon, 14 Dec 2026)
+- Web Hosting Services Market Forecast to Grow from $169.65 Billion (2026) to $216.45 Billion by 2032, Profiling Amazon Web Services, Google, DigitalOcean, Hostinger, Rackspace & 19 Other Key Players (Mon, 14 Dec 2026)
+- Anthropic Has The Brain. Accenture Has 814,000 Pairs Of Hands. (Mon, 14 Dec 2026)
+- Claude Won't Kill Accenture. Flat $91,100 Per Worker Might. (Mon, 14 Dec 2026)
+- “100% of Every Dollar” an AV Makes Leaves the City, Says Jason Calacanis. Robotaxi Caps Are Good News for Uber (Mon, 14 Dec 2026)
 
-### AMD — 407.45 (2026-12-10)
-1 week -16.9%, 1 month -20.9%; below its 200-day average; ADX 19.
+### AMD — 420.28 (2026-12-11)
+1 week -6.8%, 1 month -24.0%; below its 200-day average; ADX 19.
 Signals for the next open: none.
 Headlines:
-- Own AMD Or Nvidia? Both Valuations Roughly Halved (Fri, 11 Dec 2026)
-- Prediction: This Will Be AMD's Stock Price by the End of 2027 (Fri, 11 Dec 2026)
-- AMD Lost 17% in a Week on AI Spending Fears. Citi Still Sees $720 (Thu, 10 Dec 2026)
-- Advanced Micro Devices (AMD) Suffers a Larger Drop Than the General Market: Key Insights (Thu, 10 Dec 2026)
-- AMD Sinks 7% on AI Financing Fears After Nscale Pauses Anthropic’s $45 Billion Data Center (Thu, 10 Dec 2026)
+- Data Center Accelerator Market Forecast to Grow from $52.08 Billion (2026) to $145.79 Billion by 2032, Profiling NVIDIA, AMD, Intel, Broadcom, Qualcomm & 22 Other Key Players (Mon, 14 Dec 2026)
+- AMD Is Down 16% This Week but Still Up Nearly 88% This Year. Is the Pullback a Buying Opportunity? (Mon, 14 Dec 2026)
+- Nvidia vs. AMD: Which Is the Better AI Chip Stock to Own for 2027? (Mon, 14 Dec 2026)
+- How Low Can AMD Stock Go From Here? (Mon, 14 Dec 2026)
+- No Nvidia Chip Renter Should “Trade at Valuations Higher Than Nvidia,” Says Jim Chanos. A Warning for AMD and Broadcom (Sun, 13 Dec 2026)
 
-### AVGO — 322.66 (2026-12-10)
-1 week -6.2%, 1 month -2.8%; below its 200-day average; ADX 14.
-Signals for the next open: none.
+### AVGO — 350.80 (2026-12-11)
+1 week +10.6%, 1 month +1.6%; below its 200-day average; ADX 14.
+Signals for the next open: rsi2_reversion SELL.
 Headlines:
-- Nvidia stock stabilizes as chip sector attempts rebound (Fri, 11 Dec 2026)
-- Broadcom's mystery AI chip customer could be SpaceX, analysts say (Fri, 11 Dec 2026)
-- VUG Is Down 16%. How Bad Were Past Falls? (Fri, 11 Dec 2026)
-- Jim Cramer: Hyperscalers Use Broadcom and Marvell So They “Don’t Have to Buy Expensive Chips” From Nvidia (Fri, 11 Dec 2026)
-- Broadcom’s AI Revenue Is “on Track to Double in 2027 and 2028,” per Analysts. Nvidia Has a Rival (Fri, 11 Dec 2026)
+- Nvidia investors may be walking into a dangerous trap (Sun, 13 Dec 2026)
+- Data Center Accelerator Market Forecast to Grow from $52.08 Billion (2026) to $145.79 Billion by 2032, Profiling NVIDIA, AMD, Intel, Broadcom, Qualcomm & 22 Other Key Players (Mon, 14 Dec 2026)
+- Prediction: This Will Be Broadcom’s Stock Price in 2027 After Its Phenomenal Q4 Results (Mon, 14 Dec 2026)
+- Broadcom Is the Real Winner of Anthropic’s $121 Billion Google Cloud Pledge (Mon, 14 Dec 2026)
+- Marvell Drops 8% Before Raising Guidance While Broadcom Rides a $125B AI Run Rate (Mon, 14 Dec 2026)
 
-### NFLX — 59.99 (2026-12-10)
-1 week +0.4%, 1 month -5.2%; below its 200-day average; ADX 25.
-Signals for the next open: none.
+### NFLX — 61.89 (2026-12-11)
+1 week +6.7%, 1 month -4.1%; below its 200-day average; ADX 23.
+Signals for the next open: rsi2_reversion SELL.
 Headlines:
-- Piper Sandler shuffles internet stocks after tough year, names 2027 picks (Fri, 11 Dec 2026)
-- Is Wall Street Underpricing Netflix Stock? (Fri, 11 Dec 2026)
-- Netflix Was 2.6x Disney’s Size in June Last Year. That Gap Has Shrunk to Under 10% Now. (Fri, 11 Dec 2026)
-- The #1 Insider Signal Every Trader Should Know (Fri, 11 Dec 2026)
-- Netflix (NFLX) Stock Sees Modest Fair Value Cut As Analysts Debate Engagement And Ad Growth (Thu, 10 Dec 2026)
+- Netflix Reportedly Paid $3.5 Billion for the World Cup. Can It Turn The Stock Around? (Mon, 14 Dec 2026)
+- Netflix subscribers are getting a huge sports surprise (Sun, 13 Dec 2026)
+- Netflix’s Nearly $4 Billion World Cup Win Is Bad News for Fox. Here’s the Number That Matters (Sun, 13 Dec 2026)
+- Netflix CEO reveals what subscribers did after its $2 price hike (Sun, 13 Dec 2026)
+- Is Netflix Stock Too Cheap? Maybe. One Play Is Attractive: Shorting NFLX Puts (Sun, 13 Dec 2026)
 
-### JPM — 303.18 (2026-12-10)
-1 week -5.5%, 1 month -11.4%; below its 200-day average; ADX 26.
+### JPM — 302.90 (2026-12-11)
+1 week -4.7%, 1 month -11.8%; below its 200-day average; ADX 28.
 Signals for the next open: donchian_trend SELL.
 Headlines:
-- JPMorgan's glass pyramid would dwarf Canary Wharf's towers (Fri, 11 Dec 2026)
-- These are JPMorgan’s top internet picks for 2027 (Fri, 11 Dec 2026)
-- JPMorgan and Wall Street Get Capital Relief (Fri, 11 Dec 2026)
-- GE Vernova Dropped 18% in a Week as JPMorgan Flags “Peaking Power Orders.” Time to Sell, or Load Up? (Fri, 11 Dec 2026)
-- Is JPMorgan Diversified Return Emerging Markets Equity ETF (JPEM) a Strong ETF Right Now? (Fri, 11 Dec 2026)
+- AI Trade at a 'Stumbling Point' After 4 Years, JPMorgan's Yoder Says (Mon, 14 Dec 2026)
+- PharmaEssentia to Present at the 45th Annual J.P. Morgan Healthcare Conference (Mon, 14 Dec 2026)
+- JPMorgan Is Bullish on Memory Stocks but Starts Pricing in the Downturn (Mon, 14 Dec 2026)
+- Elon Musk and JPMorgan send blunt signal to Micron stock investors (Sun, 13 Dec 2026)
+- Her Credit Card’s Annual Fee Went Up, and She’s Ready to Cancel. Asking to Downgrade to a No-Fee Card Instead Can Keep Her Oldest Account Open and Her Credit Score Intact (Sun, 13 Dec 2026)
 
-### XOM — 161.01 (2026-12-10)
-1 week -0.2%, 1 month -1.5%; above its 200-day average; ADX 20.
-Signals for the next open: none.
+### XOM — 152.54 (2026-12-11)
+1 week -6.0%, 1 month -7.9%; below its 200-day average; ADX 21.
+Signals for the next open: donchian_trend SELL.
 Headlines:
+- ExxonMobil (XOM) Stock Could Trade At A Discount To Fair Value (Fri, 11 Dec 2026)
 - ExxonMobil Holdings (XOM) Wins Guyana Approval For New Border Offshore Block (Thu, 10 Dec 2026)
-- ExxonMobil Weighs Cepu Block Exit as Pertamina Eyes its Stake (Wed, 09 Dec 2026)
-- ConocoPhillips Stock Rallies 41% in a Year: Is It Time to Buy? (Wed, 09 Dec 2026)
+- Can ExxonMobil's Refining Upgrades Drive Long-Term Profit Growth? (Fri, 11 Dec 2026)
 - Exxon vs. Bank of America: Which Dividend Stock Pays You More in 10 Years? (Fri, 11 Dec 2026)
 - BP Stock Trades at a Discount: A Buying Opportunity or a Value Trap? (Thu, 10 Dec 2026)
 
-### COIN — 100.59 (2026-12-10)
-1 week +3.3%, 1 month -23.9%; below its 200-day average; ADX 47.
+### COIN — 97.53 (2026-12-11)
+1 week +6.8%, 1 month -28.4%; below its 200-day average; ADX 46.
 Signals for the next open: none.
 Headlines:
-- Robinhood Trails Binance in Tokenized Stocks Despite Building the Retail Trading Boom (Fri, 11 Dec 2026)
-- Coinbase Targets Chinese-Speaking Crypto Market With New Community and Partnership Push (Fri, 11 Dec 2026)
-- Federal Staking Rule Sinks Washington’s $4 Million Case Against Coinbase (Fri, 11 Dec 2026)
-- Coinbase (COIN) Stock Sees Modest Fair Value Cut As Analysts Trim Growth Views (Fri, 11 Dec 2026)
-- Coinbase (COIN) Already Runs a 24-Hour Market. What Does It Tell Us? (Fri, 11 Dec 2026)
+- Coinbase’s Biggest Opportunity May Have Little to Do With Bitcoin (Mon, 14 Dec 2026)
+- Coinbase's Fund Arm Overtakes BlackRock in Tokenized Funds (Mon, 14 Dec 2026)
+- VanEck CEO Got His $60K Bitcoin Call Wrong But Says Michael Saylor, Coinbase And BlackRock Could Save BTC From Quantum Threat (Mon, 14 Dec 2026)
+- COIN, HOOD And BLSH: Wells Fargo Cuts Coinbase, Robinhood, Bullish Price Targets In 2027 Outlook (Mon, 14 Dec 2026)
+- Bitcoin’s AI Security Gap: Cathie Wood Backs MIT Researcher’s Concerns– Coinbase’s Armstrong Backs Upgrades (Mon, 14 Dec 2026)
 
-### QQQ — 632.60 (2026-12-10)
-1 week -5.9%, 1 month -6.2%; below its 200-day average; ADX 26.
+### QQQ — 640.57 (2026-12-11)
+1 week -2.1%, 1 month -7.2%; below its 200-day average; ADX 25.
 Signals for the next open: none.
 Headlines:
-- If You'd Invested $10,000 in QQQ 10 Years Ago, Here's How Much You'd Have Today (Fri, 11 Dec 2026)
-- Exchange-Traded Funds Lower as US Equities Decline After Midday (Thu, 10 Dec 2026)
-- Exchange-Traded Funds, Equity Futures Lower Pre-Bell Thursday Amid Fed's Interest Rate Hike (Thu, 10 Dec 2026)
-- Exchange-Traded Funds Mixed as US Equities Fall After Midday (Wed, 09 Dec 2026)
-- Exchange-Traded Funds Mixed, Equity Futures Higher Pre-Bell Friday as Oil Prices Fall (Fri, 11 Dec 2026)
+- Exchange-Traded Funds Higher, Equity Futures Mixed Pre-Bell Monday Amid Recovery in Global Stocks (Mon, 14 Dec 2026)
+- Here's Where Wall Street Analysts Think QQQ Is Headed Next Year (Fri, 11 Dec 2026)
+- Exchange-Traded Funds Higher as US Equities Advance After Midday (Fri, 11 Dec 2026)
+- The Nasdaq’s 2026 Gain Is Almost Gone After a 3% Plunge (Fri, 11 Dec 2026)
+- Is It Too Late to Buy the Invesco QQQ? Here's What History Actually Shows. (Fri, 11 Dec 2026)
 
-### IWM — 264.13 (2026-12-10)
-1 week -4.5%, 1 month -5.9%; below its 200-day average; ADX 23.
+### IWM — 263.25 (2026-12-11)
+1 week -4.6%, 1 month -7.0%; below its 200-day average; ADX 24.
 Signals for the next open: none.
 Headlines:
 - IWM Charges 0.19% for Small Caps. BNY Sells a 600-Stock Small-Cap ETF for 0.04%, and It Holds Under $100 Million (Sat, 05 Dec 2026)
@@ -221,31 +221,31 @@ Headlines:
 - Russell 2000 Today: What Small-Cap Investors Need to Know Before the Opening Bell (Tue, 08 Dec 2026)
 - These small-cap stocks are relatively cheap and expected to soar, analysts say (Tue, 01 Dec 2026)
 
-### TLT — 81.55 (2026-12-10)
-1 week +2.1%, 1 month +1.2%; below its 200-day average; ADX 13.
+### TLT — 81.78 (2026-12-11)
+1 week +1.6%, 1 month +1.5%; below its 200-day average; ADX 14.
 Signals for the next open: rsi2_reversion SELL.
 Headlines:
 - Worried About What Comes Next for the Stock Market? The TLT ETF Is a Great ‘Shock Absorber.’ (Fri, 04 Dec 2026)
-- Why The Fed Said No To Trump: In The Nixon Era, $1M In Stocks Fell To $532,000 After Inflation (Fri, 11 Dec 2026)
-- The S&P 500 Fell 2.9% The Day After A Fed Hike. Here's What Followed The Last 22 Drops Like It (Fri, 11 Dec 2026)
-- 8 Fed Officials Now See 3 More Rate Hikes in 2027, the New Dot Plot Shows (Thu, 10 Dec 2026)
-- The Yield Curve Is the Flattest Since 2024. Here’s Why Bank Stocks Should Care (Wed, 09 Dec 2026)
+- Fed’s Kashkari Says Inflation Is “Still Way Too High” and More Rate Hikes Are Likely in 2027 (Mon, 14 Dec 2026)
+- Deficits Met Inflation Twice. T-Bills Kept $5 Million Safer Both Times (Mon, 14 Dec 2026)
+- “We Haven’t Done Enough”: Fed’s Lisa Cook Wants More Rate Hikes (Sat, 12 Dec 2026)
+- Prices Fell 0.1% In November. Gasoline Did All Of It. Here's What Stocks Did The Last 6 Times (Fri, 11 Dec 2026)
 
-### USO — 136.33 (2026-12-10)
-1 week -2.7%, 1 month -3.6%; above its 200-day average; ADX 29.
-Signals for the next open: none.
+### USO — 128.87 (2026-12-11)
+1 week -7.0%, 1 month -8.9%; below its 200-day average; ADX 30.
+Signals for the next open: donchian_trend SELL, squeeze_breakout SELL.
 Headlines:
 - Sector Update: Energy Stocks Advance Pre-Bell Wednesday (Wed, 02 Dec 2026)
 - Sector Update: Energy Stocks Advance Pre-Bell Tuesday (Tue, 01 Dec 2026)
+- Sector Update: Energy Stocks Mostly Higher Pre-Bell Monday (Mon, 14 Dec 2026)
 - Oil Falls After US House Vote Indicates Potential Iran War De-Escalation — IEA Sees Demand Declining In Q4 (Fri, 11 Dec 2026)
 - Sector Update: Energy Stocks Edge Higher Pre-Bell Friday (Fri, 04 Dec 2026)
-- USO Doesn’t Hold Oil. Here’s What Investors Actually Own and Whether the ETF Fits Your Portfolio (Fri, 04 Dec 2026)
 
 ## Paper account
 
-Started 2026-09-30 19:00:00 UTC with $100,000; risk 0.40% per trade (sized for ~20% yearly volatility). Updated 2026-12-11 14:20 UTC.
+Started 2026-09-30 19:00:00 UTC with $100,000; risk 0.40% per trade (sized for ~20% yearly volatility). Updated 2026-12-14 14:21 UTC.
 
-**Equity $87,185** (-12.81%) · max drawdown -14.0% · 70 closed trades · 1 open
+**Equity $86,929** (-13.07%) · max drawdown -14.3% · 71 closed trades · 1 open
 
 
 ## AI analyst track record
@@ -282,7 +282,7 @@ market picture give an edge over the next 1–20 trading days. Rules:
 - Flag scheduled events that could gap the price (earnings, Fed decision, jobs report).
 - Explain your reasoning in 1–3 sentences a finance student can check later.
 
-Write a JSON list to `paper/ai_views/2026-12-11.json`, one object per asset:
+Write a JSON list to `paper/ai_views/2026-12-14.json`, one object per asset:
 `{"asset": "NVDA", "bias": -2..2, "confidence": 0..1, "horizon_days": 1..20,
   "key_events": ["..."], "reasoning": "..."}`
 Then run `python -m pytest -q tests/test_analyst.py` to check the file parses.
