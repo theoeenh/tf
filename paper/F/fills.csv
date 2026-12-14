@@ -384,3 +384,7 @@ time,playbook,underlying,symbol,side,qty,filled_qty,avg_price,status,why
 2026-12-10 14:53:55,spy_put_spread,SPY,SPY261231P00676000,sell,1,1,2.49,filled,"close: 21 days to expiry"
 2026-12-10 14:54:09,spy_put_spread,SPY,SPY261231P00679000,buy,1,1,2.79,filled,"close: 21 days to expiry"
 2026-12-10 14:54:19,spy_put_spread,SPY,SPY261231P00649000,sell,1,1,1.15,filled,"close: 21 days to expiry"
+2026-12-14 14:52:57,bull_put_spread,BX,BX270115P00115000,buy,6,6,5.8,filled,"close: account D closed the stock"
+2026-12-14 14:53:20,bull_put_spread,BX,BX270115P00110000,sell,6,0,,canceled,"close: account D closed the stock"
+2026-12-14 14:53:22,long_call,BX,BX270115C00115000,sell,2,2,4.6,filled,"close: account D closed the stock"
+2026-12-14 14:53:45,long_call,DOCN,DOCN270129C00073000,buy,1,0,,canceled,"open: DOCN Jan 29 2027 73 Call, delta +0.68"
