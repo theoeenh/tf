@@ -699,6 +699,24 @@ def insider_tax_loss(prices: dict, buyers: int = 1, drop: float = 0.25) -> dict:
     return out
 
 
+def insider_track_low_short(prices: dict, past: int = 1, max_rank: float = 0.3) -> dict:
+    """Two of the best ideas so far together: an insider whose earlier buys worked buys again
+    (insider_track_record, 13/14 on 11 Dec) in a stock short sellers stay away from (20-day short share
+    of off-exchange volume, FINRA, known from the next session, in the lowest `max_rank` of the universe
+    that day: the filter of account A's rule, which passed its vault test). Two informed sides pointing
+    the same way. Written down before scoring (2026-12-14), a few versions."""
+    from . import wide
+
+    sig = insider_track_record(prices, past=past, hit=0.67)
+    sv = wide.load_short_volume()
+    if sv.empty:
+        return {a: s * 0 for a, s in sig.items()}
+    idx = pd.DatetimeIndex(sorted(set().union(*(df.index for df in prices.values()))))
+    sv = sv.reindex(index=idx, columns=list(prices)).shift(1)  # published after the close
+    rank = sv.rolling(20, min_periods=10).mean().rank(axis=1, pct=True)
+    return {a: (s * (rank[a].reindex(s.index) <= max_rank)).astype(int) for a, s in sig.items()}
+
+
 def insider_market_stress(prices: dict, buyers: int = 1, drop: float = 0.05) -> dict:
     """Insiders buying while the whole market is falling: an insider cluster (insider_cluster, 30 days)
     kept only when the median stock of the universe lost at least `drop` over the last 20 sessions
@@ -2215,4 +2233,9 @@ WIDE_FAMILIES = {
     "insider_near_high": (insider_near_high, {"buyers": [1, 2], "within": [0.05]},
                           {"rules": ["hold 40 days", "trailing 3 ATR, out in 60 days"], "segments": ["sp1500"],
                            "trend": False}),
+    # 2026-12-14: insiders buying strength failed (2-4/14); back to what came closest: an insider with a
+    # record, filtered like account A's rule (low short selling)
+    "insider_track_low_short": (insider_track_low_short, {"past": [1, 2], "max_rank": [0.3]},
+                                {"rules": ["hold 40 days", "trailing 3 ATR, out in 60 days"],
+                                 "segments": ["sp1500"], "trend": False}),
 }

@@ -838,6 +838,29 @@ def test_insider_near_high_keeps_buys_within_reach_of_the_52_week_high_from_past
     assert "insider_near_high" in ff.WIDE_FAMILIES
 
 
+def test_insider_track_low_short_keeps_record_buys_where_short_sellers_stay_away(monkeypatch):
+    """2026-12-14: insider_track_record's signals, kept when the 20-day short share of volume (FINRA,
+    published that evening, used from the next session) ranks in the lowest `max_rank` of the universe.
+    Later data change nothing before."""
+    from algo import finder_families as ff, wide
+
+    days = pd.bdate_range("2022-01-03", periods=120)
+    names = ["LOW", "HIGH", "MID"]
+    prices = {a: pd.DataFrame({"Close": pd.Series(50.0, index=days)}) for a in names}
+    on = days[80]
+    monkeypatch.setattr(ff, "insider_track_record", lambda p, past, hit: {
+        a: pd.Series((p[a].index == on).astype(int), p[a].index) for a in p})
+    share = pd.DataFrame({"LOW": 0.2, "HIGH": 0.6, "MID": 0.4}, index=days)
+    share.loc[on, "LOW"] = 0.9                          # the signal day's own file: published after the close
+    monkeypatch.setattr(wide, "load_short_volume", lambda: share)
+    out = ff.insider_track_low_short(prices, past=1, max_rank=0.34)
+    assert out["LOW"].loc[on] == 1 and out["LOW"].sum() == 1
+    assert out["HIGH"].sum() == 0 and out["MID"].sum() == 0
+    part = ff.insider_track_low_short({a: df.loc[:on] for a, df in prices.items()}, past=1, max_rank=0.34)
+    assert part["LOW"].loc[on] == 1
+    assert "insider_track_low_short" in ff.WIDE_FAMILIES
+
+
 def test_insider_market_stress_needs_a_falling_market_up_to_that_day(monkeypatch):
     from algo import finder_families as ff
 
