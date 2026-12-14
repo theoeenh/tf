@@ -152,6 +152,24 @@
    "desc": "sell 692 / buy 665 puts, 2027-01-08, credit 3.34 on width 27",
    "opened": "2026-12-08 16:24",
    "id": "spy_put_spread-SPY-2026-12-08"
+  },
+  {
+   "playbook": "long_call",
+   "underlying": "DOCN",
+   "source": "D",
+   "legs": [
+    {
+     "symbol": "DOCN270122C00071000",
+     "qty": 1,
+     "price": 15.2
+    }
+   ],
+   "expiry": "2027-01-22",
+   "cost": 1520.0,
+   "max_loss": 1537.0,
+   "desc": "DOCN Jan 22 2027 71 Call, delta +0.73",
+   "opened": "2026-12-14 15:50",
+   "id": "long_call-DOCN-2026-12-14"
   }
  ],
  "closed": [

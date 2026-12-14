@@ -390,3 +390,5 @@ time,playbook,underlying,symbol,side,qty,filled_qty,avg_price,status,why
 2026-12-14 14:53:45,long_call,DOCN,DOCN270129C00073000,buy,1,0,,canceled,"open: DOCN Jan 29 2027 73 Call, delta +0.68"
 2026-12-14 15:24:19,bull_put_spread,BX,BX270115P00110000,sell,6,0,,canceled,"close: account D closed the stock"
 2026-12-14 15:24:43,long_call,DOCN,DOCN270115C00080000,buy,3,0,,canceled,"open: DOCN Jan 15 2027 80 Call, delta +0.54"
+2026-12-14 15:50:23,bull_put_spread,BX,BX270115P00110000,sell,6,0,,canceled,"close: account D closed the stock"
+2026-12-14 15:50:27,long_call,DOCN,DOCN270122C00071000,buy,1,1,15.2,filled,"open: DOCN Jan 22 2027 71 Call, delta +0.73"
