@@ -143,6 +143,29 @@
    "desc": "DOCN Jan 22 2027 71 Call, delta +0.73",
    "opened": "2026-12-14 15:50",
    "id": "long_call-DOCN-2026-12-14"
+  },
+  {
+   "playbook": "bull_put_spread",
+   "underlying": "BKR",
+   "source": "D",
+   "legs": [
+    {
+     "symbol": "BKR270115P00040000",
+     "qty": 15,
+     "price": 0.45
+    },
+    {
+     "symbol": "BKR270115P00042000",
+     "qty": -15,
+     "price": 0.85
+    }
+   ],
+   "expiry": "2027-01-15",
+   "cost": -600.0,
+   "max_loss": 2475.0,
+   "desc": "sell 42 / buy 40 puts, 2027-01-15, credit 0.35 on width 2",
+   "opened": "2026-12-14 16:54",
+   "id": "bull_put_spread-BKR-2026-12-14"
   }
  ],
  "closed": [
