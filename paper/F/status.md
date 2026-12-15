@@ -1,6 +1,6 @@
 # F – Options
 
-Updated 2026-12-15 12:50 UTC. **Equity $82,415** (-17.58% since start). From 20 Oct: one SPY put spread a week (selling insurance on the S&P 500), plus calls and put spreads on account D's insider signals. Bearish playbooks paused (no tested bearish signal); positions opened before keep their own exit rules.
+Updated 2026-12-15 12:52 UTC. **Equity $82,417** (-17.58% since start). From 20 Oct: one SPY put spread a week (selling insurance on the S&P 500), plus calls and put spreads on account D's insider signals. Bearish playbooks paused (no tested bearish signal); positions opened before keep their own exit rules.
 
 Active playbooks: spy_put_spread, long_call, bull_put_spread; stock signals from account D.
 
@@ -10,7 +10,7 @@ Active playbooks: spy_put_spread, long_call, bull_put_spread; stock signals from
 | long_put | 0 | 6 | $-1,046 | $+0 | 2 / 6 |
 | bull_put_spread | 3 | 15 | $-8,329 | $-1,377 | 4 / 15 |
 | bear_call_spread | 0 | 6 | $-317 | $+0 | 4 / 6 |
-| spy_put_spread | 2 | 6 | $-827 | $-1,089 | 2 / 6 |
+| spy_put_spread | 2 | 6 | $-827 | $-1,104 | 2 / 6 |
 
 ## Open positions
 
@@ -25,7 +25,7 @@ Active playbooks: spy_put_spread, long_call, bull_put_spread; stock signals from
 
 ## Alpaca vs book
 
-Alpaca values the positions at $-2,236; at the quotes' mid they are worth $-194 (difference $-2,042).
+Alpaca values the positions at $-2,234; at the quotes' mid they are worth $-212 (difference $-2,022).
 
 | leg | Alpaca qty | Alpaca value | value at mid | check |
 |---|---|---|---|---|
@@ -39,6 +39,6 @@ Alpaca values the positions at $-2,236; at the quotes' mid they are worth $-194 
 | ETN270115P00330000 | -1 | $-2,420 | $-2,296 | ok |
 | FUN270115C00010000 | 14 | $770 | $910 | ok |
 | SPY270108P00665000 | 1 | $440 | $465 | ok |
-| SPY270108P00680000 | 1 | $704 | $728 | ok |
+| SPY270108P00680000 | 1 | $702 | $712 | ok |
 | SPY270108P00692000 | -1 | $-1,034 | $-1,000 | ok |
-| SPY270108P00711000 | -1 | $-1,971 | $-1,765 | ok |
+| SPY270108P00711000 | -1 | $-1,967 | $-1,768 | ok |
