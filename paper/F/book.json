@@ -168,7 +168,10 @@
    "desc": "sell 42 / buy 40 puts, 2027-01-15, credit 0.35 on width 2",
    "opened": "2026-12-14 16:54",
    "id": "bull_put_spread-BKR-2026-12-14",
-   "partial": 0.0
+   "partial": -1350.0,
+   "done_legs": [
+    "BKR270115P00042000"
+   ]
   }
  ],
  "closed": [
