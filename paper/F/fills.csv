@@ -433,3 +433,4 @@ time,playbook,underlying,symbol,side,qty,filled_qty,avg_price,status,why
 2026-12-15 18:56:57,long_call,FUN,FUN270115C00010000,sell,14,0,,canceled,"close: account D closed the stock"
 2026-12-15 19:23:47,long_call,FUN,FUN270115C00010000,sell,14,0,,canceled,"close: account D closed the stock"
 2026-12-15 19:53:55,long_call,FUN,FUN270115C00010000,sell,14,0,,canceled,"close: account D closed the stock"
+2026-12-15 20:24:06,long_call,FUN,FUN270115C00010000,sell,14,0,,canceled,"close: account D closed the stock"
