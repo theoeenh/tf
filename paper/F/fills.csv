@@ -412,3 +412,8 @@ time,playbook,underlying,symbol,side,qty,filled_qty,avg_price,status,why
 2026-12-15 15:54:42,bull_put_spread,BKR,BKR270115P00042000,buy,15,15,0.9,filled,"close: account D closed the stock"
 2026-12-15 15:55:06,bull_put_spread,BKR,BKR270115P00040000,sell,15,0,,canceled,"close: account D closed the stock"
 2026-12-15 15:55:32,spy_put_spread,SPY,SPY270115P00635000,buy,1,0,,canceled,"open: sell 664 / buy 635 puts, 2027-01-15, credit 4.20 on width 29"
+2026-12-15 16:23:55,long_call,FUN,FUN270115C00010000,sell,14,0,,canceled,"close: account D closed the stock"
+2026-12-15 16:23:57,long_call,BKR,BKR270115C00045000,sell,6,6,1.65,filled,"close: account D closed the stock"
+2026-12-15 16:24:21,bull_put_spread,BKR,BKR270115P00040000,sell,15,0,,canceled,"close: account D closed the stock"
+2026-12-15 16:24:48,long_call,IESC,IESC270115C00180000,buy,1,0,,canceled,"open: IESC Jan 15 2027 180 Call, delta +0.50"
+2026-12-15 16:25:11,spy_put_spread,SPY,SPY270129P00635000,buy,1,0,,canceled,"open: sell 663 / buy 635 puts, 2027-01-29, credit 4.05 on width 28"

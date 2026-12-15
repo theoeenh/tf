@@ -88,25 +88,6 @@
    "id": "bull_put_spread-ETN-2026-12-02"
   },
   {
-   "playbook": "long_call",
-   "underlying": "BKR",
-   "source": "D",
-   "legs": [
-    {
-     "symbol": "BKR270115C00045000",
-     "qty": 6,
-     "price": 4.2
-    }
-   ],
-   "expiry": "2027-01-15",
-   "cost": 2520.0000000000005,
-   "max_loss": 2550.0,
-   "desc": "BKR Jan 15 2027 45 Call, delta +0.71",
-   "opened": "2026-12-08 15:53",
-   "id": "long_call-BKR-2026-12-08",
-   "partial": 0.0
-  },
-  {
    "playbook": "spy_put_spread",
    "underlying": "SPY",
    "legs": [
@@ -1339,6 +1320,31 @@
    "closed": "2026-12-14 15:53",
    "why_closed": "account D closed the stock",
    "pnl": -960.0
+  },
+  {
+   "playbook": "long_call",
+   "underlying": "BKR",
+   "source": "D",
+   "legs": [
+    {
+     "symbol": "BKR270115C00045000",
+     "qty": 6,
+     "price": 4.2
+    }
+   ],
+   "expiry": "2027-01-15",
+   "cost": 2520.0000000000005,
+   "max_loss": 2550.0,
+   "desc": "BKR Jan 15 2027 45 Call, delta +0.71",
+   "opened": "2026-12-08 15:53",
+   "id": "long_call-BKR-2026-12-08",
+   "partial": 0.0,
+   "done_legs": [
+    "BKR270115C00045000"
+   ],
+   "closed": "2026-12-15 16:23",
+   "why_closed": "account D closed the stock",
+   "pnl": -1530.0000000000005
   }
  ]
 }
