@@ -9,7 +9,7 @@ From 26 Oct 2026 (user's go 2026-10-24; until then A traded the hourly ML system
 
 - **ALG** 22.13 shares, entry 133.19, stop 135.03, now 146.43 (+0.83R)
 - **CMI** 7.58 shares, entry 438.64, stop 396.84, now 423.73 (-0.32R)
-- **CNH** 219.32 shares, entry 11.47, stop 10.88, now 11.59 (+0.07R)
+- **CNH** 219.31 shares, entry 11.47, stop 10.88, now 11.59 (+0.07R)
 - **COHR** 5.34 shares, entry 229.86, stop 200.59, now 252.12 (+0.31R)
 - **DOCN** 14.27 shares, entry 78.98, stop 62.98, now 75.55 (-0.14R)
 - **ELV** 7.68 shares, entry 384.51, stop 353.07, now 364.97 (-0.43R)
