@@ -16,7 +16,8 @@
    "max_loss": 2618.0,
    "desc": "FUN Jan 15 2027 10 Call, delta +0.69",
    "opened": "2026-11-23 16:53",
-   "id": "long_call-FUN-2026-11-23"
+   "id": "long_call-FUN-2026-11-23",
+   "partial": 0.0
   },
   {
    "playbook": "bull_put_spread",
@@ -102,7 +103,8 @@
    "max_loss": 2550.0,
    "desc": "BKR Jan 15 2027 45 Call, delta +0.71",
    "opened": "2026-12-08 15:53",
-   "id": "long_call-BKR-2026-12-08"
+   "id": "long_call-BKR-2026-12-08",
+   "partial": 0.0
   },
   {
    "playbook": "spy_put_spread",
@@ -165,7 +167,8 @@
    "max_loss": 2475.0,
    "desc": "sell 42 / buy 40 puts, 2027-01-15, credit 0.35 on width 2",
    "opened": "2026-12-14 16:54",
-   "id": "bull_put_spread-BKR-2026-12-14"
+   "id": "bull_put_spread-BKR-2026-12-14",
+   "partial": 0.0
   }
  ],
  "closed": [
