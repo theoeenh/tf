@@ -9,7 +9,7 @@ Since 12 Oct 2026 the finder's most active 13/14 candidate (`1591c2bcb6`, NOT gr
 
 - **ALG** 23.17 shares, entry 133.19, stop 135.03, now 146.43 (+0.83R)
 - **CMI** 7.92 shares, entry 438.64, stop 396.84, now 423.73 (-0.32R)
-- **CNH** 230.10 shares, entry 11.47, stop 10.88, now 11.59 (+0.07R)
+- **CNH** 230.09 shares, entry 11.47, stop 10.88, now 11.59 (+0.07R)
 - **COHR** 5.59 shares, entry 229.86, stop 200.59, now 252.12 (+0.31R)
 - **DOCN** 14.94 shares, entry 78.98, stop 62.98, now 75.55 (-0.14R)
 - **ELV** 8.03 shares, entry 384.51, stop 353.07, now 364.97 (-0.43R)
