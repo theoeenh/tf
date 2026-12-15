@@ -144,6 +144,29 @@
    "desc": "IESC Jan 15 2027 180 Call, delta +0.50",
    "opened": "2026-12-15 16:53",
    "id": "long_call-IESC-2026-12-15"
+  },
+  {
+   "playbook": "bull_put_spread",
+   "underlying": "PLD",
+   "source": "D",
+   "legs": [
+    {
+     "symbol": "PLD270115P00120000",
+     "qty": 6,
+     "price": 1.2
+    },
+    {
+     "symbol": "PLD270115P00125000",
+     "qty": -6,
+     "price": 2.4
+    }
+   ],
+   "expiry": "2027-01-15",
+   "cost": -719.9999999999999,
+   "max_loss": 2322.0,
+   "desc": "sell 125 / buy 120 puts, 2027-01-15, credit 1.13 on width 5",
+   "opened": "2026-12-15 17:23",
+   "id": "bull_put_spread-PLD-2026-12-15"
   }
  ],
  "closed": [

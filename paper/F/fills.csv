@@ -422,3 +422,7 @@ time,playbook,underlying,symbol,side,qty,filled_qty,avg_price,status,why
 2026-12-15 16:53:20,long_call,IESC,IESC270115C00180000,buy,1,1,12.5,filled,"open: IESC Jan 15 2027 180 Call, delta +0.50"
 2026-12-15 16:53:43,bull_put_spread,PLD,PLD270115P00120000,buy,6,0,,canceled,"open: sell 125 / buy 120 puts, 2027-01-15, credit 1.14 on width 5"
 2026-12-15 16:54:06,spy_put_spread,SPY,SPY270115P00640000,buy,1,0,,canceled,"open: sell 666 / buy 640 puts, 2027-01-15, credit 3.60 on width 26"
+2026-12-15 17:23:07,long_call,FUN,FUN270115C00010000,sell,14,0,,canceled,"close: account D closed the stock"
+2026-12-15 17:23:13,bull_put_spread,PLD,PLD270115P00120000,buy,6,6,1.2,filled,"open: sell 125 / buy 120 puts, 2027-01-15, credit 1.13 on width 5"
+2026-12-15 17:23:16,bull_put_spread,PLD,PLD270115P00125000,sell,6,6,2.4,filled,"open: sell 125 / buy 120 puts, 2027-01-15, credit 1.13 on width 5"
+2026-12-15 17:23:40,spy_put_spread,SPY,SPY270122P00635000,buy,1,0,,canceled,"open: sell 660 / buy 635 puts, 2027-01-22, credit 3.80 on width 25"
