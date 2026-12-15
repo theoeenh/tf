@@ -1,0 +1,186 @@
+[
+ {
+  "asset": "BTC",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Down 9.4% in a week and 25% in a month, well below its 200-day average; headlines mix a famous investor going '100% out of crypto' with contrarian buy cases. A strong downtrend, but nothing in the brief says it ends or speeds up. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "ETH",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Down 8.4% in a week and 19% in a month; headlines talk about a brutal plunge and a fund selling crypto ETFs, but also tokenization news. No edge either way. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "SOL",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Down 10.6% in a week; headlines are mostly small project news and a risk-off crypto mood. Its news data stops on 5 Dec, so the tone reading is stale. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "NVDA",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Down 25% in a month with a Donchian sell signal, yet headlines this morning say chip stocks try a comeback after Oracle's earnings beat. The signal and the news point opposite ways. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "TSLA",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "EU approval of assisted driving (news of 15 Dec, priced at the open)"
+  ],
+  "reasoning": "No view. The EU approved its assisted-driving software and headlines say the stock jumps pre-market; that news is in the price at the open. The brief gives no reason the move should carry on for days. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "GOLD",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Down 3.2% in a week, below its 200-day average; headlines are retirement-planning stories, not news. Fed officials asking for more hikes is a headwind but already public. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "SILVER",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Down 7.7% in a week and 16% in a month; headlines are 'is it a bargain' articles. Nothing new to act on. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "AAPL",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Down 4.8% in a week but still above its 200-day average; a squeeze-breakout sell and an RSI-2 buy contradict each other. Headlines (Texas investment, Mac Mini shipping) are not price-moving. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "MSFT",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Down 18% in a month with a Donchian sell; JPMorgan calls the selloff a buying opportunity. Analyst opinion against trend, no edge. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "AMZN",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "Anthropic share lockup expiry (headline)"
+  ],
+  "reasoning": "No view. Flat in a week, above its 200-day average; Wells Fargo raised its target and headlines say the Anthropic lockup expiry should not bring selling. Mildly positive news but nothing that gives a clear edge. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "META",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Up 1.4% in a week and above its 200-day average; a EUR 275M French fine and a UK order on WhatsApp AI agents are small for its size. No edge. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "GOOGL",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Down 7.4% in a week, below its 200-day average; headlines are partner announcements and hedge-fund lists. Nothing price-moving. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "AMD",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Down 30% in a month; ARK bought shares while price predictions call for $500. Opinion pieces, no edge. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "AVGO",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Up 12% in a week after a fall; analysts are split (Baird positive, BofA cautious). Mixed. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "NFLX",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Flat in a week; Jefferies says the selloff went too far and Evercore names it a 2027 favourite. Analyst opinion only. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "JPM",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Down 14% in a month with a Donchian sell; its CFO says less AI capex means less loan growth. Already public and in the trend. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "XOM",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Down 6.7% in a week with a Donchian sell; headlines are long-term plan articles. Oil fell on talk of Iran de-escalation. No edge. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "COIN",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Down 27.5% in a month; Wells Fargo cut its target 39% on slower crypto trading. The cut is public and follows the price; no edge. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "QQQ",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "US PPI release (15 Dec)"
+  ],
+  "reasoning": "No view. Down 8.2% in a month; headlines warn of a coming 'death cross' while futures rose pre-bell after the inflation data. US producer prices (PPI) came out this morning cooler than feared (5.7%); its effect is in the open price. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "IWM",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Down 3.9% in a week, below its 200-day average; no fresh headlines since 14 Dec. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "TLT",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "US PPI release (15 Dec)"
+  ],
+  "reasoning": "No view. Up 2.1% in a week and above its 200-day average while Fed officials say more rate hikes are likely in 2027. US producer prices (PPI) came out this morning and cooled; mixed for bonds. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "USO",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Down 11% in a month with a squeeze-breakout sell; oil fell on Iran de-escalation talk and the IEA sees lower demand. The news is in the trend already. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ }
+]
