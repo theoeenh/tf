@@ -429,3 +429,4 @@ time,playbook,underlying,symbol,side,qty,filled_qty,avg_price,status,why
 2026-12-15 17:54:19,long_call,FUN,FUN270115C00010000,sell,14,0,,canceled,"close: account D closed the stock"
 2026-12-15 17:54:24,spy_put_spread,SPY,SPY270115P00635000,buy,1,1,4.35,filled,"open: sell 662 / buy 635 puts, 2027-01-15, credit 3.55 on width 27"
 2026-12-15 17:54:26,spy_put_spread,SPY,SPY270115P00662000,sell,1,1,8.11,filled,"open: sell 662 / buy 635 puts, 2027-01-15, credit 3.55 on width 27"
+2026-12-15 18:23:46,long_call,FUN,FUN270115C00010000,sell,14,0,,canceled,"close: account D closed the stock"
