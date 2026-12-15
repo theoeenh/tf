@@ -1599,6 +1599,29 @@ def test_calm_union_takes_each_part_once_per_gap(monkeypatch):
     assert list(np.flatnonzero(two["S1"].to_numpy())) == [10, 150]
 
 
+def test_sector_washout_insider_keeps_the_sector_names_an_insider_bought_before_the_turn(monkeypatch):
+    """2026-12-15: on sector_washout's day, only the stocks with an open-market insider purchase in the last
+    `window` sessions up to that day. A purchase older than the window, or one filed after the turn, buys
+    nothing on the turn's day; later data change nothing before."""
+    from algo import finder_families as ff
+
+    days = pd.bdate_range("2024-01-01", periods=200)
+    prices = {a: pd.DataFrame({"Close": pd.Series(50.0, index=days)}) for a in ("RECENT", "OLD", "LATE")}
+    on = days[150]
+    bought = {"RECENT": days[120], "OLD": days[40], "LATE": days[155]}
+    monkeypatch.setattr(ff, "sector_washout", lambda p, drop, bounce: {
+        a: pd.Series((p[a].index == on).astype(int), p[a].index) for a in p})
+    monkeypatch.setattr(ff, "insider_cluster", lambda p, buyers, days: {
+        a: pd.Series((p[a].index == bought[a]).astype(int), p[a].index) for a in p})
+    out = ff.sector_washout_insider(prices, drop=0.15, bounce=4, window=60)
+    assert out["RECENT"].loc[on] == 1 and out["RECENT"].sum() == 1
+    assert out["OLD"].sum() == 0 and out["LATE"].sum() == 0
+    part = ff.sector_washout_insider({a: df.loc[:on] for a, df in prices.items()}, drop=0.15, bounce=4, window=60)
+    assert all((out[a].loc[:on] == part[a]).all() for a in prices)
+    assert ff.sector_washout_insider(prices, drop=0.15, bounce=4, window=150)["OLD"].loc[on] == 1
+    assert "sector_washout_insider" in ff.WIDE_FAMILIES
+
+
 def test_sector_washout_leaders_keeps_the_stocks_that_fell_least(monkeypatch):
     from algo import finder_families as ff, wide
 

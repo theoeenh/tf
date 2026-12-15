@@ -1299,6 +1299,27 @@ def sector_washout_leaders(prices: dict, drop: float = 0.15, bounce: int = 5, wi
     return _own(keep.astype(int), prices)
 
 
+def sector_washout_insider(prices: dict, drop: float = 0.15, bounce: int = 4, window: int = 60) -> dict:
+    """The best market-data idea with insiders picking the stocks: on sector_washout's day (a sector whose
+    median stock lost at least `drop` over 60 sessions turns up: its median `bounce`-day return is positive
+    for the first time), buy only the sector's stocks in which an insider bought in the open market (a
+    filing) within the last `window` sessions up to that day. sector_washout (13/14) buys the whole sector
+    at once; the insiders, who bought during the fall, point at the names their own company's facts
+    support. Filings and closes up to the signal day. Written down before scoring (2026-12-15), a few
+    versions."""
+    wash = sector_washout(prices, drop=drop, bounce=bounce)
+    buys = insider_cluster(prices, buyers=1, days=1)          # every purchase filing day
+    out = {}
+    for a, s in wash.items():
+        b = buys.get(a)
+        if b is None:
+            out[a] = s * 0
+            continue
+        recent = b.reindex(s.index).fillna(0).rolling(window, min_periods=1).max().to_numpy() > 0
+        out[a] = pd.Series((s.astype(bool).to_numpy() & recent).astype(int), s.index)
+    return out
+
+
 def insider_calm_underwater(prices: dict, buyers: int = 1, discount: float = 0.10, max_vol: float = 0.5) -> dict:
     """insider_underwater (the stock closes `discount` under the price insiders paid in the last 90 days;
     13/14, third-best deflated Sharpe) for calm stocks only (60-session volatility in the lowest `max_vol`
@@ -2238,4 +2259,9 @@ WIDE_FAMILIES = {
     "insider_track_low_short": (insider_track_low_short, {"past": [1, 2], "max_rank": [0.3]},
                                 {"rules": ["hold 40 days", "trailing 3 ATR, out in 60 days"],
                                  "segments": ["sp1500"], "trend": False}),
+    # 2026-12-15: the best market-data idea (sector washout, 13/14) with insiders as the stock pickers: at
+    # the sector's turn, only the names an insider bought during the fall
+    "sector_washout_insider": (sector_washout_insider, {"drop": [0.14], "bounce": [4], "window": [60, 120]},
+                               {"rules": ["hold 40 days", "trailing 3 ATR, out in 60 days"],
+                                "segments": ["sp1500"], "trend": False}),
 }
