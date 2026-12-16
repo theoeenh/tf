@@ -1,7 +1,7 @@
 # D – Insider + low short, bought at the open (timing test)
 
 Strategy: `1591c2bcb6` insider_low_short(buyers=1, max_rank=0.3) | stop_atr=3.0, rr=None, trail_atr=3.0, max_bars=60 | no trend filter | S&P 1500, daily
-Started 2026-10-12 with $100,000. Data through 2026-12-15. **Equity $90,665** (-9.34%).
+Started 2026-10-12 with $100,000. Data through 2026-12-15. **Equity $90,664** (-9.34%).
 
 Since 12 Oct 2026 the finder's most active 13/14 candidate (`1591c2bcb6`, NOT graduated: it fails the luck check): buy an S&P 1500 stock the day an insider buys it in the open market (first purchase in 90 days) while short sellers are not betting against it (20-day short share of off-exchange volume, FINRA, in the lowest 30% of the S&P 1500). Stop 3 ATR trailing, out after 60 sessions, 0.4% of equity at risk per trade. From 7 Dec 2026 (user's go 2026-12-06): the same rule as account A, so D tests the other buy timing: its buys go at the open, A's 15 minutes after it (from 16 Nov). Same stocks, same days: the fill against the paper's opening price is compared trade by trade (paper/research/2026-12-06-review.md). A finder graduate would take this account over.
 
@@ -22,7 +22,7 @@ Since 12 Oct 2026 the finder's most active 13/14 candidate (`1591c2bcb6`, NOT gr
 - **IOSP** 44.82 shares, entry 79.10, stop 74.26, now 74.66 (-0.50R)
 - **KTOS** 55.14 shares, entry 31.74, stop 27.60, now 32.49 (+0.11R)
 - **NVT** 14.39 shares, entry 120.20, stop 100.63, now 109.31 (-0.39R)
-- **PLD** 51.06 shares, entry 123.71, stop 121.57, now 127.22 (+0.48R)
+- **PLD** 51.49 shares, entry 122.67, stop 120.55, now 126.15 (+0.48R)
 - **SANM** 9.86 shares, entry 157.19, stop 133.96, now 160.66 (+0.09R)
 - **SF** 66.52 shares, entry 63.43, stop 58.18, now 62.34 (-0.20R)
 - **WDC** 5.00 shares, entry 304.35, stop 243.33, now 313.16 (+0.12R)
@@ -31,7 +31,8 @@ Since 12 Oct 2026 the finder's most active 13/14 candidate (`1591c2bcb6`, NOT gr
 
 ## New signals (bought at the next open)
 
-None.
+- **TFIN** 57.88 shares around 47.14, stop 40.87
+- **WAL** 60.18 shares around 59.53, stop 53.50
 
 ## Closed trades
 
