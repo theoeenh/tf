@@ -1,0 +1,186 @@
+[
+ {
+  "asset": "BTC",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Down 5.6% in a week and 26% in a month, far below its 200-day average; headlines speak of a 'pain gauge' at an old extreme and of rate-hike fears. A strong downtrend, but nothing in the brief says it ends or speeds up. This brief was made at midday, so today's headline moves are already in the price. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "ETH",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Down 4.7% in a week and 18% in a month; Tether passed it in market value, while Coinbase adds tokenized BlackRock ETFs. Mixed news, no edge. This brief was made at midday, so today's headline moves are already in the price. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "SOL",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Down 5.2% in a week and 21% in a month; headlines are small tokenization news. Its news data stops on 5 Dec, so the tone reading is stale. This brief was made at midday, so today's headline moves are already in the price. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "NVDA",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "New York attorney general probe (news of 16 Dec)"
+  ],
+  "reasoning": "No view. Down 27% in a month with a Donchian sell; today brings a New York attorney general probe but also a report that Anthropic may buy $17B of its chips. The two headlines pull opposite ways. This brief was made at midday, so today's headline moves are already in the price. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "TSLA",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "EU assisted-driving approval publication (date not given)"
+  ],
+  "reasoning": "No view. Flat in a week, below its 200-day average; it applied to test driverless robotaxis in California and awaits final EU publication of its assisted-driving approval. Permit applications take months; no edge. This brief was made at midday, so today's headline moves are already in the price. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "GOLD",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Down 1.6% in a week, below its 200-day average; headlines are retirement-planning stories, not news. This brief was made at midday, so today's headline moves are already in the price. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "SILVER",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Down 5.3% in a week and 13% in a month; headlines ask whether it is a bargain. Nothing new to act on. This brief was made at midday, so today's headline moves are already in the price. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "AAPL",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Down 7.4% in a week but above its 200-day average; a squeeze-breakout sell and an RSI-2 buy contradict each other. The $8.5B Micron memory deal moves Micron more than Apple. This brief was made at midday, so today's headline moves are already in the price. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "MSFT",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Down 11% in a week and 19% in a month with a Donchian sell; headlines are industry reports and an Oracle GPU resale story. Nothing price-moving. This brief was made at midday, so today's headline moves are already in the price. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "AMZN",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Down 3.3% in a week, above its 200-day average; a New York delivery-driver law and a laser chip deal are small for its size. This brief was made at midday, so today's headline moves are already in the price. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "META",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Flat in a week and above its 200-day average; four states sue AI firms including Meta to pause advanced models, and it adds teen safety tools tied to an $18B settlement already known. The lawsuit's outcome is far off. This brief was made at midday, so today's headline moves are already in the price. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "GOOGL",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Down 7.7% in a week, below its 200-day average; it will pay $1B in an FTC settlement and is named in the same state AI lawsuit. A settlement removes uncertainty; mixed. This brief was made at midday, so today's headline moves are already in the price. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "AMD",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "US-China chip export talks (news of 16 Dec)"
+  ],
+  "reasoning": "No view. Down 22% in a month; it rose about 5% today after China said Trump is willing to export more chips. The jump is in the price already. This brief was made at midday, so today's headline moves are already in the price. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "AVGO",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Up 12% in a week after a fall; chip stocks rise on the China export news. Already in the price. This brief was made at midday, so today's headline moves are already in the price. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "NFLX",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Down 1.5% in a week; a survey says it had the lowest cancellation rate in 2026, and the UK tightens streaming rules. Small news. This brief was made at midday, so today's headline moves are already in the price. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "JPM",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Down 16% in a month with a Donchian sell; its strategists now have Wall Street's lowest S&P 500 target for 2027. An opinion, already public. This brief was made at midday, so today's headline moves are already in the price. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "XOM",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Down 9.9% in a week with a Donchian sell; J.P. Morgan sees 18% upside. Analyst opinion against the trend, no edge. This brief was made at midday, so today's headline moves are already in the price. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "COIN",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Down 29% in a month with a Donchian sell; it adds 11 BlackRock ETFs to its tokenized stock offering. Product news, no edge. This brief was made at midday, so today's headline moves are already in the price. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "QQQ",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "US retail sales release (16 Dec, in the open price)"
+  ],
+  "reasoning": "No view. Down 7.8% in a month, below its 200-day average; futures rose before the bell on the retail sales data and headlines describe fragile rotations in a downtrend. This brief was made at midday, so today's headline moves are already in the price. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "IWM",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Down 4.8% in a week, below its 200-day average; one headline calls small caps the best short of 2027 and another asks if a Santa rally can come. Opinion pieces. This brief was made at midday, so today's headline moves are already in the price. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "TLT",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Up 2.4% in a week and above its 200-day average; Treasuries are outperforming stocks while Fed officials say more rate hikes are likely in 2027. Mixed for bonds. This brief was made at midday, so today's headline moves are already in the price. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "USO",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Down 12.5% in a month with a squeeze-breakout sell; oil fell on Iran de-escalation talk and the IEA sees lower demand. The news is in the trend already. This brief was made at midday, so today's headline moves are already in the price. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ }
+]
