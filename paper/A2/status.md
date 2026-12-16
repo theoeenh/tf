@@ -22,17 +22,18 @@ From 26 Oct 2026 (user's go 2026-10-24; until then A traded the hourly ML system
 - **IOSP** 42.81 shares, entry 79.10, stop 74.26, now 74.66 (-0.50R)
 - **KTOS** 52.56 shares, entry 31.74, stop 27.60, now 32.49 (+0.11R)
 - **NVT** 13.74 shares, entry 120.20, stop 100.63, now 109.31 (-0.39R)
-- **PLD** 48.87 shares, entry 123.71, stop 121.57, now 127.22 (+0.48R)
+- **PLD** 49.27 shares, entry 122.67, stop 120.55, now 126.15 (+0.48R)
 - **SANM** 9.42 shares, entry 157.19, stop 133.96, now 160.66 (+0.09R)
 - **SF** 63.70 shares, entry 63.43, stop 58.18, now 62.34 (-0.20R)
 - **WDC** 4.79 shares, entry 304.35, stop 243.33, now 313.16 (+0.12R)
 - **WMB** 50.90 shares, entry 65.37, stop 67.17, now 68.15 (+0.41R)
 - **WY** 212.33 shares, entry 20.82, stop 19.19, now 19.69 (-0.64R)
-- **SPY** (idle cash) 39.25 shares, now 688.57
+- **SPY** (idle cash) 30.47 shares, now 688.57
 
 ## New signals (bought at the next open)
 
-None.
+- **TFIN** 55.43 shares around 47.14, stop 40.87
+- **WAL** 57.63 shares around 59.53, stop 53.50
 
 ## Closed trades
 
