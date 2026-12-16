@@ -456,3 +456,7 @@ time,playbook,underlying,symbol,side,qty,filled_qty,avg_price,status,why
 2026-12-16 17:53:57,bull_put_spread,DOCN,DOCN270115P00070000,sell,6,0,,canceled,"open: sell 70 / buy 65 puts, 2027-01-15, credit 1.00 on width 5"
 2026-12-16 17:54:21,bull_put_spread,DOCN,DOCN270115P00065000,sell,6,0,,canceled,"unwind"
 2026-12-16 17:54:24,bull_put_spread,DOCN,DOCN270115P00065000,sell,6,6,2.85,filled,"unwind at market"
+2026-12-16 18:06:28,bull_put_spread,DOCN,DOCN270115P00065000,buy,6,6,3.3,filled,"open: sell 70 / buy 65 puts, 2027-01-15, credit 1.00 on width 5"
+2026-12-16 18:06:51,bull_put_spread,DOCN,DOCN270115P00070000,sell,6,0,,canceled,"open: sell 70 / buy 65 puts, 2027-01-15, credit 1.00 on width 5"
+2026-12-16 18:07:15,bull_put_spread,DOCN,DOCN270115P00065000,sell,6,0,,canceled,"unwind"
+2026-12-16 18:07:17,bull_put_spread,DOCN,DOCN270115P00065000,sell,6,6,2.9,filled,"unwind at market"
