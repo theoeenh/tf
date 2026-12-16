@@ -447,3 +447,8 @@ time,playbook,underlying,symbol,side,qty,filled_qty,avg_price,status,why
 2026-12-16 16:25:09,bull_put_spread,WDC,WDC270115P00270000,buy,1,0,,canceled,"open: sell 300 / buy 270 puts, 2027-01-15, credit 6.40 on width 30"
 2026-12-16 16:54:01,long_call,FUN,FUN270115C00010000,sell,14,14,0.2,filled,"close: account D closed the stock"
 2026-12-16 16:54:36,long_call,SANM,SANM270115C00160000,buy,1,0,,canceled,"open: SANM Jan 15 2027 160 Call, delta +0.64"
+2026-12-16 17:24:01,long_call,PLD,PLD270115C00125000,buy,5,5,4.1,filled,"open: PLD Jan 15 2027 125 Call, delta +0.55"
+2026-12-16 17:24:03,bull_put_spread,DOCN,DOCN270115P00065000,buy,6,6,3.3,filled,"open: sell 70 / buy 65 puts, 2027-01-15, credit 1.00 on width 5"
+2026-12-16 17:24:28,bull_put_spread,DOCN,DOCN270115P00070000,sell,6,0,,canceled,"open: sell 70 / buy 65 puts, 2027-01-15, credit 1.00 on width 5"
+2026-12-16 17:24:53,bull_put_spread,DOCN,DOCN270115P00065000,sell,6,0,,canceled,"unwind"
+2026-12-16 17:24:55,bull_put_spread,DOCN,DOCN270115P00065000,sell,6,6,2.85,filled,"unwind at market"

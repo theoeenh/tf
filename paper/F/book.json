@@ -147,6 +147,24 @@
    "desc": "sell 662 / buy 635 puts, 2027-01-15, credit 3.55 on width 27",
    "opened": "2026-12-15 17:54",
    "id": "spy_put_spread-SPY-2026-12-15"
+  },
+  {
+   "playbook": "long_call",
+   "underlying": "PLD",
+   "source": "D",
+   "legs": [
+    {
+     "symbol": "PLD270115C00125000",
+     "qty": 5,
+     "price": 4.1
+    }
+   ],
+   "expiry": "2027-01-15",
+   "cost": 2050.0,
+   "max_loss": 2100.0,
+   "desc": "PLD Jan 15 2027 125 Call, delta +0.55",
+   "opened": "2026-12-16 17:24",
+   "id": "long_call-PLD-2026-12-16"
   }
  ],
  "closed": [
