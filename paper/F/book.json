@@ -85,7 +85,8 @@
    "max_loss": 1600.0,
    "desc": "sell 330 / buy 310 puts, 2027-01-15, credit 4.00 on width 20",
    "opened": "2026-12-02 15:25",
-   "id": "bull_put_spread-ETN-2026-12-02"
+   "id": "bull_put_spread-ETN-2026-12-02",
+   "partial": 0.0
   },
   {
    "playbook": "spy_put_spread",
