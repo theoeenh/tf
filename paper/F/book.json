@@ -65,33 +65,6 @@
    "id": "spy_put_spread-SPY-2026-12-01"
   },
   {
-   "playbook": "bull_put_spread",
-   "underlying": "ETN",
-   "source": "D",
-   "legs": [
-    {
-     "symbol": "ETN270115P00310000",
-     "qty": 1,
-     "price": 6.0
-    },
-    {
-     "symbol": "ETN270115P00330000",
-     "qty": -1,
-     "price": 10.2
-    }
-   ],
-   "expiry": "2027-01-15",
-   "cost": -419.9999999999999,
-   "max_loss": 1600.0,
-   "desc": "sell 330 / buy 310 puts, 2027-01-15, credit 4.00 on width 20",
-   "opened": "2026-12-02 15:25",
-   "id": "bull_put_spread-ETN-2026-12-02",
-   "partial": -3060.0,
-   "done_legs": [
-    "ETN270115P00330000"
-   ]
-  },
-  {
    "playbook": "spy_put_spread",
    "underlying": "SPY",
    "legs": [
@@ -1416,6 +1389,37 @@
    "closed": "2026-12-15 16:52",
    "why_closed": "account D closed the stock",
    "pnl": -150.0
+  },
+  {
+   "playbook": "bull_put_spread",
+   "underlying": "ETN",
+   "source": "D",
+   "legs": [
+    {
+     "symbol": "ETN270115P00310000",
+     "qty": 1,
+     "price": 6.0
+    },
+    {
+     "symbol": "ETN270115P00330000",
+     "qty": -1,
+     "price": 10.2
+    }
+   ],
+   "expiry": "2027-01-15",
+   "cost": -419.9999999999999,
+   "max_loss": 1600.0,
+   "desc": "sell 330 / buy 310 puts, 2027-01-15, credit 4.00 on width 20",
+   "opened": "2026-12-02 15:25",
+   "id": "bull_put_spread-ETN-2026-12-02",
+   "partial": -3060.0,
+   "done_legs": [
+    "ETN270115P00330000",
+    "ETN270115P00310000"
+   ],
+   "closed": "2026-12-16 15:53",
+   "why_closed": "account D closed the stock",
+   "pnl": -960.0000000000001
   }
  ]
 }

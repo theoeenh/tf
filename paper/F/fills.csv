@@ -440,3 +440,6 @@ time,playbook,underlying,symbol,side,qty,filled_qty,avg_price,status,why
 2026-12-16 15:24:01,long_call,FUN,FUN270115C00010000,sell,14,0,,canceled,"close: account D closed the stock"
 2026-12-16 15:24:04,bull_put_spread,ETN,ETN270115P00330000,buy,1,1,30.6,filled,"close: account D closed the stock"
 2026-12-16 15:24:30,bull_put_spread,ETN,ETN270115P00310000,sell,1,0,,canceled,"close: account D closed the stock"
+2026-12-16 15:53:35,long_call,FUN,FUN270115C00010000,sell,14,0,,canceled,"close: account D closed the stock"
+2026-12-16 15:53:51,bull_put_spread,ETN,ETN270115P00310000,sell,1,1,16.8,filled,"close: account D closed the stock"
+2026-12-16 15:54:15,bull_put_spread,WDC,WDC270115P00280000,buy,1,0,,canceled,"open: sell 310 / buy 280 puts, 2027-01-15, credit 8.10 on width 30"
