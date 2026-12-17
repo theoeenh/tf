@@ -1,0 +1,188 @@
+[
+ {
+  "asset": "BTC",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Down 6.3% in a week and 27% in a month, far below its 200-day average; headlines mix 'down 63%, time to enter?' pieces with losses for big holders. A strong downtrend, but nothing in the brief says it ends or speeds up. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "ETH",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Down 6.2% in a week and 20% in a month; headlines are opinion pieces and tokenization news. No edge. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "SOL",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Down 5.4% in a week and 23% in a month; headlines are general crypto opinion. Its news data stops on 9 Dec, so the tone reading is stale. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "NVDA",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "Lutnick testimony (17 Dec)",
+   "Micron earnings (17 Dec, after the close)"
+  ],
+  "reasoning": "No view. Down 21% in a month, below its 200-day average; chip stocks rise before the bell ahead of a Commerce Secretary (Lutnick) hearing and Micron's earnings. Both events can move chips either way today; no direction from the brief. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "TSLA",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Up 4.2% in a week, below its 200-day average; headlines are price-target pieces and executive moves at other firms. Nothing price-moving. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "GOLD",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Down 5.0% in a week, below its 200-day average; headlines are retirement-planning stories, not news. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "SILVER",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Down 10% in a week; headlines are weeks-old 'is it a bargain' articles. Nothing new. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "AAPL",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Down 7.3% in a week but above its 200-day average; a squeeze-breakout sell and an RSI-2 buy contradict each other. Headlines are 2027 outlook pieces and the Micron memory deal already known. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "MSFT",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Down 18% in a month, below its 200-day average; headlines are valuation and dividend-call pieces. Opinion only. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "AMZN",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Down 2.8% in a week, above its 200-day average; its CEO calls the New York delivery bill 'untenable' and it widens 30-minute delivery. Small news for its size. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "META",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Up 4.2% in a week and above its 200-day average; a new WhatsApp AI agent for India and more power for its Hyperion data center. Product news already in the price. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "GOOGL",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Down 5.9% in a week, below its 200-day average; headlines are fund-manager moves and an FT piece on project cuts. Nothing price-moving. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "AMD",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "Micron earnings (17 Dec, after the close)"
+  ],
+  "reasoning": "No view. It jumped about 9% on Wednesday on the China chip-export news and banks name it a top 2027 chip stock; the move is in the price. Micron's earnings tonight can move all chips. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "AVGO",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "Micron earnings (17 Dec, after the close)"
+  ],
+  "reasoning": "No view. Up 14% in a week with an RSI-2 sell signal; a report on its customer concentration is disputed. Mixed. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "NFLX",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Flat in a week, below its 200-day average; headlines are buy-the-dip opinion pieces. No edge. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "JPM",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Down 14% in a month, below its 200-day average; headlines are company presentations at its healthcare conference, not about the bank. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "XOM",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Down 10% in a week, below its 200-day average; a final investment decision on Papua LNG is long-term news. No edge. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "COIN",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Down 19% in a week to a 52-week low with a Donchian sell; it launches stock perpetuals and tokenized ETFs. Product news against a falling crypto market; no edge. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "QQQ",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "Anthropic joins the Nasdaq-100 (21 Dec)",
+   "Micron earnings (17 Dec)"
+  ],
+  "reasoning": "No view. Down 2.3% in a week, below its 200-day average; futures rise before the bell as tech rebounds, and Anthropic joins the Nasdaq-100 on 21 Dec, which index funds must buy. That date is public and priced. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "IWM",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Down 4.7% in a week, below its 200-day average; no fresh headlines since 16 Dec. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "TLT",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Up 0.7% in a week, below its 200-day average; Treasuries beat stocks while Fed officials say more hikes are likely in 2027. Mixed for bonds. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "USO",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Down 3.6% in a week, below its 200-day average; no fresh oil headlines since 16 Dec. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ }
+]
