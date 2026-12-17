@@ -14,7 +14,6 @@ ABM,Industrials,sp600
 ABNB,Consumer Discretionary,sp500
 ABR,Financials,sp600
 ABT,Health Care,sp500
-ACA,Industrials,sp600
 ACAD,Health Care,sp600
 ACGL,Financials,sp500
 ACHC,Health Care,sp600
@@ -632,6 +631,7 @@ HD,Consumer Discretionary,sp500
 HE,Utilities,sp600
 HFWA,Financials,sp600
 HGV,Consumer Discretionary,sp400
+HHH,Real Estate,sp600
 HIG,Financials,sp500
 HII,Industrials,sp500
 HIMS,Health Care,sp400

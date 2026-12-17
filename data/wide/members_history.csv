@@ -30,7 +30,7 @@ ABNB,sp500,2023-10-01,,Consumer Discretionary
 ABR,sp600,2023-07-01,,Financials
 ABT,sp500,2015-12-01,,Health Care
 ABTX,sp600,2021-04-01,2022-11-01,Financials
-ACA,sp600,2021-04-01,,Industrials
+ACA,sp600,2021-04-01,2026-12-17,Industrials
 ACAD,sp600,2025-02-01,,Health Care
 ACC,sp400,2015-12-01,2022-08-01,Real Estate
 ACE,sp500,2015-12-01,2016-02-01,Financials
@@ -1295,6 +1295,7 @@ HFC,sp500,2018-07-01,2021-07-01,Energy
 HFC,sp400,2021-07-01,2022-04-01,Energy
 HFWA,sp600,2018-09-01,,Financials
 HGV,sp400,2023-04-01,,Consumer Discretionary
+HHH,sp600,2026-12-17,,Real Estate
 HI,sp600,2018-09-01,2026-03-01,Industrials
 HIBB,sp600,2018-09-01,2024-08-01,Consumer Discretionary
 HIG,sp500,2015-12-01,,Financials
