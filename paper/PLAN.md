@@ -51,6 +51,11 @@ account meets the criteria above. Then small, with the repository made private f
 
 ## Changes agreed during the freeze
 
+- **2026-12-16, bug fix (finder only, no account):** 31 versions were in the finder's registry twice. Two
+  campaigns had reached the same version in one round, and the run checked the registry only before the
+  round, so it scored that version twice. They counted twice in the luck check (10,361 tries instead of
+  10,330) and showed twice in the report. A version is now scored once per run, and the registry reads each
+  version once (the first row). The luck bar stays at 3.38; no account uses the registry (test).
 - **2026-12-11, bug fix (sync bought back a stopped-out part):** BX's plan stop was 112.2268, sent to Alpaca
   as 112.23 (cents). Its fractional-share stop filled at the open; the 14:50 run bought those 0.82 shares
   back, because the check "has the stop been reached since the last bar?" compared the fill at 112.23 with

@@ -1320,6 +1320,36 @@ def sector_washout_insider(prices: dict, drop: float = 0.15, bounce: int = 4, wi
     return out
 
 
+def sector_washout_wave(prices: dict, drop: float = 0.14, bounce: int = 4, companies: int = 3,
+                        window: int = 60) -> dict:
+    """sector_washout (13/14) only when insiders across the sector bought during the fall: on the day a sector
+    whose median stock lost at least `drop` over 60 sessions turns up (its median `bounce`-day return
+    positive for the first time), buy every stock of that sector if at least `companies` different
+    companies of the sector had an open-market insider purchase (a filing) within the last `window`
+    sessions up to that day. A fall that many insiders buy into is more likely overdone than one they
+    stay away from; unlike sector_washout_insider it keeps the whole sector (more trades, the sector's
+    rebound), the insiders only choose which washouts to trade. Filings and closes up to the signal day.
+    Written down before scoring (2026-12-16), a few versions."""
+    from . import wide
+
+    wash = sector_washout(prices, drop=drop, bounce=bounce)
+    if not wash:
+        return {}
+    buys = insider_cluster(prices, buyers=1, days=1)          # every purchase filing day
+    idx = _panel(prices).index
+    sector = {a: wide.sectors().get(a) for a in wash}
+    recent = pd.DataFrame({a: buys[a].reindex(idx).fillna(0).rolling(window, min_periods=1).max() > 0
+                           for a in wash if a in buys and sector[a]}, index=idx)
+    names = pd.Series({a: sector[a] for a in recent.columns}, dtype=object)
+    count = recent.T.groupby(names).sum().T if len(recent.columns) else pd.DataFrame(index=idx)  # date x sector
+    out = {}
+    for a, s in wash.items():
+        g = sector[a]
+        ok = (count[g] >= companies).reindex(s.index).fillna(False).to_numpy() if g in count else False
+        out[a] = pd.Series((s.astype(bool).to_numpy() & ok).astype(int), s.index)
+    return out
+
+
 def insider_calm_underwater(prices: dict, buyers: int = 1, discount: float = 0.10, max_vol: float = 0.5) -> dict:
     """insider_underwater (the stock closes `discount` under the price insiders paid in the last 90 days;
     13/14, third-best deflated Sharpe) for calm stocks only (60-session volatility in the lowest `max_vol`
@@ -2264,4 +2294,7 @@ WIDE_FAMILIES = {
     "sector_washout_insider": (sector_washout_insider, {"drop": [0.14], "bounce": [4], "window": [60, 120]},
                                {"rules": ["hold 40 days", "trailing 3 ATR, out in 60 days"],
                                 "segments": ["sp1500"], "trend": False}),
+    "sector_washout_wave": (sector_washout_wave, {"drop": [0.14], "bounce": [4], "companies": [3, 5], "window": [60]},
+                            {"rules": ["hold 40 days", "trailing 3 ATR, out in 60 days"],
+                             "segments": ["sp1500"], "trend": False}),
 }

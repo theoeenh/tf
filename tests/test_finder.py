@@ -235,6 +235,31 @@ def test_a_version_that_cannot_run_is_recorded_and_not_offered_again(monkeypatch
     assert kids[0].id not in {k.id for k in tried} and kids[1].id in {k.id for k in tried}
 
 
+def test_a_version_two_campaigns_reach_in_one_round_is_scored_once(monkeypatch, tmp_path):
+    """Dec 2026: 31 versions were in the registry twice. Two campaigns had reached the same version (same
+    strategy, another parent) in one round, and run() looked at the registry only before the round, so it
+    scored it twice: it counted twice in the luck check and showed twice in the report. A version is now
+    scored once per run, and a registry that already holds one twice reads as one row (the first)."""
+    rule = dict(F.RULES["target 2R"])
+    a = F.Candidate("rsi2", {"rsi_n": 3, "threshold": 5.0, "trend_ma": 100}, rule)
+    b = F.Candidate("rsi2", {"rsi_n": 5, "threshold": 5.0, "trend_ma": 100}, rule)
+    via_a = _child(a, params=a.params | {"rsi_n": 4})
+    via_b = _child(b, params=b.params | {"rsi_n": 4})
+    assert via_a.id == via_b.id and via_a.notes != via_b.notes
+    monkeypatch.setattr(F, "OUT", tmp_path)
+    monkeypatch.setattr(F, "load", lambda data="hourly", include_vault=False: {})
+    monkeypatch.setattr(F, "report", lambda reg: None)
+    monkeypatch.setattr(F.luck, "save", lambda *a, **k: None)
+    scored = []
+    monkeypatch.setattr(F, "evaluate", lambda c, prices, weekly: scored.append(c.id) or _row(c, 0.3))
+    F.run([via_a, via_b])
+    assert scored == [via_a.id]
+    assert list(F.registry()["id"]) == [via_a.id]
+    pd.DataFrame([_row(via_a, 0.3), _row(via_b, 0.3)]).to_csv(tmp_path / "registry.csv", index=False)
+    reg = F.registry()
+    assert len(reg) == 1 and json.loads(reg["candidate"].iloc[0])["notes"] == via_a.notes
+
+
 def test_campaign_stops_after_the_round_cap(monkeypatch, tmp_path):
     c = F.Candidate("rsi2", {"rsi_n": 3, "threshold": 5.0, "trend_ma": 100}, dict(F.RULES["target 2R"]))
     chain = [c]
@@ -1620,6 +1645,34 @@ def test_sector_washout_insider_keeps_the_sector_names_an_insider_bought_before_
     assert all((out[a].loc[:on] == part[a]).all() for a in prices)
     assert ff.sector_washout_insider(prices, drop=0.15, bounce=4, window=150)["OLD"].loc[on] == 1
     assert "sector_washout_insider" in ff.WIDE_FAMILIES
+
+
+def test_sector_washout_wave_buys_a_sector_only_when_insiders_of_several_companies_bought(monkeypatch):
+    """2026-12-16: on sector_washout's day, the whole sector is bought only if at least `companies`
+    different companies of that sector had an open-market insider purchase in the last `window` sessions
+    up to that day. A purchase after the turn, or one older than the window, does not count; later data
+    change nothing before."""
+    from algo import finder_families as ff, wide
+
+    days = pd.bdate_range("2024-01-01", periods=200)
+    names = {"W1": "Wave", "W2": "Wave", "W3": "Wave", "Q1": "Quiet", "Q2": "Quiet", "Q3": "Quiet"}
+    prices = {a: pd.DataFrame({"Close": pd.Series(50.0, index=days)}) for a in names}
+    on = days[150]
+    bought = {"W1": days[120], "W2": days[140], "Q1": days[130], "Q2": days[40], "Q3": days[155]}
+    monkeypatch.setattr(wide, "sectors", lambda: names)
+    monkeypatch.setattr(ff, "sector_washout", lambda p, drop, bounce: {
+        a: pd.Series((p[a].index == on).astype(int), p[a].index) for a in p})
+    monkeypatch.setattr(ff, "insider_cluster", lambda p, buyers, days: {
+        a: pd.Series((p[a].index == bought.get(a)).astype(int), p[a].index) for a in p})
+    out = ff.sector_washout_wave(prices, drop=0.15, bounce=4, companies=2, window=60)
+    assert all(out[a].loc[on] == 1 and out[a].sum() == 1 for a in ("W1", "W2", "W3"))  # W3 too: the sector
+    assert all(out[a].sum() == 0 for a in ("Q1", "Q2", "Q3"))                         # one buyer in time
+    part = ff.sector_washout_wave({a: df.loc[:on] for a, df in prices.items()}, drop=0.15, bounce=4,
+                                  companies=2, window=60)
+    assert all((out[a].loc[:on] == part[a]).all() for a in prices)
+    wider = ff.sector_washout_wave(prices, drop=0.15, bounce=4, companies=2, window=150)
+    assert wider["Q1"].loc[on] == 1                                                  # Q2's old buy counts
+    assert "sector_washout_wave" in ff.WIDE_FAMILIES
 
 
 def test_sector_washout_leaders_keeps_the_stocks_that_fell_least(monkeypatch):

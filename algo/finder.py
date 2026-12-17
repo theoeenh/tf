@@ -390,8 +390,13 @@ GATES = {  # a candidate must pass all of them to be offered to the vault
 
 
 def registry() -> pd.DataFrame:
+    """Every try, once. Until Dec 2026 a version two campaigns reached in the same round was scored and
+    written twice (31 versions); the first row of each is kept, so the luck check counts it once."""
     path = OUT / "registry.csv"
-    return pd.read_csv(path) if path.exists() else pd.DataFrame()
+    if not path.exists():
+        return pd.DataFrame()
+    reg = pd.read_csv(path)
+    return reg.drop_duplicates("id", keep="first").reset_index(drop=True) if "id" in reg else reg
 
 
 def evaluate(c: Candidate, prices, weekly: dict | None = None) -> dict:
@@ -605,6 +610,7 @@ def run(candidates: list[Candidate]) -> pd.DataFrame:
     for i, c in enumerate(candidates, 1):
         if c.id in done:
             continue
+        done.add(c.id)  # two campaigns can reach the same version in one round: score it once
         log.info("[%d/%d] %s", i, len(candidates), c.label())
         try:
             if c.data not in data:
