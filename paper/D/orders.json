@@ -238,5 +238,18 @@
   "entry": 65.37267,
   "r": 0.5024797422411617,
   "bar": "2026-12-16"
+ },
+ {
+  "asset": "KDP",
+  "ticker": "KDP",
+  "strategy": "insider_low_short",
+  "qty": 119.81020042573824,
+  "stop": 29.288424973809636,
+  "target": null,
+  "mark": 32.33,
+  "entry": 32.33,
+  "r": 0.0,
+  "pending": true,
+  "bar": "2026-12-16"
  }
 ]

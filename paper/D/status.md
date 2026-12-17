@@ -30,7 +30,7 @@ Since 12 Oct 2026 the finder's most active 13/14 candidate (`1591c2bcb6`, NOT gr
 
 ## New signals (bought at the next open)
 
-None.
+- **KDP** 119.81 shares around 32.33, stop 29.29
 
 ## Closed trades
 
