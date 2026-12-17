@@ -1675,6 +1675,36 @@ def test_sector_washout_wave_buys_a_sector_only_when_insiders_of_several_compani
     assert "sector_washout_wave" in ff.WIDE_FAMILIES
 
 
+def test_insider_after_washout_buys_an_insider_purchase_filed_soon_after_its_sector_turned(monkeypatch):
+    """2026-12-17: the day an insider's open-market purchase is filed (first in 90 days), buy the stock if its
+    sector had a sector_washout turn within the last `after` sessions, that day included. A purchase before
+    the turn, or long after it, buys nothing; later data change nothing before."""
+    from algo import finder_families as ff
+
+    days = pd.bdate_range("2024-01-01", periods=250)
+    prices = {a: pd.DataFrame({"Close": pd.Series(50.0, index=days)}) for a in ("SOON", "BEFORE", "LATE", "SAME")}
+    turn = days[100]
+    bought = {"SOON": days[110], "BEFORE": days[95], "LATE": days[190], "SAME": days[100]}
+    seen = {}
+    monkeypatch.setattr(ff, "sector_washout", lambda p, drop, bounce: {
+        a: pd.Series((p[a].index == turn).astype(int), p[a].index) for a in p})
+
+    def cluster(p, buyers, days):
+        seen["args"] = (buyers, days)
+        return {a: pd.Series((p[a].index == bought[a]).astype(int), p[a].index) for a in p}
+
+    monkeypatch.setattr(ff, "insider_cluster", cluster)
+    out = ff.insider_after_washout(prices, drop=0.14, bounce=4, after=40)
+    assert seen["args"] == (1, 90)
+    assert out["SOON"].loc[days[110]] == 1 and out["SOON"].sum() == 1
+    assert out["SAME"].loc[turn] == 1 and out["SAME"].sum() == 1
+    assert out["BEFORE"].sum() == 0 and out["LATE"].sum() == 0
+    part = ff.insider_after_washout({a: df.loc[:days[110]] for a, df in prices.items()}, drop=0.14, bounce=4, after=40)
+    assert all((out[a].loc[:days[110]] == part[a]).all() for a in prices)
+    assert ff.insider_after_washout(prices, drop=0.14, bounce=4, after=100)["LATE"].loc[days[190]] == 1
+    assert "insider_after_washout" in ff.WIDE_FAMILIES
+
+
 def test_sector_washout_leaders_keeps_the_stocks_that_fell_least(monkeypatch):
     from algo import finder_families as ff, wide
 

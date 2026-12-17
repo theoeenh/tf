@@ -1350,6 +1350,28 @@ def sector_washout_wave(prices: dict, drop: float = 0.14, bounce: int = 4, compa
     return out
 
 
+def insider_after_washout(prices: dict, drop: float = 0.14, bounce: int = 4, after: int = 40) -> dict:
+    """The two best ideas in time order, one stock at a time: the day an insider's open-market purchase is
+    filed (the first in 90 days, insider_cluster buyers=1), buy the stock if its sector had a sector_washout
+    turn (a sector whose median stock lost at least `drop` over 60 sessions turns up: its median
+    `bounce`-day return is positive for the first time) within the last `after` sessions, that day included.
+    An insider who buys just after the sector has bottomed confirms the turn with his own company's facts.
+    sector_washout buys a whole sector on one day, so its trades move together and the luck check sees few
+    independent bets; these entries come one filing at a time, spread over weeks. Filings and closes up to
+    the signal day. Written down before scoring (2026-12-17), a few versions."""
+    wash = sector_washout(prices, drop=drop, bounce=bounce)
+    buys = insider_cluster(prices, buyers=1, days=90)
+    out = {}
+    for a, s in buys.items():
+        w = wash.get(a)
+        if w is None:
+            out[a] = s * 0
+            continue
+        recent = w.reindex(s.index).fillna(0).rolling(after, min_periods=1).max().to_numpy() > 0
+        out[a] = pd.Series((s.astype(bool).to_numpy() & recent).astype(int), s.index)
+    return out
+
+
 def insider_calm_underwater(prices: dict, buyers: int = 1, discount: float = 0.10, max_vol: float = 0.5) -> dict:
     """insider_underwater (the stock closes `discount` under the price insiders paid in the last 90 days;
     13/14, third-best deflated Sharpe) for calm stocks only (60-session volatility in the lowest `max_vol`
@@ -2297,4 +2319,7 @@ WIDE_FAMILIES = {
     "sector_washout_wave": (sector_washout_wave, {"drop": [0.14], "bounce": [4], "companies": [3, 5], "window": [60]},
                             {"rules": ["hold 40 days", "trailing 3 ATR, out in 60 days"],
                              "segments": ["sp1500"], "trend": False}),
+    "insider_after_washout": (insider_after_washout, {"drop": [0.14], "bounce": [4], "after": [20, 60]},
+                              {"rules": ["hold 40 days", "trailing 3 ATR, out in 60 days"],
+                               "segments": ["sp1500"], "trend": False}),
 }
