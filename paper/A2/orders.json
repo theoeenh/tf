@@ -240,10 +240,23 @@
   "bar": "2026-12-16"
  },
  {
+  "asset": "KDP",
+  "ticker": "KDP",
+  "strategy": "insider_low_short",
+  "qty": 114.73753777566351,
+  "stop": 29.28842497380959,
+  "target": null,
+  "mark": 32.33,
+  "entry": 32.33,
+  "r": 0.0,
+  "pending": true,
+  "bar": "2026-12-16"
+ },
+ {
   "asset": "SPY",
   "ticker": "SPY",
   "strategy": "idle_cash_spy",
-  "qty": 42.50711330816003,
+  "qty": 37.17857118895123,
   "stop": null,
   "target": null,
   "mark": 696.15,
