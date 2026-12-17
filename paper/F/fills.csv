@@ -473,3 +473,5 @@ time,playbook,underlying,symbol,side,qty,filled_qty,avg_price,status,why
 2026-12-16 19:53:28,bull_put_spread,DOCN,DOCN270115P00070000,sell,5,5,4.1,filled,"open: sell 70 / buy 65 puts, 2027-01-15, credit 0.95 on width 5"
 2026-12-17 15:24:24,bull_put_spread,COHR,COHR270115P00175000,buy,3,3,1.4,filled,"close: half the credit earned (buy back $264 vs $690 received)"
 2026-12-17 15:24:26,bull_put_spread,COHR,COHR270115P00165000,sell,3,3,0.6,filled,"close: half the credit earned (buy back $264 vs $690 received)"
+2026-12-17 16:54:03,bull_put_spread,COHR,COHR270122P00240000,buy,2,2,11.4,filled,"open: sell 255 / buy 240 puts, 2027-01-22, credit 3.05 on width 15"
+2026-12-17 16:54:05,bull_put_spread,COHR,COHR270122P00255000,sell,2,2,14.8,filled,"open: sell 255 / buy 240 puts, 2027-01-22, credit 3.05 on width 15"

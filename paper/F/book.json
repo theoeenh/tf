@@ -165,6 +165,29 @@
    "desc": "sell 70 / buy 65 puts, 2027-01-15, credit 0.95 on width 5",
    "opened": "2026-12-16 19:53",
    "id": "bull_put_spread-DOCN-2026-12-16"
+  },
+  {
+   "playbook": "bull_put_spread",
+   "underlying": "COHR",
+   "source": "D",
+   "legs": [
+    {
+     "symbol": "COHR270122P00240000",
+     "qty": 2,
+     "price": 11.4
+    },
+    {
+     "symbol": "COHR270122P00255000",
+     "qty": -2,
+     "price": 14.8
+    }
+   ],
+   "expiry": "2027-01-22",
+   "cost": -680.0,
+   "max_loss": 2390.0,
+   "desc": "sell 255 / buy 240 puts, 2027-01-22, credit 3.05 on width 15",
+   "opened": "2026-12-17 16:54",
+   "id": "bull_put_spread-COHR-2026-12-17"
   }
  ],
  "closed": [
