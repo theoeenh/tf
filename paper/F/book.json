@@ -1,29 +1,6 @@
 {
  "open": [
   {
-   "playbook": "spy_put_spread",
-   "underlying": "SPY",
-   "legs": [
-    {
-     "symbol": "SPY270108P00680000",
-     "qty": 1,
-     "price": 3.53
-    },
-    {
-     "symbol": "SPY270108P00711000",
-     "qty": -1,
-     "price": 7.26
-    }
-   ],
-   "expiry": "2027-01-08",
-   "cost": -373.0,
-   "max_loss": 2732.0,
-   "desc": "sell 711 / buy 680 puts, 2027-01-08, credit 3.68 on width 31",
-   "opened": "2026-12-01 16:23",
-   "id": "spy_put_spread-SPY-2026-12-01",
-   "partial": 0.0
-  },
-  {
    "playbook": "long_call",
    "underlying": "DOCN",
    "source": "D",
@@ -1506,6 +1483,36 @@
    "closed": "2026-12-18 14:54",
    "why_closed": "21 days to expiry",
    "pnl": 39.0
+  },
+  {
+   "playbook": "spy_put_spread",
+   "underlying": "SPY",
+   "legs": [
+    {
+     "symbol": "SPY270108P00680000",
+     "qty": 1,
+     "price": 3.53
+    },
+    {
+     "symbol": "SPY270108P00711000",
+     "qty": -1,
+     "price": 7.26
+    }
+   ],
+   "expiry": "2027-01-08",
+   "cost": -373.0,
+   "max_loss": 2732.0,
+   "desc": "sell 711 / buy 680 puts, 2027-01-08, credit 3.68 on width 31",
+   "opened": "2026-12-01 16:23",
+   "id": "spy_put_spread-SPY-2026-12-01",
+   "partial": 0.0,
+   "done_legs": [
+    "SPY270108P00711000",
+    "SPY270108P00680000"
+   ],
+   "closed": "2026-12-18 15:23",
+   "why_closed": "21 days to expiry",
+   "pnl": -108.0
   }
  ]
 }
