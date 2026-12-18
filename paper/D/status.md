@@ -1,33 +1,32 @@
 # D – Insider + low short, bought at the open (timing test)
 
 Strategy: `1591c2bcb6` insider_low_short(buyers=1, max_rank=0.3) | stop_atr=3.0, rr=None, trail_atr=3.0, max_bars=60 | no trend filter | S&P 1500, daily
-Started 2026-10-12 with $100,000. Data through 2026-12-17. **Equity $92,910** (-7.09%).
+Started 2026-10-12 with $100,000. Data through 2026-12-18. **Equity $93,073** (-6.93%).
 
 Since 12 Oct 2026 the finder's most active 13/14 candidate (`1591c2bcb6`, NOT graduated: it fails the luck check): buy an S&P 1500 stock the day an insider buys it in the open market (first purchase in 90 days) while short sellers are not betting against it (20-day short share of off-exchange volume, FINRA, in the lowest 30% of the S&P 1500). Stop 3 ATR trailing, out after 60 sessions, 0.4% of equity at risk per trade. From 7 Dec 2026 (user's go 2026-12-06): the same rule as account A, so D tests the other buy timing: its buys go at the open, A's 15 minutes after it (from 16 Nov). Same stocks, same days: the fill against the paper's opening price is compared trade by trade (paper/research/2026-12-06-review.md). A finder graduate would take this account over.
 
 ## Open positions
 
-- **ALG** 23.17 shares, entry 133.19, stop 135.03, now 140.62 (+0.46R)
-- **CMI** 7.92 shares, entry 438.64, stop 398.53, now 435.25 (-0.07R)
-- **CNH** 230.09 shares, entry 11.47, stop 10.95, now 11.46 (-0.01R)
-- **COHR** 5.59 shares, entry 229.86, stop 217.78, now 287.37 (+0.81R)
-- **DOCN** 14.94 shares, entry 78.98, stop 63.67, now 83.75 (+0.19R)
-- **ESE** 13.93 shares, entry 220.76, stop 201.11, now 224.11 (+0.13R)
-- **GLPI** 157.70 shares, entry 36.93, stop 35.04, now 37.35 (+0.18R)
-- **HOOD** 25.49 shares, entry 73.46, stop 62.57, now 72.43 (-0.07R)
-- **HSIC** 51.68 shares, entry 86.04, stop 80.05, now 84.25 (-0.24R)
-- **IESC** 8.41 shares, entry 186.99, stop 170.50, now 183.33 (-0.08R)
-- **IOSP** 44.82 shares, entry 79.10, stop 74.56, now 75.52 (-0.41R)
-- **KDP** 119.81 shares, entry 31.88, stop 29.74, now 32.78 (+0.30R)
-- **KTOS** 55.14 shares, entry 31.74, stop 27.65, now 32.59 (+0.12R)
-- **NVT** 14.39 shares, entry 120.20, stop 100.63, now 120.05 (-0.01R)
-- **PLD** 51.49 shares, entry 122.67, stop 121.46, now 129.06 (+0.88R)
-- **SANM** 9.86 shares, entry 157.19, stop 151.09, now 184.76 (+0.71R)
-- **SF** 66.52 shares, entry 63.43, stop 58.80, now 63.93 (+0.09R)
-- **TFIN** 57.86 shares, entry 48.24, stop 44.82, now 51.21 (+0.47R)
-- **WAL** 60.11 shares, entry 59.79, stop 56.38, now 62.31 (+0.42R)
-- **WDC** 5.00 shares, entry 304.35, stop 303.16, now 380.03 (+1.03R)
-- **WMB** 53.23 shares, entry 65.37, stop 67.17, now 70.37 (+0.73R)
+- **ALG** 23.17 shares, entry 133.19, stop 135.03, now 140.83 (+0.48R)
+- **CMI** 7.92 shares, entry 438.64, stop 400.27, now 433.24 (-0.11R)
+- **CNH** 230.09 shares, entry 11.47, stop 11.01, now 11.52 (+0.03R)
+- **COHR** 5.59 shares, entry 229.86, stop 225.36, now 293.34 (+0.90R)
+- **DOCN** 14.94 shares, entry 78.98, stop 67.19, now 86.90 (+0.31R)
+- **ESE** 13.93 shares, entry 220.76, stop 201.46, now 225.86 (+0.19R)
+- **GLPI** 157.70 shares, entry 36.93, stop 35.10, now 37.17 (+0.10R)
+- **HOOD** 25.49 shares, entry 73.46, stop 62.57, now 73.14 (-0.02R)
+- **HSIC** 51.68 shares, entry 86.04, stop 80.06, now 85.19 (-0.12R)
+- **IESC** 8.41 shares, entry 186.99, stop 171.65, now 184.00 (-0.07R)
+- **KDP** 119.81 shares, entry 31.88, stop 30.27, now 33.32 (+0.47R)
+- **KTOS** 55.14 shares, entry 31.74, stop 28.28, now 33.49 (+0.25R)
+- **NVT** 14.39 shares, entry 120.20, stop 101.01, now 120.67 (+0.02R)
+- **PLD** 51.49 shares, entry 122.67, stop 121.52, now 128.86 (+0.86R)
+- **SANM** 9.86 shares, entry 157.19, stop 151.85, now 183.92 (+0.69R)
+- **SF** 66.52 shares, entry 63.43, stop 58.97, now 63.59 (+0.03R)
+- **TFIN** 57.86 shares, entry 48.24, stop 44.96, now 50.45 (+0.35R)
+- **WAL** 60.11 shares, entry 59.79, stop 56.65, now 62.37 (+0.43R)
+- **WDC** 5.00 shares, entry 304.35, stop 303.16, now 365.10 (+0.83R)
+- **WMB** 53.23 shares, entry 65.37, stop 67.17, now 72.11 (+0.99R)
 
 ## New signals (bought at the next open)
 
@@ -73,3 +72,4 @@ None.
 - 2026-12-16 ELV: -0.72R, $-260 (trail)
 - 2026-12-16 HL: -0.50R, $-194 (trail)
 - 2026-12-16 WY: -0.93R, $-366 (trail)
+- 2026-12-18 IOSP: -0.53R, $-209 (trail)
