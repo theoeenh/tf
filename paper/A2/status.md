@@ -1,7 +1,7 @@
 # A – Insiders + SPY
 
 Strategy: `1591c2bcb6` insider_low_short(buyers=1, max_rank=0.3) | stop_atr=3.0, rr=None, trail_atr=3.0, max_bars=60 | no trend filter | S&P 1500, daily
-Started 2026-10-23 with $94,600. Data through 2026-12-17. **Equity $88,831** (-6.10%).
+Started 2026-10-23 with $94,600. Data through 2026-12-17. **Equity $88,830** (-6.10%).
 
 From 26 Oct 2026 (user's go 2026-10-24; until then A traded the hourly ML system, now paper/ as a research book): account D's insider rule (`1591c2bcb6`, insider_low_short: an insider buys an S&P 1500 stock in the open market, short sellers are not betting against it; 3 ATR trailing stop, 60 sessions, 0.4% of equity at risk a trade), and the money the trades leave idle held in SPY. Backtest: 15.3% a year vs SPY 11.2% in 2017-2022 (Sharpe 0.72 vs 0.63), 27.1% vs 23.3% in 2023 to mid-2025 (Sharpe 1.32 vs 1.38): reports/2026-10-20-insider-spy/. Starts with A's paper equity at the switch.
 
@@ -19,7 +19,7 @@ From 26 Oct 2026 (user's go 2026-10-24; until then A traded the hourly ML system
 - **IESC** 8.02 shares, entry 186.99, stop 170.50, now 183.33 (-0.08R)
 - **IOSP** 42.81 shares, entry 79.10, stop 74.56, now 75.52 (-0.41R)
 - **KDP** 114.74 shares, entry 31.88, stop 29.74, now 32.78 (+0.30R)
-- **KTOS** 52.56 shares, entry 31.74, stop 27.65, now 32.59 (+0.12R)
+- **KTOS** 52.55 shares, entry 31.74, stop 27.65, now 32.59 (+0.12R)
 - **NVT** 13.74 shares, entry 120.20, stop 100.63, now 120.05 (-0.01R)
 - **PLD** 49.27 shares, entry 122.67, stop 121.46, now 129.06 (+0.88R)
 - **SANM** 9.42 shares, entry 157.19, stop 151.09, now 184.76 (+0.71R)
@@ -28,7 +28,7 @@ From 26 Oct 2026 (user's go 2026-10-24; until then A traded the hourly ML system
 - **WAL** 57.57 shares, entry 59.79, stop 56.38, now 62.31 (+0.42R)
 - **WDC** 4.79 shares, entry 304.35, stop 303.16, now 380.03 (+1.03R)
 - **WMB** 50.90 shares, entry 65.37, stop 67.17, now 70.37 (+0.73R)
-- **SPY** (idle cash) 37.26 shares, now 719.14
+- **SPY** (idle cash) 37.38 shares, now 716.80
 
 ## New signals (bought at the next open)
 
@@ -41,7 +41,7 @@ None.
 - 2026-11-16 ENPH: -0.53R, $-200 (trail)
 - 2026-11-16 THRM: -0.24R, $-91 (trail)
 - 2026-11-17 BANC: -1.02R, $-389 (stop)
-- 2026-11-18 HBAN: -0.98R, $-372 (trail)
+- 2026-11-18 HBAN: -0.98R, $-373 (trail)
 - 2026-11-19 BA: -0.90R, $-343 (trail)
 - 2026-11-19 CVS: -0.39R, $-148 (trail)
 - 2026-11-19 FFIN: -0.42R, $-159 (trail)
