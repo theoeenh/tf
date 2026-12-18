@@ -478,3 +478,5 @@ time,playbook,underlying,symbol,side,qty,filled_qty,avg_price,status,why
 2026-12-18 14:32:33,spy_put_spread,SPY,SPY270108P00711000,buy,1,0,,canceled,"close: 21 days to expiry"
 2026-12-18 14:32:35,spy_put_spread,SPY,SPY270108P00692000,buy,1,1,4.51,filled,"close: 21 days to expiry"
 2026-12-18 14:32:59,spy_put_spread,SPY,SPY270108P00665000,sell,1,0,,canceled,"close: 21 days to expiry"
+2026-12-18 14:54:26,spy_put_spread,SPY,SPY270108P00711000,buy,1,0,,canceled,"close: 21 days to expiry"
+2026-12-18 14:54:29,spy_put_spread,SPY,SPY270108P00665000,sell,1,1,1.42,filled,"close: 21 days to expiry"
