@@ -28,5 +28,5 @@ Next decision: the last close of the month; sales at the next open, buys 15 minu
 
 - 2026-12-01 EFA: 305.42 shares, 103.05 → 100.47, $-788
 - 2026-12-01 DBC: 960.14 shares, 33.75 → 29.82, $-3,771
-- 2026-11-02 SPY: 41.59 shares, 762.25 → 759.45, $-116
+- 2026-11-02 SPY: 41.73 shares, 759.77 → 756.98, $-116
 - 2026-11-02 EEM: 524.54 shares, 60.44 → 61.21, $+404
