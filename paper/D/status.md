@@ -1,7 +1,7 @@
 # D – Insider + low short, bought at the open (timing test)
 
 Strategy: `1591c2bcb6` insider_low_short(buyers=1, max_rank=0.3) | stop_atr=3.0, rr=None, trail_atr=3.0, max_bars=60 | no trend filter | S&P 1500, daily
-Started 2026-10-12 with $100,000. Data through 2026-12-17. **Equity $92,912** (-7.09%).
+Started 2026-10-12 with $100,000. Data through 2026-12-17. **Equity $92,910** (-7.09%).
 
 Since 12 Oct 2026 the finder's most active 13/14 candidate (`1591c2bcb6`, NOT graduated: it fails the luck check): buy an S&P 1500 stock the day an insider buys it in the open market (first purchase in 90 days) while short sellers are not betting against it (20-day short share of off-exchange volume, FINRA, in the lowest 30% of the S&P 1500). Stop 3 ATR trailing, out after 60 sessions, 0.4% of equity at risk per trade. From 7 Dec 2026 (user's go 2026-12-06): the same rule as account A, so D tests the other buy timing: its buys go at the open, A's 15 minutes after it (from 16 Nov). Same stocks, same days: the fill against the paper's opening price is compared trade by trade (paper/research/2026-12-06-review.md). A finder graduate would take this account over.
 
@@ -43,7 +43,7 @@ None.
 - 2026-11-16 ENPH: -0.53R, $-213 (trail)
 - 2026-11-16 THRM: -0.24R, $-96 (trail)
 - 2026-11-17 BANC: -1.02R, $-413 (stop)
-- 2026-11-18 HBAN: -0.98R, $-392 (trail)
+- 2026-11-18 HBAN: -0.98R, $-393 (trail)
 - 2026-11-19 BA: -0.90R, $-360 (trail)
 - 2026-11-19 CVS: -0.39R, $-155 (trail)
 - 2026-11-19 FFIN: -0.42R, $-168 (trail)
@@ -59,7 +59,7 @@ None.
 - 2026-11-25 WCC: -0.74R, $-295 (trail)
 - 2026-12-03 LKFN: -1.00R, $-401 (trail)
 - 2026-12-03 BBT: -0.79R, $-315 (trail)
-- 2026-12-07 CTVA: -0.67R, $-261 (trail)
+- 2026-12-07 CTVA: -0.67R, $-260 (trail)
 - 2026-12-08 STWD: -0.97R, $-384 (trail)
 - 2026-12-09 PEP: +0.84R, $+335 (trail)
 - 2026-12-10 FICO: -0.55R, $-215 (trail)
