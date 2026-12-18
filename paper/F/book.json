@@ -20,7 +20,8 @@
    "max_loss": 2732.0,
    "desc": "sell 711 / buy 680 puts, 2027-01-08, credit 3.68 on width 31",
    "opened": "2026-12-01 16:23",
-   "id": "spy_put_spread-SPY-2026-12-01"
+   "id": "spy_put_spread-SPY-2026-12-01",
+   "partial": 0.0
   },
   {
    "playbook": "spy_put_spread",
@@ -42,7 +43,11 @@
    "max_loss": 2366.0,
    "desc": "sell 692 / buy 665 puts, 2027-01-08, credit 3.34 on width 27",
    "opened": "2026-12-08 16:24",
-   "id": "spy_put_spread-SPY-2026-12-08"
+   "id": "spy_put_spread-SPY-2026-12-08",
+   "done_legs": [
+    "SPY270108P00692000"
+   ],
+   "partial": -451.0
   },
   {
    "playbook": "long_call",
