@@ -240,10 +240,23 @@
   "bar": "2026-12-18"
  },
  {
+  "asset": "CIEN",
+  "ticker": "CIEN",
+  "strategy": "insider_low_short",
+  "qty": 5.38149213397089,
+  "stop": 227.06120317285848,
+  "target": null,
+  "mark": 293.31,
+  "entry": 293.31,
+  "r": 0.0,
+  "pending": true,
+  "bar": "2026-12-18"
+ },
+ {
   "asset": "SPY",
   "ticker": "SPY",
   "strategy": "idle_cash_spy",
-  "qty": 41.76076927989728,
+  "qty": 39.59075668993179,
   "stop": null,
   "target": null,
   "mark": 727.39,

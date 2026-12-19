@@ -27,11 +27,11 @@ From 26 Oct 2026 (user's go 2026-10-24; until then A traded the hourly ML system
 - **WAL** 57.57 shares, entry 59.79, stop 56.65, now 62.37 (+0.43R)
 - **WDC** 4.79 shares, entry 304.35, stop 303.16, now 365.10 (+0.83R)
 - **WMB** 50.90 shares, entry 65.37, stop 67.17, now 72.11 (+0.99R)
-- **SPY** (idle cash) 41.76 shares, now 727.39
+- **SPY** (idle cash) 39.59 shares, now 727.39
 
 ## New signals (bought at the next open)
 
-None.
+- **CIEN** 5.38 shares around 293.31, stop 227.06
 
 ## Closed trades
 
