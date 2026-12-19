@@ -1395,6 +1395,30 @@ def insider_strong_sector(prices: dict, top: float = 0.3) -> dict:
     return out
 
 
+def insider_market_wave(prices: dict, window: int = 20, top: float = 0.2) -> dict:
+    """Insiders as a crowd (Seyhun 1988; Lakonishok and Lee 2001: insider buying summed over all firms
+    predicts the market): the day an insider's open-market purchase is filed (the first in 90 days,
+    insider_cluster buyers=1), buy the stock only if the number of different companies with such a purchase
+    in the `window` sessions before that day, across the whole universe, ranks in the top `top` share of
+    its own last 500 sessions. A firm's own insider plus many others at once: the single buy gets the
+    market's tailwind that the crowd of insiders foresees. Unlike insider_sector_wave (one sector) it reads
+    the whole market, and unlike insider_market_stress it needs no fall. Filings up to the day before the
+    signal for the count, the filing itself on the day. Written down before scoring (2026-12-19), a few
+    versions."""
+    buys = insider_cluster(prices, buyers=1, days=90)
+    if not buys:
+        return {}
+    idx = _panel(prices).index
+    recent = pd.DataFrame({a: b.reindex(idx).fillna(0) for a, b in buys.items()}, index=idx)
+    count = (recent.rolling(window, min_periods=1).max() > 0).sum(axis=1).shift(1)     # companies, days before
+    hot = count.rolling(500, min_periods=120).rank(pct=True) >= 1 - top
+    out = {}
+    for a, s in buys.items():
+        ok = hot.reindex(s.index).fillna(False).to_numpy()
+        out[a] = pd.Series((s.astype(bool).to_numpy() & ok).astype(int), s.index)
+    return out
+
+
 def insider_calm_underwater(prices: dict, buyers: int = 1, discount: float = 0.10, max_vol: float = 0.5) -> dict:
     """insider_underwater (the stock closes `discount` under the price insiders paid in the last 90 days;
     13/14, third-best deflated Sharpe) for calm stocks only (60-session volatility in the lowest `max_vol`
@@ -2348,4 +2372,7 @@ WIDE_FAMILIES = {
     "insider_strong_sector": (insider_strong_sector, {"top": [0.3, 0.5]},
                               {"rules": ["hold 40 days", "trailing 3 ATR, out in 60 days"],
                                "segments": ["sp1500"], "trend": False}),
+    "insider_market_wave": (insider_market_wave, {"window": [20], "top": [0.2, 0.4]},
+                            {"rules": ["hold 40 days", "trailing 3 ATR, out in 60 days"],
+                             "segments": ["sp1500"], "trend": False}),
 }

@@ -1732,6 +1732,31 @@ def test_insider_strong_sector_buys_an_insider_purchase_only_in_the_leading_sect
     assert "insider_strong_sector" in ff.WIDE_FAMILIES
 
 
+def test_insider_market_wave_buys_only_when_insiders_market_wide_buy_more_than_usual(monkeypatch):
+    """2026-12-19: the day an insider's open-market purchase is filed (first in 90 days), buy the stock only if
+    the number of companies with such a purchase in the last `window` sessions, across the whole universe,
+    ranks in the top `top` share of its own last 500 sessions (the past only). Later filings change nothing
+    before."""
+    from algo import finder_families as ff
+
+    days = pd.bdate_range("2024-01-01", periods=300)
+    names = [f"S{i}" for i in range(10)] + ["T"]
+    prices = {a: pd.DataFrame({"Close": pd.Series(50.0, index=days)}) for a in names}
+    bought = {a: set() for a in names}
+    for k in range(0, 300, 10):
+        bought[f"S{(k // 10) % 10}"].add(days[k])                 # a quiet background: one buyer every 10 days
+    for i in range(8):
+        bought[f"S{i}"].add(days[240 + i])                        # a wave of buying just before day 250
+    bought["T"] |= {days[150], days[250]}
+    monkeypatch.setattr(ff, "insider_cluster", lambda p, buyers, days: {
+        a: pd.Series(p[a].index.isin(sorted(bought[a])).astype(int), p[a].index) for a in p})
+    out = ff.insider_market_wave(prices, window=20, top=0.2)
+    assert out["T"].loc[days[250]] == 1 and out["T"].loc[days[150]] == 0
+    part = ff.insider_market_wave({a: df.loc[:days[250]] for a, df in prices.items()}, window=20, top=0.2)
+    assert all((out[a].loc[:days[250]] == part[a]).all() for a in prices)
+    assert "insider_market_wave" in ff.WIDE_FAMILIES
+
+
 def test_sector_washout_leaders_keeps_the_stocks_that_fell_least(monkeypatch):
     from algo import finder_families as ff, wide
 
