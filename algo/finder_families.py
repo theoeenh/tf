@@ -1372,6 +1372,29 @@ def insider_after_washout(prices: dict, drop: float = 0.14, bounce: int = 4, aft
     return out
 
 
+def insider_strong_sector(prices: dict, top: float = 0.3) -> dict:
+    """Insiders with the sector behind them: the day an insider's open-market purchase is filed (the first in
+    90 days, insider_cluster buyers=1), buy the stock only if its sector's median 60-session return ranks
+    in the top `top` share of sectors that day (rank percentile >= 1 - top). The other side of the best
+    insider ideas, which buy where the sector or the stock is weak (insider_sector_laggard,
+    sector_washout_insider, 13/14): if a sector tailwind helps the insiders' own news as much, these pass
+    too; if not, the edge is the rebound. Filings and closes up to the signal day. Written down before
+    scoring (2026-12-18), a few versions."""
+    close = _panel(prices)
+    sector, med = _sector_median(close, close / close.shift(60) - 1)              # date x sector
+    strong = med.rank(axis=1, pct=True) >= 1 - top
+    buys = insider_cluster(prices, buyers=1, days=90)
+    out = {}
+    for a, s in buys.items():
+        g = sector.get(a)
+        if g is None or g not in strong:
+            out[a] = s * 0
+            continue
+        ok = strong[g].reindex(s.index).fillna(False).to_numpy()
+        out[a] = pd.Series((s.astype(bool).to_numpy() & ok).astype(int), s.index)
+    return out
+
+
 def insider_calm_underwater(prices: dict, buyers: int = 1, discount: float = 0.10, max_vol: float = 0.5) -> dict:
     """insider_underwater (the stock closes `discount` under the price insiders paid in the last 90 days;
     13/14, third-best deflated Sharpe) for calm stocks only (60-session volatility in the lowest `max_vol`
@@ -2320,6 +2343,9 @@ WIDE_FAMILIES = {
                             {"rules": ["hold 40 days", "trailing 3 ATR, out in 60 days"],
                              "segments": ["sp1500"], "trend": False}),
     "insider_after_washout": (insider_after_washout, {"drop": [0.14], "bounce": [4], "after": [20, 60]},
+                              {"rules": ["hold 40 days", "trailing 3 ATR, out in 60 days"],
+                               "segments": ["sp1500"], "trend": False}),
+    "insider_strong_sector": (insider_strong_sector, {"top": [0.3, 0.5]},
                               {"rules": ["hold 40 days", "trailing 3 ATR, out in 60 days"],
                                "segments": ["sp1500"], "trend": False}),
 }

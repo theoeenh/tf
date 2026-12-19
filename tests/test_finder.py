@@ -1705,6 +1705,33 @@ def test_insider_after_washout_buys_an_insider_purchase_filed_soon_after_its_sec
     assert "insider_after_washout" in ff.WIDE_FAMILIES
 
 
+def test_insider_strong_sector_buys_an_insider_purchase_only_in_the_leading_sectors(monkeypatch):
+    """2026-12-18: the day an insider's open-market purchase is filed (first in 90 days), buy the stock only if
+    its sector's median 60-session return ranks in the top `top` share of sectors that day. Prices after the
+    filing day change nothing on it."""
+    from algo import finder_families as ff, wide
+
+    days = pd.bdate_range("2024-01-01", periods=160)
+    trend = {"Up": np.linspace(50, 80, 160), "Flat": np.full(160, 50.0), "Down": np.linspace(80, 50, 160)}
+    names = {"U1": "Up", "U2": "Up", "F1": "Flat", "F2": "Flat", "D1": "Down", "D2": "Down"}
+    prices = {a: pd.DataFrame({"Close": pd.Series(trend[s], index=days)}) for a, s in names.items()}
+    on = days[100]
+    monkeypatch.setattr(wide, "sectors", lambda: names)
+    monkeypatch.setattr(ff, "insider_cluster", lambda p, buyers, days: {
+        a: pd.Series((p[a].index == on).astype(int), p[a].index) for a in p if a.endswith("1")})
+    out = ff.insider_strong_sector(prices, top=0.3)
+    assert out["U1"].loc[on] == 1 and out["U1"].sum() == 1
+    assert out["F1"].sum() == 0 and out["D1"].sum() == 0
+    two = ff.insider_strong_sector(prices, top=0.5)                                 # two of three sectors
+    assert two["F1"].loc[on] == 1 and two["D1"].sum() == 0
+    later = {a: df.copy() for a, df in prices.items()}
+    later["U1"].loc[days[101]:, "Close"] = 10.0                                         # a crash after the filing
+    assert ff.insider_strong_sector(later, top=0.3)["U1"].loc[on] == 1
+    part = ff.insider_strong_sector({a: df.loc[:on] for a, df in prices.items()}, top=0.3)
+    assert all((out[a].loc[:on] == part[a]).all() for a in part)
+    assert "insider_strong_sector" in ff.WIDE_FAMILIES
+
+
 def test_sector_washout_leaders_keeps_the_stocks_that_fell_least(monkeypatch):
     from algo import finder_families as ff, wide
 
