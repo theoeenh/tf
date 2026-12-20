@@ -1408,15 +1408,39 @@ def insider_market_wave(prices: dict, window: int = 20, top: float = 0.2) -> dic
     buys = insider_cluster(prices, buyers=1, days=90)
     if not buys:
         return {}
-    idx = _panel(prices).index
+    return _keep_when(buys, _insider_wave_on(buys, _panel(prices).index, window, top))
+
+
+def _insider_wave_on(buys: dict, idx: pd.Index, window: int, top: float) -> pd.Series:
+    """True on the days the number of companies with an insider purchase filed in the `window` sessions
+    before (the day itself not counted) ranks in the top `top` share of its own last 500 sessions."""
     recent = pd.DataFrame({a: b.reindex(idx).fillna(0) for a, b in buys.items()}, index=idx)
     count = (recent.rolling(window, min_periods=1).max() > 0).sum(axis=1).shift(1)     # companies, days before
-    hot = count.rolling(500, min_periods=120).rank(pct=True) >= 1 - top
+    return count.rolling(500, min_periods=120).rank(pct=True) >= 1 - top
+
+
+def _keep_when(sig: dict, on: pd.Series) -> dict:
+    """Each stock's signals on the days `on` is True only."""
     out = {}
-    for a, s in buys.items():
-        ok = hot.reindex(s.index).fillna(False).to_numpy()
+    for a, s in sig.items():
+        ok = on.reindex(s.index).fillna(False).to_numpy()
         out[a] = pd.Series((s.astype(bool).to_numpy() & ok).astype(int), s.index)
     return out
+
+
+def insider_wave_underwater(prices: dict, discount: float = 0.20, window: int = 20, top: float = 0.2) -> dict:
+    """insider_underwater (account C's rule: a close at least `discount` under the price insiders paid in the
+    last 90 days, 13/14) only while insiders market-wide buy more than usual (insider_market_wave's count:
+    the companies with an open-market purchase in the `window` sessions before the day rank in the top
+    `top` share of the last 500 sessions). The best new idea of the week (insider_market_wave, ICIR up to
+    +0.79) as the timing for C's cheap-stock rule: a stock deep under its insiders' price is a bargain more
+    often when insiders everywhere are buying. Filings and closes up to the signal day. Written down before
+    scoring (2026-12-20), a few versions."""
+    sig = insider_underwater(prices, buyers=1, discount=discount)
+    buys = insider_cluster(prices, buyers=1, days=90)
+    if not sig or not buys:
+        return {a: s * 0 for a, s in sig.items()}
+    return _keep_when(sig, _insider_wave_on(buys, _panel(prices).index, window, top))
 
 
 def insider_calm_underwater(prices: dict, buyers: int = 1, discount: float = 0.10, max_vol: float = 0.5) -> dict:
@@ -2375,4 +2399,7 @@ WIDE_FAMILIES = {
     "insider_market_wave": (insider_market_wave, {"window": [20], "top": [0.2, 0.4]},
                             {"rules": ["hold 40 days", "trailing 3 ATR, out in 60 days"],
                              "segments": ["sp1500"], "trend": False}),
+    "insider_wave_underwater": (insider_wave_underwater, {"discount": [0.15, 0.25], "window": [20], "top": [0.3]},
+                                {"rules": ["hold 40 days", "trailing 3 ATR, out in 60 days"],
+                                 "segments": ["sp1500"], "trend": False}),
 }

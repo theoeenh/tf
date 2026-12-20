@@ -1757,6 +1757,39 @@ def test_insider_market_wave_buys_only_when_insiders_market_wide_buy_more_than_u
     assert "insider_market_wave" in ff.WIDE_FAMILIES
 
 
+def test_insider_wave_underwater_keeps_the_underwater_signals_of_a_market_wide_insider_wave(monkeypatch):
+    """2026-12-20: insider_underwater's signal (a close well under the insiders' own price) only while insiders
+    market-wide buy more than usual (insider_market_wave's count, the past only). Later filings change
+    nothing before."""
+    from algo import finder_families as ff
+
+    days = pd.bdate_range("2024-01-01", periods=300)
+    names = [f"S{i}" for i in range(10)] + ["T"]
+    prices = {a: pd.DataFrame({"Close": pd.Series(50.0, index=days)}) for a in names}
+    bought = {a: set() for a in names}
+    for k in range(0, 300, 10):
+        bought[f"S{(k // 10) % 10}"].add(days[k])
+    for i in range(8):
+        bought[f"S{i}"].add(days[240 + i])
+    under = {"T": {days[150], days[250]}}
+    seen = {}
+    monkeypatch.setattr(ff, "insider_cluster", lambda p, buyers, days: {
+        a: pd.Series(p[a].index.isin(sorted(bought[a])).astype(int), p[a].index) for a in p})
+
+    def underwater(p, buyers, discount):
+        seen["args"] = (buyers, discount)
+        return {a: pd.Series(p[a].index.isin(sorted(under.get(a, ()))).astype(int), p[a].index) for a in p}
+
+    monkeypatch.setattr(ff, "insider_underwater", underwater)
+    out = ff.insider_wave_underwater(prices, discount=0.2, window=20, top=0.2)
+    assert seen["args"] == (1, 0.2)
+    assert out["T"].loc[days[250]] == 1 and out["T"].loc[days[150]] == 0 and out["T"].sum() == 1
+    part = ff.insider_wave_underwater({a: df.loc[:days[250]] for a, df in prices.items()}, discount=0.2,
+                                      window=20, top=0.2)
+    assert all((out[a].loc[:days[250]] == part[a]).all() for a in prices)
+    assert "insider_wave_underwater" in ff.WIDE_FAMILIES
+
+
 def test_sector_washout_leaders_keeps_the_stocks_that_fell_least(monkeypatch):
     from algo import finder_families as ff, wide
 
