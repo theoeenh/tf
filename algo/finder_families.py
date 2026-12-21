@@ -1443,6 +1443,23 @@ def insider_wave_underwater(prices: dict, discount: float = 0.20, window: int = 
     return _keep_when(sig, _insider_wave_on(buys, _panel(prices).index, window, top))
 
 
+def sector_washout_market_wave(prices: dict, drop: float = 0.14, bounce: int = 4, window: int = 20,
+                               top: float = 0.3) -> dict:
+    """The best market-data idea timed by the best new insider signal: on sector_washout's turn day (a sector
+    whose median stock lost at least `drop` over 60 sessions turns up: its median `bounce`-day return
+    positive for the first time), buy the sector only while insiders market-wide buy more than usual (the
+    companies with an open-market purchase in the `window` sessions before the day rank in the top `top`
+    share of the last 500 sessions, as in insider_market_wave). sector_washout_wave asked the washed-out
+    sector's own insiders (+0.51); the whole market's insiders gave the stronger signal this week
+    (insider_market_wave +0.79, insider_wave_underwater +0.95). Filings and closes up to the signal day.
+    Written down before scoring (2026-12-21), a few versions."""
+    wash = sector_washout(prices, drop=drop, bounce=bounce)
+    buys = insider_cluster(prices, buyers=1, days=90)
+    if not wash or not buys:
+        return {a: s * 0 for a, s in wash.items()}
+    return _keep_when(wash, _insider_wave_on(buys, _panel(prices).index, window, top))
+
+
 def insider_calm_underwater(prices: dict, buyers: int = 1, discount: float = 0.10, max_vol: float = 0.5) -> dict:
     """insider_underwater (the stock closes `discount` under the price insiders paid in the last 90 days;
     13/14, third-best deflated Sharpe) for calm stocks only (60-session volatility in the lowest `max_vol`
@@ -2402,4 +2419,8 @@ WIDE_FAMILIES = {
     "insider_wave_underwater": (insider_wave_underwater, {"discount": [0.15, 0.25], "window": [20], "top": [0.3]},
                                 {"rules": ["hold 40 days", "trailing 3 ATR, out in 60 days"],
                                  "segments": ["sp1500"], "trend": False}),
+    "sector_washout_market_wave": (sector_washout_market_wave,
+                                   {"drop": [0.14], "bounce": [4], "window": [20], "top": [0.3, 0.5]},
+                                   {"rules": ["hold 40 days", "trailing 3 ATR, out in 60 days"],
+                                    "segments": ["sp1500"], "trend": False}),
 }

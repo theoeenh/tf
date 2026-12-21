@@ -1790,6 +1790,32 @@ def test_insider_wave_underwater_keeps_the_underwater_signals_of_a_market_wide_i
     assert "insider_wave_underwater" in ff.WIDE_FAMILIES
 
 
+def test_sector_washout_market_wave_trades_a_washout_only_during_a_market_wide_insider_wave(monkeypatch):
+    """2026-12-21: sector_washout's turn day buys the sector only while insiders market-wide buy more than
+    usual (insider_market_wave's count, the past only). Later filings change nothing before."""
+    from algo import finder_families as ff
+
+    days = pd.bdate_range("2024-01-01", periods=300)
+    names = [f"S{i}" for i in range(10)] + ["X"]
+    prices = {a: pd.DataFrame({"Close": pd.Series(50.0, index=days)}) for a in names}
+    bought = {a: set() for a in names}
+    for k in range(0, 300, 10):
+        bought[f"S{(k // 10) % 10}"].add(days[k])
+    for i in range(8):
+        bought[f"S{i}"].add(days[240 + i])
+    turns = {days[150], days[250]}
+    monkeypatch.setattr(ff, "insider_cluster", lambda p, buyers, days: {
+        a: pd.Series(p[a].index.isin(sorted(bought[a])).astype(int), p[a].index) for a in p})
+    monkeypatch.setattr(ff, "sector_washout", lambda p, drop, bounce: {
+        a: pd.Series(p[a].index.isin(sorted(turns)).astype(int), p[a].index) for a in p if a == "X"})
+    out = ff.sector_washout_market_wave(prices, drop=0.14, bounce=4, window=20, top=0.2)
+    assert out["X"].loc[days[250]] == 1 and out["X"].loc[days[150]] == 0 and out["X"].sum() == 1
+    part = ff.sector_washout_market_wave({a: df.loc[:days[250]] for a, df in prices.items()}, drop=0.14,
+                                         bounce=4, window=20, top=0.2)
+    assert (out["X"].loc[:days[250]] == part["X"]).all()
+    assert "sector_washout_market_wave" in ff.WIDE_FAMILIES
+
+
 def test_sector_washout_leaders_keeps_the_stocks_that_fell_least(monkeypatch):
     from algo import finder_families as ff, wide
 
