@@ -1,36 +1,37 @@
 # D – Insider + low short, bought at the open (timing test)
 
 Strategy: `1591c2bcb6` insider_low_short(buyers=1, max_rank=0.3) | stop_atr=3.0, rr=None, trail_atr=3.0, max_bars=60 | no trend filter | S&P 1500, daily
-Started 2026-10-12 with $100,000. Data through 2026-12-18. **Equity $93,073** (-6.93%).
+Started 2026-10-12 with $100,000. Data through 2026-12-21. **Equity $93,405** (-6.59%).
 
 Since 12 Oct 2026 the finder's most active 13/14 candidate (`1591c2bcb6`, NOT graduated: it fails the luck check): buy an S&P 1500 stock the day an insider buys it in the open market (first purchase in 90 days) while short sellers are not betting against it (20-day short share of off-exchange volume, FINRA, in the lowest 30% of the S&P 1500). Stop 3 ATR trailing, out after 60 sessions, 0.4% of equity at risk per trade. From 7 Dec 2026 (user's go 2026-12-06): the same rule as account A, so D tests the other buy timing: its buys go at the open, A's 15 minutes after it (from 16 Nov). Same stocks, same days: the fill against the paper's opening price is compared trade by trade (paper/research/2026-12-06-review.md). A finder graduate would take this account over.
 
 ## Open positions
 
-- **ALG** 23.17 shares, entry 133.19, stop 135.03, now 140.83 (+0.48R)
-- **CMI** 7.92 shares, entry 438.64, stop 400.27, now 433.24 (-0.11R)
-- **CNH** 230.09 shares, entry 11.47, stop 11.01, now 11.52 (+0.03R)
-- **COHR** 5.59 shares, entry 229.86, stop 225.36, now 293.34 (+0.90R)
-- **DOCN** 14.94 shares, entry 78.98, stop 67.19, now 86.90 (+0.31R)
-- **ESE** 13.93 shares, entry 220.76, stop 201.46, now 225.86 (+0.19R)
-- **GLPI** 157.70 shares, entry 36.93, stop 35.10, now 37.17 (+0.10R)
-- **HOOD** 25.49 shares, entry 73.46, stop 62.57, now 73.14 (-0.02R)
-- **HSIC** 51.68 shares, entry 86.04, stop 80.06, now 85.19 (-0.12R)
-- **IESC** 8.41 shares, entry 186.99, stop 171.65, now 184.00 (-0.07R)
-- **KDP** 119.81 shares, entry 31.88, stop 30.27, now 33.32 (+0.47R)
-- **KTOS** 55.14 shares, entry 31.74, stop 28.28, now 33.49 (+0.25R)
-- **NVT** 14.39 shares, entry 120.20, stop 101.01, now 120.67 (+0.02R)
-- **PLD** 51.49 shares, entry 122.67, stop 121.52, now 128.86 (+0.86R)
-- **SANM** 9.86 shares, entry 157.19, stop 151.85, now 183.92 (+0.69R)
-- **SF** 66.52 shares, entry 63.43, stop 58.97, now 63.59 (+0.03R)
-- **TFIN** 57.86 shares, entry 48.24, stop 44.96, now 50.45 (+0.35R)
-- **WAL** 60.11 shares, entry 59.79, stop 56.65, now 62.37 (+0.43R)
-- **WDC** 5.00 shares, entry 304.35, stop 303.16, now 365.10 (+0.83R)
-- **WMB** 53.23 shares, entry 65.37, stop 67.17, now 72.11 (+0.99R)
+- **ALG** 23.17 shares, entry 133.19, stop 135.03, now 144.15 (+0.68R)
+- **CIEN** 5.62 shares, entry 295.55, stop 231.26, now 293.56 (-0.03R)
+- **CMI** 7.92 shares, entry 438.64, stop 401.63, now 440.11 (+0.03R)
+- **CNH** 230.09 shares, entry 11.47, stop 11.04, now 11.77 (+0.18R)
+- **COHR** 5.59 shares, entry 229.86, stop 227.35, now 284.54 (+0.77R)
+- **DOCN** 14.94 shares, entry 78.98, stop 67.52, now 83.59 (+0.18R)
+- **ESE** 13.93 shares, entry 220.76, stop 204.12, now 227.65 (+0.26R)
+- **GLPI** 157.70 shares, entry 36.93, stop 35.10, now 37.22 (+0.12R)
+- **HOOD** 25.49 shares, entry 73.46, stop 62.57, now 75.05 (+0.11R)
+- **HSIC** 51.68 shares, entry 86.04, stop 80.12, now 86.10 (+0.01R)
+- **IESC** 8.41 shares, entry 186.99, stop 172.19, now 182.88 (-0.09R)
+- **KDP** 119.81 shares, entry 31.88, stop 30.27, now 32.62 (+0.24R)
+- **KTOS** 55.14 shares, entry 31.74, stop 29.54, now 34.78 (+0.43R)
+- **NVT** 14.39 shares, entry 120.20, stop 102.50, now 121.46 (+0.05R)
+- **PLD** 51.49 shares, entry 122.67, stop 121.65, now 128.76 (+0.84R)
+- **SANM** 9.86 shares, entry 157.19, stop 152.92, now 183.08 (+0.67R)
+- **SF** 66.52 shares, entry 63.43, stop 59.52, now 64.39 (+0.17R)
+- **TFIN** 57.86 shares, entry 48.24, stop 45.16, now 50.01 (+0.28R)
+- **WAL** 60.11 shares, entry 59.79, stop 57.24, now 62.88 (+0.51R)
+- **WDC** 5.00 shares, entry 304.35, stop 306.04, now 366.45 (+0.85R)
+- **WMB** 53.23 shares, entry 65.37, stop 67.54, now 73.68 (+1.22R)
 
 ## New signals (bought at the next open)
 
-- **CIEN** 5.62 shares around 293.31, stop 227.06
+None.
 
 ## Closed trades
 
