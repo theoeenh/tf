@@ -1460,6 +1460,25 @@ def sector_washout_market_wave(prices: dict, drop: float = 0.14, bounce: int = 4
     return _keep_when(wash, _insider_wave_on(buys, _panel(prices).index, window, top))
 
 
+def loser_market_wave(prices: dict, lookback: int = 20, bottom: float = 0.1, window: int = 20,
+                      top: float = 0.3) -> dict:
+    """Is the insider wave a market timer? On the first day a market-wide insider wave is on (the companies
+    with an open-market purchase in the `window` sessions before the day rank in the top `top` share of the
+    last 500 sessions, as in insider_market_wave), buy the stocks whose `lookback`-day return is in the
+    bottom `bottom` share of the universe, whatever their own insiders did. The wave made sector_washout
+    (+0.50) the best idea so far (sector_washout_market_wave +1.33): if it times the market's rebound, the
+    month's biggest losers should bounce hardest on it; if not, the edge is in the washed-out sectors. Closes
+    and filings up to the signal day. Written down before scoring (2026-12-22), a few versions."""
+    close = _panel(prices)
+    buys = insider_cluster(prices, buyers=1, days=90)
+    if not buys:
+        return {a: pd.Series(0, df.index) for a, df in prices.items()}
+    on = _insider_wave_on(buys, close.index, window, top)
+    first = on & ~on.shift(1, fill_value=False)
+    losers = (close / close.shift(lookback) - 1).rank(axis=1, pct=True) <= bottom
+    return _own((losers & first.to_numpy()[:, None]).astype(int), prices)
+
+
 def insider_calm_underwater(prices: dict, buyers: int = 1, discount: float = 0.10, max_vol: float = 0.5) -> dict:
     """insider_underwater (the stock closes `discount` under the price insiders paid in the last 90 days;
     13/14, third-best deflated Sharpe) for calm stocks only (60-session volatility in the lowest `max_vol`
@@ -2423,4 +2442,7 @@ WIDE_FAMILIES = {
                                    {"drop": [0.14], "bounce": [4], "window": [20], "top": [0.3, 0.5]},
                                    {"rules": ["hold 40 days", "trailing 3 ATR, out in 60 days"],
                                     "segments": ["sp1500"], "trend": False}),
+    "loser_market_wave": (loser_market_wave, {"lookback": [20], "bottom": [0.1], "window": [20], "top": [0.3, 0.5]},
+                          {"rules": ["hold 40 days", "trailing 3 ATR, out in 60 days"],
+                           "segments": ["sp1500"], "trend": False}),
 }

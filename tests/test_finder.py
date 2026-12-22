@@ -1816,6 +1816,37 @@ def test_sector_washout_market_wave_trades_a_washout_only_during_a_market_wide_i
     assert "sector_washout_market_wave" in ff.WIDE_FAMILIES
 
 
+def test_loser_market_wave_buys_the_month_losers_on_the_first_day_of_an_insider_wave(monkeypatch):
+    """2026-12-22: on the first day a market-wide insider wave is on (insider_market_wave's count, the past
+    only), buy the stocks whose `lookback`-day return is in the bottom `bottom` share of the universe; no
+    signal on the following days of the same wave. Later prices and filings change nothing before."""
+    from algo import finder_families as ff
+
+    days = pd.bdate_range("2024-01-01", periods=300)
+    names = [f"S{i}" for i in range(10)]
+    slope = {f"S{i}": 0.002 * (i - 5) for i in range(10)}                      # S0 falls most, S9 rises most
+    prices = {a: pd.DataFrame({"Close": pd.Series(50 * np.exp(slope[a] * np.arange(300)), index=days)})
+              for a in names}
+    bought = {a: set() for a in names}
+    for k in range(0, 300, 10):
+        bought[f"S{(k // 10) % 10}"].add(days[k])
+    for i in range(8):
+        bought[f"S{i}"].add(days[240 + i])
+    monkeypatch.setattr(ff, "insider_cluster", lambda p, buyers, days: {
+        a: pd.Series(p[a].index.isin(sorted(bought[a])).astype(int), p[a].index) for a in p})
+    on = ff._insider_wave_on(ff.insider_cluster(prices, 1, 90), days, 20, 0.2)
+    first = on & ~on.shift(1, fill_value=False)
+    assert first.any() and on.sum() > first.sum()                               # a wave lasting several days
+    out = ff.loser_market_wave(prices, lookback=20, bottom=0.1, window=20, top=0.2)
+    assert out["S0"].astype(bool).equals(first.reindex(days, fill_value=False))   # the worst stock, first days
+    assert all(out[a].sum() == 0 for a in names if a != "S0")
+    d = first[first].index[-1]
+    part = ff.loser_market_wave({a: df.loc[:d] for a, df in prices.items()}, lookback=20, bottom=0.1, window=20,
+                                top=0.2)
+    assert all((out[a].loc[:d] == part[a]).all() for a in prices)
+    assert "loser_market_wave" in ff.WIDE_FAMILIES
+
+
 def test_sector_washout_leaders_keeps_the_stocks_that_fell_least(monkeypatch):
     from algo import finder_families as ff, wide
 
