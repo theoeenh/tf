@@ -31,7 +31,7 @@ Since 12 Oct 2026 the finder's most active 13/14 candidate (`1591c2bcb6`, NOT gr
 
 ## New signals (bought at the next open)
 
-None.
+- **MCHP** 36.37 shares around 64.93, stop 54.66
 
 ## Closed trades
 

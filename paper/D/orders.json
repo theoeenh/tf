@@ -250,5 +250,18 @@
   "entry": 65.37267,
   "r": 1.2179349631089726,
   "bar": "2026-12-21"
+ },
+ {
+  "asset": "MCHP",
+  "ticker": "MCHP",
+  "strategy": "insider_low_short",
+  "qty": 36.37078253900635,
+  "stop": 54.657427842073446,
+  "target": null,
+  "mark": 64.93,
+  "entry": 64.93,
+  "r": 0.0,
+  "pending": true,
+  "bar": "2026-12-21"
  }
 ]
