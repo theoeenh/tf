@@ -51,6 +51,14 @@ account meets the criteria above. Then small, with the repository made private f
 
 ## Changes agreed during the freeze
 
+- **2026-12-22, account F (user's go 2026-12-22, "Yes remove this for f"):** F no longer retries a spread the
+  same day after it had to undo the opening. To open a spread F buys the long leg first, then sells the short
+  leg with a 20-second limit order; when that does not fill it sells the long leg back (at the bid, then at
+  market) and, until now, tried the same spread again at every run. On 16 Dec it undid DOCN's opening four
+  times (-$1,020 for a spread whose most it could earn was $475) and WDC's once (-$75); 28 undone openings
+  had cost $1,885 since October. Now an undone opening is remembered in paper/F/book.json ("undone") and that
+  playbook and stock wait for the next day. A try whose first leg does not fill costs nothing and is tried
+  again as before. Nothing else in F changes (test).
 - **2026-12-16, bug fix (finder only, no account):** 31 versions were in the finder's registry twice. Two
   campaigns had reached the same version in one round, and the run checked the registry only before the
   round, so it scored that version twice. They counted twice in the luck check (10,361 tries instead of

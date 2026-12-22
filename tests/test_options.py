@@ -217,6 +217,51 @@ def test_an_unwind_that_does_not_fill_goes_out_at_market(monkeypatch):
                      ("S", "buy", 1), ("S", "buy", 1, "market")]     # the short put sold in part
 
 
+def test_an_undone_opening_is_not_tried_again_the_same_day(monkeypatch):
+    """2026-12-16: F bought DOCN's long puts four times at 3.30, could not sell the short puts, and sold the
+    long ones back at 2.85-2.90 each time (-$1,020) before a fifth try filled; it kept no memory of a try it
+    had undone. User's go 2026-12-22: after an undone opening, that spread is not tried again until the next
+    day. A try whose first leg does not fill costs nothing and is tried again as before."""
+    pos = {"underlying": "DOCN", "playbook": "bull_put_spread", "desc": "d",
+           "legs": [{"symbol": "S", "qty": -6, "price": 4.1}, {"symbol": "L", "qty": 6, "price": 3.3}]}
+    _fake_orders(monkeypatch, {("L", "buy"): 3.3})                 # the long puts fill, the short ones do not
+    assert O.open_position(pos, TODAY) is None and pos["undone"]
+    quiet = dict(pos, legs=[dict(leg) for leg in pos["legs"]])
+    quiet.pop("undone")
+    _fake_orders(monkeypatch, {})                                  # nothing fills: nothing to undo
+    assert O.open_position(quiet, TODAY) is None and not quiet.get("undone")
+
+    book = {"open": [], "closed": [], "undone": {"bull_put_spread|OLD": "2026-10-01"}}
+    O.mark_undone(book, pos, TODAY)
+    assert book["undone"] == {"bull_put_spread|DOCN": "2026-10-05"}  # older days are dropped
+
+    bull = {"DOCN": {"r": 0.1, "spot": 80}, "PLD": {"r": 0.1, "spot": 120}}
+
+    def chain_for(und, kind, spot):
+        k = spot / 100
+        return [_c(f"{und}P", spot, -0.6, 4.9 * k, 5.0 * k), _c(f"{und}P2", spot * 0.95, -0.3, 2.0 * k, 2.05 * k),
+                _c(f"{und}P3", spot * 0.9, -0.15, 0.7 * k, 0.72 * k)]
+
+    today = {(e["playbook"], e["underlying"])
+             for e in O.entries(book, bull, {}, 100_000, chain_for, ["bull_put_spread"], TODAY)}
+    assert ("bull_put_spread", "DOCN") not in today and ("bull_put_spread", "PLD") in today
+    nxt = {(e["playbook"], e["underlying"])
+           for e in O.entries(book, bull, {}, 100_000, chain_for, ["bull_put_spread"], TODAY + pd.Timedelta(days=1))}
+    assert ("bull_put_spread", "DOCN") in nxt
+
+
+def test_an_undone_timetable_spread_waits_for_the_next_day_too():
+    book = {"open": [], "closed": [], "undone": {"spy_put_spread|SPY": str(TODAY.date())}}
+
+    def chain_for(und, kind, spot, dte=None):
+        k = spot / 100
+        return [_c("P1", spot * 0.97, -0.3, 2.0 * k, 2.05 * k), _c("P2", spot * 0.93, -0.15, 0.7 * k, 0.72 * k)]
+
+    args = (book, {}, {}, 100_000, chain_for, ["spy_put_spread"])
+    assert O.entries(*args, TODAY, {"SPY": 700}) == []
+    assert [e["underlying"] for e in O.entries(*args, TODAY + pd.Timedelta(days=1), {"SPY": 700})] == ["SPY"]
+
+
 def test_leftover_legs_approved_by_the_user_are_sold_and_nothing_else(monkeypatch):
     """2026-10-24, user's go: sell the legs Alpaca holds beyond the book (left by the bugs fixed on 22 Oct)."""
     book = {"open": [{"underlying": "AAPL", "playbook": "bull_put_spread",

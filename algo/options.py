@@ -217,17 +217,30 @@ def exits(book: dict, bull: dict, trend: dict, today: pd.Timestamp, close_cost,
     return out
 
 
+def mark_undone(book: dict, pos: dict, today: pd.Timestamp) -> None:
+    """Remember that this spread's opening was undone today (user's go 2026-12-22: on 16 Dec F undid DOCN's
+    opening four times, -$1,020, each try paying the spread of the leg it sold back). Older days are dropped."""
+    day = str(today.date())
+    kept = {k: d for k, d in book.get("undone", {}).items() if d == day}
+    book["undone"] = kept | {f"{pos['playbook']}|{pos['underlying']}": day}
+
+
 def entries(book: dict, bull: dict, bear: dict, equity: float, chain_for, active=None,
             today: pd.Timestamp | None = None, spots: dict | None = None, source: str = "A") -> list[dict]:
     """New positions: fresh signals, playbook limits, one position per stock and playbook; timetable
-    playbooks (a fixed underlying) open one position every `every_days` days, up to `max_open`."""
+    playbooks (a fixed underlying) open one position every `every_days` days, up to `max_open`. A spread
+    whose opening was undone today waits for the next day (mark_undone)."""
     out = []
+    day = str(today.date()) if today is not None else None
+    undone = {k for k, d in book.get("undone", {}).items() if d == day}
     for name, pb in PLAYBOOKS.items():
         if active is not None and name not in active:
             continue
         held = [p for p in book["open"] if p["playbook"] == name]
         if pb.get("underlying"):
             und, spot = pb["underlying"], (spots or {}).get(pb["underlying"])
+            if f"{name}|{und}" in undone:
+                continue
             mine = held + [p for p in book["closed"] if p["playbook"] == name]
             last = max((pd.Timestamp(p["opened"]).normalize() for p in mine), default=None)
             if (spot and today is not None and len(held) < pb["max_open"]
@@ -242,7 +255,7 @@ def entries(book: dict, bull: dict, bear: dict, equity: float, chain_for, active
         for und, v in sorted(signals.items()):
             if room <= 0:
                 break
-            if und in busy:
+            if und in busy or f"{name}|{und}" in undone:
                 continue
             d = design(name, chain_for(und, pb["type"], v["spot"]), equity)
             if d is None:
@@ -325,6 +338,8 @@ def open_position(pos: dict, today: pd.Timestamp) -> dict | None:
             part = int(float(st.get("filled_qty") or 0))
             if part:  # a leg that filled in part is unwound too
                 done.append(leg | {"qty": part if leg["qty"] > 0 else -part})
+            if done:  # a leg was bought or sold and is undone now: not tried again today (mark_undone)
+                pos["undone"] = True
             for d in done:  # unwind what was opened
                 back = "sell" if d["qty"] > 0 else "buy"
                 q = quotes([d["symbol"]]).get(d["symbol"], {})
@@ -535,6 +550,10 @@ def sync(send: bool = False) -> None:
               f"most it can lose ${pos['max_loss']:,.0f}")
         if trade:
             done = open_position(pos, today)
+            if not done and pos.get("undone"):
+                mark_undone(book, pos, today)
+                save_book(book)
+                print(f"  undone: {pos['playbook']} {pos['underlying']} waits for the next day")
             if done:
                 book["open"].append(done)
                 save_book(book)
