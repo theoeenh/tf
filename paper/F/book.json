@@ -57,7 +57,8 @@
    "max_loss": 2322.0,
    "desc": "sell 125 / buy 120 puts, 2027-01-15, credit 1.13 on width 5",
    "opened": "2026-12-15 17:23",
-   "id": "bull_put_spread-PLD-2026-12-15"
+   "id": "bull_put_spread-PLD-2026-12-15",
+   "partial": 0.0
   },
   {
    "playbook": "spy_put_spread",
