@@ -488,3 +488,4 @@ time,playbook,underlying,symbol,side,qty,filled_qty,avg_price,status,why
 2026-12-22 16:17:20,spy_put_spread,SPY,SPY270122P00679000,buy,1,1,2.59,filled,"open: sell 706 / buy 679 puts, 2027-01-22, credit 2.91 on width 27"
 2026-12-22 16:17:38,spy_put_spread,SPY,SPY270122P00706000,sell,1,1,5.55,filled,"open: sell 706 / buy 679 puts, 2027-01-22, credit 2.91 on width 27"
 2026-12-23 15:54:26,bull_put_spread,PLD,PLD270115P00125000,buy,6,0,,canceled,"close: half the credit earned (buy back $306 vs $720 received)"
+2026-12-23 17:24:05,bull_put_spread,PLD,PLD270115P00125000,buy,6,0,,canceled,"close: half the credit earned (buy back $336 vs $720 received)"
