@@ -27,7 +27,7 @@ ABM,sp600,2018-09-01,,Industrials
 ABMD,sp400,2016-12-01,2018-08-01,Health Care
 ABMD,sp500,2018-06-01,2023-01-01,Health Care
 ABNB,sp500,2023-10-01,,Consumer Discretionary
-ABR,sp600,2023-07-01,,Financials
+ABR,sp600,2023-07-01,2026-12-23,Financials
 ABT,sp500,2015-12-01,,Health Care
 ABTX,sp600,2021-04-01,2022-11-01,Financials
 ACA,sp600,2021-04-01,2026-12-17,Industrials
@@ -213,7 +213,7 @@ AR,sp400,2022-11-01,,Energy
 ARCB,sp600,2018-09-01,,Industrials
 ARCH,sp600,2024-04-01,2025-02-01,Materials
 ARE,sp400,2015-12-01,2017-04-01,Real Estate
-ARE,sp500,2017-04-01,,Real Estate
+ARE,sp500,2017-04-01,2026-12-23,Real Estate
 ARES,sp500,2026-01-01,,Financials
 ARG,sp500,2015-12-01,2016-06-01,Materials
 ARI,sp600,2018-09-01,2026-08-01,Real Estate
@@ -270,6 +270,7 @@ AVNS,sp600,2021-06-01,2026-08-01,Health Care
 AVNT,sp400,2021-01-01,,Materials
 AVP,sp400,2015-12-01,2018-04-01,Consumer Staples
 AVP,sp600,2018-09-01,2021-04-01,Consumer Staples
+AVPT,sp600,2026-12-23,,Information Technology
 AVT,sp400,2015-12-01,,Information Technology
 AVTA,sp600,2023-03-01,2023-12-01,Financials
 AVTR,sp400,2024-08-01,,Health Care
@@ -1375,6 +1376,7 @@ HUBB,sp500,2023-11-01,,Industrials
 HUBG,sp600,2018-09-01,,Industrials
 HUBS,sp400,2026-10-01,,Information Technology
 HUM,sp500,2015-12-01,,Health Care
+HURN,sp600,2026-12-23,,Industrials
 HVT,sp600,2018-09-01,2024-10-01,Consumer Discretionary
 HWC,sp400,2018-12-01,,Financials
 HWKN,sp600,2018-09-01,,Materials
@@ -1427,7 +1429,7 @@ IM,sp400,2015-12-01,2017-01-01,Information Technology
 INCR,sp400,2017-05-01,2018-05-01,Health Care
 INCY,sp500,2017-03-01,,Health Care
 INDB,sp600,2018-09-01,,Financials
-INDV,sp600,2026-01-01,,Health Care
+INDV,sp600,2026-01-01,2026-12-23,Health Care
 INFA,sp400,2015-12-01,2017-01-01,Information Technology
 INFO,sp500,2017-07-01,2022-03-01,Industrials
 INGN,sp600,2018-09-01,2023-07-01,Health Care
@@ -1651,12 +1653,14 @@ LMT,sp500,2015-12-01,,Industrials
 LNC,sp500,2015-12-01,2023-10-01,Financials
 LNC,sp600,2023-10-01,,Financials
 LNCE,sp400,2017-01-01,2018-05-01,Consumer Staples
+LNG,sp500,2026-12-23,,Energy
 LNN,sp600,2018-09-01,,Materials
 LNT,sp400,2015-12-01,2017-01-01,Utilities
 LNT,sp500,2016-08-01,,Utilities
 LNTH,sp600,2018-09-01,2022-11-01,Health Care
 LNTH,sp400,2022-11-01,,Health Care
 LNW,sp400,2022-05-01,2025-12-01,Consumer Discretionary
+LOAR,sp600,2026-12-23,,Industrials
 LOCO,sp600,2018-09-01,2023-07-01,Consumer Discretionary
 LOGM,sp400,2017-03-01,2020-12-01,Information Technology
 LOGM,sp600,2020-12-01,2021-04-01,Information Technology
@@ -1693,7 +1697,7 @@ LW,sp500,2019-01-01,2026-04-01,Consumer Staples
 LW,sp600,2019-10-01,2021-04-01,Consumer Staples
 LW,sp600,2026-04-01,,Consumer Staples
 LXK,sp400,2015-12-01,2017-01-01,Information Technology
-LXP,sp600,2018-09-01,,Real Estate
+LXP,sp600,2018-09-01,2026-12-23,Real Estate
 LXU,sp600,2018-09-01,2021-04-01,Materials
 LYB,sp500,2015-12-01,,Materials
 LYFT,sp600,2026-04-01,,Industrials
@@ -1770,6 +1774,7 @@ MGEE,sp600,2024-04-01,,Utilities
 MGLN,sp600,2018-09-01,2022-02-01,Health Care
 MGM,sp500,2017-08-01,,Consumer Discretionary
 MGPI,sp600,2018-09-01,2026-01-01,Consumer Staples
+MGRC,sp600,2026-12-23,,Industrials
 MGY,sp600,2024-04-01,,Energy
 MHFI,sp500,2015-12-01,2016-06-01,Financials
 MHK,sp500,2015-12-01,2026-01-01,Consumer Discretionary
@@ -1819,7 +1824,7 @@ MOH,sp600,2026-04-01,2026-08-01,Health Care
 MOH,sp400,2026-08-01,,Health Care
 MON,sp500,2015-12-01,2018-07-01,Materials
 MORN,sp400,2023-11-01,,Financials
-MOS,sp500,2015-12-01,,Materials
+MOS,sp500,2015-12-01,2026-12-23,Materials
 MOV,sp600,2018-09-01,2024-10-01,Consumer Discretionary
 MP,sp400,2022-08-01,2024-10-01,Materials
 MP,sp600,2024-10-01,2025-10-01,Materials
@@ -1849,6 +1854,7 @@ MSCI,sp500,2018-05-01,,Financials
 MSEX,sp600,2021-08-01,,Utilities
 MSFT,sp500,2015-12-01,,Information Technology
 MSGK,sp600,2026-11-12,,Communication Services
+MSGR,sp600,2026-12-23,,Communication Services
 MSGS,sp600,2023-09-01,2026-11-12,Communication Services
 MSI,sp500,2015-12-01,,Information Technology
 MSM,sp400,2015-12-01,,Industrials
@@ -2268,7 +2274,7 @@ R,sp400,2017-08-01,,Industrials
 RAI,sp500,2015-12-01,2017-08-01,Consumer Staples
 RAL,sp600,2025-08-01,,Information Technology
 RAMP,sp400,2018-12-01,2022-07-01,Information Technology
-RAMP,sp600,2022-06-01,,Information Technology
+RAMP,sp600,2022-06-01,2026-12-23,Information Technology
 RAVN,sp600,2018-09-01,2022-01-01,Industrials
 RAX,sp400,2015-12-01,2017-01-01,Information Technology
 RBA,sp400,2024-07-01,,Industrials
@@ -2343,7 +2349,8 @@ ROCC,sp600,2022-03-01,2023-07-01,Energy
 ROCK,sp600,2018-09-01,,Industrials
 ROG,sp600,2018-09-01,,Information Technology
 ROIC,sp600,2018-09-01,2025-03-01,Real Estate
-ROIV,sp400,2024-04-01,,Health Care
+ROIV,sp400,2024-04-01,2026-12-23,Health Care
+ROIV,sp500,2026-12-23,,Health Care
 ROK,sp500,2015-12-01,,Industrials
 ROKU,sp400,2026-07-01,2026-11-12,Communication Services
 ROL,sp400,2015-12-01,2021-01-01,Industrials

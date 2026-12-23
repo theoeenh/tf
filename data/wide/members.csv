@@ -12,7 +12,6 @@ ABCB,Financials,sp600
 ABG,Consumer Discretionary,sp600
 ABM,Industrials,sp600
 ABNB,Consumer Discretionary,sp500
-ABR,Financials,sp600
 ABT,Health Care,sp500
 ACAD,Health Care,sp600
 ACGL,Financials,sp500
@@ -114,7 +113,6 @@ APPF,Information Technology,sp400
 APTV,Consumer Discretionary,sp500
 AR,Energy,sp400
 ARCB,Industrials,sp600
-ARE,Real Estate,sp500
 ARES,Financials,sp500
 ARLO,Information Technology,sp600
 ARMK,Consumer Discretionary,sp400
@@ -137,6 +135,7 @@ AVA,Utilities,sp600
 AVAV,Industrials,sp400
 AVGO,Information Technology,sp500
 AVNT,Materials,sp400
+AVPT,Information Technology,sp600
 AVT,Information Technology,sp400
 AVTR,Health Care,sp400
 AVY,Materials,sp500
@@ -669,6 +668,7 @@ HUBB,Industrials,sp500
 HUBG,Industrials,sp600
 HUBS,Information Technology,sp400
 HUM,Health Care,sp500
+HURN,Industrials,sp600
 HWC,Financials,sp400
 HWKN,Materials,sp600
 HWM,Industrials,sp500
@@ -693,7 +693,6 @@ IIPR,Real Estate,sp600
 ILMN,Health Care,sp500
 INCY,Health Care,sp500
 INDB,Financials,sp600
-INDV,Health Care,sp600
 INGR,Consumer Staples,sp400
 INSP,Health Care,sp600
 INSW,Energy,sp600
@@ -803,9 +802,11 @@ LLY,Health Care,sp500
 LMAT,Health Care,sp600
 LMT,Industrials,sp500
 LNC,Financials,sp600
+LNG,Energy,sp500
 LNN,Materials,sp600
 LNT,Utilities,sp500
 LNTH,Health Care,sp400
+LOAR,Industrials,sp600
 LOPE,Consumer Discretionary,sp400
 LOW,Consumer Discretionary,sp500
 LPG,Energy,sp600
@@ -823,7 +824,6 @@ LUMN,Communication Services,sp600
 LUV,Industrials,sp500
 LVS,Consumer Discretionary,sp500
 LW,Consumer Staples,sp600
-LXP,Real Estate,sp600
 LYB,Materials,sp500
 LYFT,Industrials,sp600
 LYV,Communication Services,sp500
@@ -861,6 +861,7 @@ META,Communication Services,sp500
 MFP,Industrials,sp600
 MGEE,Utilities,sp600
 MGM,Consumer Discretionary,sp500
+MGRC,Industrials,sp600
 MGY,Energy,sp600
 MHK,Consumer Discretionary,sp600
 MHO,Consumer Discretionary,sp600
@@ -881,7 +882,6 @@ MO,Consumer Staples,sp500
 MOG-A,Industrials,sp400
 MOH,Health Care,sp400
 MORN,Financials,sp400
-MOS,Materials,sp500
 MP,Materials,sp400
 MPC,Energy,sp500
 MPT,Real Estate,sp600
@@ -899,6 +899,7 @@ MSCI,Financials,sp500
 MSEX,Utilities,sp600
 MSFT,Information Technology,sp500
 MSGK,Communication Services,sp600
+MSGR,Communication Services,sp600
 MSI,Information Technology,sp500
 MSM,Industrials,sp400
 MTB,Financials,sp500
@@ -1117,7 +1118,6 @@ QNST,Communication Services,sp600
 QTWO,Information Technology,sp600
 R,Industrials,sp400
 RAL,Information Technology,sp600
-RAMP,Information Technology,sp600
 RBA,Industrials,sp400
 RBC,Industrials,sp400
 RCL,Consumer Discretionary,sp500
@@ -1154,7 +1154,7 @@ RNST,Financials,sp600
 ROAD,Industrials,sp600
 ROCK,Industrials,sp600
 ROG,Information Technology,sp600
-ROIV,Health Care,sp400
+ROIV,Health Care,sp500
 ROK,Industrials,sp500
 ROL,Industrials,sp500
 ROP,Information Technology,sp500
