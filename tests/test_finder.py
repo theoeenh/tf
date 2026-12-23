@@ -1847,6 +1847,39 @@ def test_loser_market_wave_buys_the_month_losers_on_the_first_day_of_an_insider_
     assert "loser_market_wave" in ff.WIDE_FAMILIES
 
 
+def test_insider_low_short_wave_keeps_account_a_signals_during_a_market_wide_insider_wave(monkeypatch):
+    """2026-12-23: account A's rule (insider_low_short, buyers=1, 90 days) only while insiders market-wide buy
+    more than usual (insider_market_wave's count, the past only). Later filings change nothing before."""
+    from algo import finder_families as ff
+
+    days = pd.bdate_range("2024-01-01", periods=300)
+    names = [f"S{i}" for i in range(10)] + ["T"]
+    prices = {a: pd.DataFrame({"Close": pd.Series(50.0, index=days)}) for a in names}
+    bought = {a: set() for a in names}
+    for k in range(0, 300, 10):
+        bought[f"S{(k // 10) % 10}"].add(days[k])
+    for i in range(8):
+        bought[f"S{i}"].add(days[240 + i])
+    seen = {}
+    monkeypatch.setattr(ff, "insider_cluster", lambda p, buyers, days: {
+        a: pd.Series(p[a].index.isin(sorted(bought[a])).astype(int), p[a].index) for a in p})
+
+    def low_short(p, buyers, days, max_rank):
+        seen["args"] = (buyers, days, max_rank)
+        return {a: pd.Series(p[a].index.isin([days_[150], days_[250]]).astype(int), p[a].index)
+                for a in p if a == "T"}
+
+    days_ = days
+    monkeypatch.setattr(ff, "insider_low_short", low_short)
+    out = ff.insider_low_short_wave(prices, max_rank=0.3, window=20, top=0.2)
+    assert seen["args"] == (1, 90, 0.3)
+    assert out["T"].loc[days[250]] == 1 and out["T"].loc[days[150]] == 0 and out["T"].sum() == 1
+    part = ff.insider_low_short_wave({a: df.loc[:days[250]] for a, df in prices.items()}, max_rank=0.3,
+                                     window=20, top=0.2)
+    assert (out["T"].loc[:days[250]] == part["T"]).all()
+    assert "insider_low_short_wave" in ff.WIDE_FAMILIES
+
+
 def test_sector_washout_leaders_keeps_the_stocks_that_fell_least(monkeypatch):
     from algo import finder_families as ff, wide
 
