@@ -1,0 +1,182 @@
+[
+ {
+  "asset": "BTC",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Up 7.2% in a week (about 10% on Tuesday) but still below its 200-day average; headlines tie the jump to new cryptography research, while bitcoin ETFs head for their first year of outflows. A news spike against a downtrend; no edge. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "ETH",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Up 7.6% in a week, below its 200-day average; it rose with bitcoin's jump. No asset-specific news. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "SOL",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Up 7.9% in a week, below its 200-day average; it rose with the crypto market. Its news data stops on 9 Dec. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "NVDA",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Prices in the brief stop on 21 Dec, before Tuesday's chip slide on export controls; headlines are opinion pieces. No edge. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "TSLA",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Up 8.0% in a week, above its 200-day average; headlines are analyst targets and delivery questions. Opinion only. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "GOLD",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Down 1.2% in a week, below its 200-day average; headlines are retirement explainers. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "SILVER",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Flat, below its 200-day average; no news. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "AAPL",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Up 2.8% in a week, above its 200-day average; headlines are bullish outlooks and price targets. Opinion only. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "MSFT",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Up 7.1% in a week; a headline says Copilot seat growth slowed to about 15%, against IBM's view that AI prices will rise. Mixed. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "AMZN",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Up 6.5% in a week, above its 200-day average; Citi names it among 2027 internet picks. Opinion only. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "META",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Up 21% in a month, above its 200-day average; analyst lists and AI cost commentary. No edge. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "GOOGL",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Up 8.8% in a week with an RSI-2 sell signal; Citi picks it for 2027. Strong run, contrary signal; mixed. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "AMD",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Up 24% in a week to 21 Dec; a study says AI chip stocks shed up to half their value since October and the chip sector fell Tuesday. Already in prices after the brief's date. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "AVGO",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Up 15% in a week with a Donchian buy; Erste upgrades it. Signal and opinion agree, but the chip sector's slide on export controls is a fresh headwind. Mixed. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "NFLX",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Up 6.2% in a week; a squeeze-breakout buy and an RSI-2 sell contradict each other. Opinion headlines. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "JPM",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Up 4.0% in a week with an RSI-2 sell signal; headlines are conference news and stock picks by its analysts. No edge. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "XOM",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Up 3.1% in a week with an RSI-2 sell signal; Papua LNG approval is long-term news. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "COIN",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Below its 200-day average and down 58% this year; the crypto jump on Tuesday may help, but headlines give no company news. No edge. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "QQQ",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "US inflation data (23 Dec)"
+  ],
+  "reasoning": "No view. Up 7.5% in a week to 21 Dec with an RSI-2 sell signal; futures rise before the bell on new inflation data. The release is in the opening price. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "IWM",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Up 3.0% in a week with an RSI-2 sell signal; outlook pieces only. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "TLT",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "US inflation data (23 Dec)"
+  ],
+  "reasoning": "No view. Down 2.5% in a week, below its 200-day average; inflation data out this morning can move bonds either way. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "USO",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Up 6.5% in a week, above its 200-day average; no fresh oil headlines since 21 Dec. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ }
+]
