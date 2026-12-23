@@ -1,51 +1,50 @@
 [
  {
+  "asset": "CIEN",
+  "ticker": "CIEN",
+  "strategy": "insider_underwater",
+  "qty": 5.382718691432097,
+  "stop": 212.1297098289948,
+  "target": null,
+  "mark": 274.38,
+  "entry": 269.28457499999996,
+  "r": 0.07798559530498561,
+  "bar": "2026-12-23"
+ },
+ {
   "asset": "ENPH",
   "ticker": "ENPH",
   "strategy": "insider_underwater",
   "qty": 57.984005302610754,
-  "stop": 18.87300422460317,
+  "stop": 18.952075351417232,
   "target": null,
-  "mark": 21.49,
+  "mark": 21.46,
   "entry": 21.49219,
-  "r": -0.00035977236456572387,
-  "bar": "2026-12-22"
+  "r": -0.005288160920254871,
+  "bar": "2026-12-23"
  },
  {
   "asset": "LBRT",
   "ticker": "LBRT",
   "strategy": "insider_underwater",
   "qty": 121.31551902574022,
-  "stop": 10.169898397285888,
+  "stop": 10.590262797479753,
   "target": null,
-  "mark": 12.53,
+  "mark": 13.19,
   "entry": 10.846245000000001,
-  "r": 0.5832709315577226,
-  "bar": "2026-12-22"
+  "r": 0.8119020654388973,
+  "bar": "2026-12-23"
  },
  {
   "asset": "TPL",
   "ticker": "TPL",
   "strategy": "insider_underwater",
   "qty": 7.567890923000204,
-  "stop": 243.2593237742007,
+  "stop": 244.13722921890064,
   "target": null,
-  "mark": 276.49,
+  "mark": 275.78,
   "entry": 252.75631499999997,
-  "r": 0.5090443074134907,
-  "bar": "2026-12-22"
- },
- {
-  "asset": "CIEN",
-  "ticker": "CIEN",
-  "strategy": "insider_underwater",
-  "qty": 5.382718691432097,
-  "stop": 206.62197212353283,
-  "target": null,
-  "mark": 271.96,
-  "entry": 271.96,
-  "r": 0.0,
-  "pending": true,
-  "bar": "2026-12-22"
+  "r": 0.49381610082595084,
+  "bar": "2026-12-23"
  }
 ]
