@@ -1,0 +1,180 @@
+[
+ {
+  "asset": "BTC",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Up 2.8% in a week, down 20% in a month, below its 200-day average; headlines are explainers and the rally lifting crypto stocks. No edge. Thursday is a half session and Friday is a holiday, so the next days are thin trading. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "ETH",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Flat in a week, below its 200-day average; opinion headlines only. Thursday is a half session and Friday is a holiday, so the next days are thin trading. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "SOL",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Up 2.5% in a week, below its 200-day average; year-in-review headlines. Its news data stops on 9 Dec. Thursday is a half session and Friday is a holiday, so the next days are thin trading. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "NVDA",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Up 14% in a week but down 15% in a month, below its 200-day average; headlines on governance criticism and retail dip-buying. No edge. Thursday is a half session and Friday is a holiday, so the next days are thin trading. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "TSLA",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "Q4 deliveries report (early January, outside the brief's window)"
+  ],
+  "reasoning": "No view. Up 8.4% in a week, above its 200-day average; analysts are split on deliveries. No edge. Thursday is a half session and Friday is a holiday, so the next days are thin trading. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "GOLD",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Down 1.1% in a week, below its 200-day average; retirement stories only. Thursday is a half session and Friday is a holiday, so the next days are thin trading. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "SILVER",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Down 1.0% in a week, below its 200-day average; old explainer headlines. Thursday is a half session and Friday is a holiday, so the next days are thin trading. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "AAPL",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Up 4.9% in a week, above its 200-day average; opinion pieces on memory prices. No edge. Thursday is a half session and Friday is a holiday, so the next days are thin trading. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "MSFT",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Up 9.0% in a week, above its 200-day average; headlines about OpenAI products and investor holdings. No edge. Thursday is a half session and Friday is a holiday, so the next days are thin trading. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "AMZN",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Up 9.2% in a week, above its 200-day average; a shareholder lawsuit over past stock sales is small for its size. Thursday is a half session and Friday is a holiday, so the next days are thin trading. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "META",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Up 22% in a month, above its 200-day average; a Dutch court halted its smart-glasses sales, which analysts call of little impact. Thursday is a half session and Friday is a holiday, so the next days are thin trading. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "GOOGL",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Up 8.8% in a week, below its 200-day average; year-in-review headlines. No edge. Thursday is a half session and Friday is a holiday, so the next days are thin trading. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "AMD",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Up 7.3% in a week, above its 200-day average; headlines flag supply and tariff risks to its data-center business. Opinion, mixed. Thursday is a half session and Friday is a holiday, so the next days are thin trading. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "AVGO",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Up 28% in a month, above its 200-day average; bullish opinion pieces. The run is in the price. Thursday is a half session and Friday is a holiday, so the next days are thin trading. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "NFLX",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Up 8.6% in a week; a squeeze-breakout buy and an RSI-2 sell contradict each other. Opinion headlines. Thursday is a half session and Friday is a holiday, so the next days are thin trading. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "JPM",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Up 5.8% in a week with an RSI-2 sell signal; headlines are not about the bank's business. Thursday is a half session and Friday is a holiday, so the next days are thin trading. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "XOM",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Up 8.4% in a week and back above its 200-day average; energy stocks are lower before the bell. No edge. Thursday is a half session and Friday is a holiday, so the next days are thin trading. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "COIN",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Up 13.5% in a week with an RSI-2 sell signal; the bitcoin rally lifted it. Signal and news point opposite ways. Thursday is a half session and Friday is a holiday, so the next days are thin trading. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "QQQ",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Up 6.2% in a week, below its 200-day average; futures edge higher before the bell in a holiday-shortened week. Thursday is a half session and Friday is a holiday, so the next days are thin trading. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "IWM",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Up 3.2% in a week, below its 200-day average; opinion headlines only. Thursday is a half session and Friday is a holiday, so the next days are thin trading. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "TLT",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Down 1.7% in a week, below its 200-day average; the President criticized the Fed's rate hikes, which is public and not a policy change. Thursday is a half session and Friday is a holiday, so the next days are thin trading. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "USO",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [],
+  "reasoning": "No view. Up 3.9% in a week, above its 200-day average; energy stocks mostly lower before the bell. No edge. Thursday is a half session and Friday is a holiday, so the next days are thin trading. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ }
+]
