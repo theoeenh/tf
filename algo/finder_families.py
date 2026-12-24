@@ -1495,6 +1495,21 @@ def insider_low_short_wave(prices: dict, max_rank: float = 0.3, window: int = 20
     return _keep_when(sig, _insider_wave_on(buys, _panel(prices).index, window, top))
 
 
+def insider_laggard_wave(prices: dict, lag: float = 0.2, window: int = 20, top: float = 0.3) -> dict:
+    """The best stock-picking insider idea timed by the market-wide insider wave: insider_sector_laggard (an
+    insider buys a stock whose 60-session return trails its sector's median by at least `lag`; 13/14, ICIR
+    +0.70) only while insiders market-wide buy more than usual (the companies with an open-market purchase
+    in the `window` sessions before the day rank in the top `top` share of the last 500 sessions). The wave
+    lifted C's rule to +0.95, A's from +0.29 to +0.48 and the sector washouts to +1.33; the laggard idea
+    already buys weakness, as the best ideas do. Filings and closes up to the signal day. Written down
+    before scoring (2026-12-24), a few versions."""
+    sig = insider_sector_laggard(prices, buyers=1, lag=lag)
+    buys = insider_cluster(prices, buyers=1, days=90)
+    if not sig or not buys:
+        return {a: s * 0 for a, s in sig.items()}
+    return _keep_when(sig, _insider_wave_on(buys, _panel(prices).index, window, top))
+
+
 def insider_calm_underwater(prices: dict, buyers: int = 1, discount: float = 0.10, max_vol: float = 0.5) -> dict:
     """insider_underwater (the stock closes `discount` under the price insiders paid in the last 90 days;
     13/14, third-best deflated Sharpe) for calm stocks only (60-session volatility in the lowest `max_vol`
@@ -2464,4 +2479,7 @@ WIDE_FAMILIES = {
     "insider_low_short_wave": (insider_low_short_wave, {"max_rank": [0.3], "window": [20], "top": [0.3, 0.5]},
                                {"rules": ["hold 40 days", "trailing 3 ATR, out in 60 days"],
                                 "segments": ["sp1500"], "trend": False}),
+    "insider_laggard_wave": (insider_laggard_wave, {"lag": [0.2], "window": [20], "top": [0.3, 0.5]},
+                             {"rules": ["hold 40 days", "trailing 3 ATR, out in 60 days"],
+                              "segments": ["sp1500"], "trend": False}),
 }

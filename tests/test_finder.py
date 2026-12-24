@@ -1880,6 +1880,37 @@ def test_insider_low_short_wave_keeps_account_a_signals_during_a_market_wide_ins
     assert "insider_low_short_wave" in ff.WIDE_FAMILIES
 
 
+def test_insider_laggard_wave_keeps_the_laggard_signals_of_a_market_wide_insider_wave(monkeypatch):
+    """2026-12-24: insider_sector_laggard's signal (an insider buys a stock trailing its sector by `lag`) only
+    while insiders market-wide buy more than usual (insider_market_wave's count, the past only). Later
+    filings change nothing before."""
+    from algo import finder_families as ff
+
+    days = pd.bdate_range("2024-01-01", periods=300)
+    names = [f"S{i}" for i in range(10)] + ["T"]
+    prices = {a: pd.DataFrame({"Close": pd.Series(50.0, index=days)}) for a in names}
+    bought = {a: set() for a in names}
+    for k in range(0, 300, 10):
+        bought[f"S{(k // 10) % 10}"].add(days[k])
+    for i in range(8):
+        bought[f"S{i}"].add(days[240 + i])
+    seen = {}
+    monkeypatch.setattr(ff, "insider_cluster", lambda p, buyers, days: {
+        a: pd.Series(p[a].index.isin(sorted(bought[a])).astype(int), p[a].index) for a in p})
+
+    def laggard(p, buyers, lag):
+        seen["args"] = (buyers, lag)
+        return {a: pd.Series(p[a].index.isin([days[150], days[250]]).astype(int), p[a].index) for a in p if a == "T"}
+
+    monkeypatch.setattr(ff, "insider_sector_laggard", laggard)
+    out = ff.insider_laggard_wave(prices, lag=0.2, window=20, top=0.2)
+    assert seen["args"] == (1, 0.2)
+    assert out["T"].loc[days[250]] == 1 and out["T"].loc[days[150]] == 0 and out["T"].sum() == 1
+    part = ff.insider_laggard_wave({a: df.loc[:days[250]] for a, df in prices.items()}, lag=0.2, window=20, top=0.2)
+    assert (out["T"].loc[:days[250]] == part["T"]).all()
+    assert "insider_laggard_wave" in ff.WIDE_FAMILIES
+
+
 def test_sector_washout_leaders_keeps_the_stocks_that_fell_least(monkeypatch):
     from algo import finder_families as ff, wide
 
