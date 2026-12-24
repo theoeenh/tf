@@ -262,5 +262,18 @@
   "entry": 65.37267,
   "r": 1.2399264145700721,
   "bar": "2026-12-23"
+ },
+ {
+  "asset": "ADI",
+  "ticker": "ADI",
+  "strategy": "insider_low_short",
+  "qty": 7.183784560455331,
+  "stop": 310.5459632977188,
+  "target": null,
+  "mark": 362.62,
+  "entry": 362.62,
+  "r": 0.0,
+  "pending": true,
+  "bar": "2026-12-23"
  }
 ]
