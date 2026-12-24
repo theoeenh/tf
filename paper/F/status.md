@@ -1,6 +1,6 @@
 # F – Options
 
-Updated 2026-12-24 12:56 UTC. **Equity $83,244** (-16.76% since start). From 20 Oct: one SPY put spread a week (selling insurance on the S&P 500), plus calls and put spreads on account D's insider signals. Bearish playbooks paused (no tested bearish signal); positions opened before keep their own exit rules.
+Updated 2026-12-24 13:23 UTC. **Equity $83,245** (-16.75% since start). From 20 Oct: one SPY put spread a week (selling insurance on the S&P 500), plus calls and put spreads on account D's insider signals. Bearish playbooks paused (no tested bearish signal); positions opened before keep their own exit rules.
 
 Active playbooks: spy_put_spread, long_call, bull_put_spread; stock signals from account D.
 
@@ -10,7 +10,7 @@ Active playbooks: spy_put_spread, long_call, bull_put_spread; stock signals from
 | long_put | 0 | 6 | $-1,046 | $+0 | 2 / 6 |
 | bull_put_spread | 3 | 18 | $-8,989 | $-882 | 5 / 18 |
 | bear_call_spread | 0 | 6 | $-317 | $+0 | 4 / 6 |
-| spy_put_spread | 2 | 8 | $-896 | $+466 | 3 / 8 |
+| spy_put_spread | 2 | 8 | $-896 | $+456 | 3 / 8 |
 
 ## Open positions
 
@@ -25,7 +25,7 @@ Active playbooks: spy_put_spread, long_call, bull_put_spread; stock signals from
 
 ## Alpaca vs book
 
-Alpaca values the positions at $2,721; at the quotes' mid they are worth $4,848 (difference $-2,126).
+Alpaca values the positions at $2,722; at the quotes' mid they are worth $4,838 (difference $-2,116).
 
 | leg | Alpaca qty | Alpaca value | value at mid | check |
 |---|---|---|---|---|
@@ -40,4 +40,4 @@ Alpaca values the positions at $2,721; at the quotes' mid they are worth $4,848 
 | SPY270115P00635000 | 1 | $34 | $42 | ok |
 | SPY270115P00662000 | -1 | $-67 | $-64 | ok |
 | SPY270122P00679000 | 1 | $129 | $138 | ok |
-| SPY270122P00706000 | -1 | $-310 | $-297 | ok |
+| SPY270122P00706000 | -1 | $-309 | $-307 | ok |
