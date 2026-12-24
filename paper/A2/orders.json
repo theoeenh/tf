@@ -264,10 +264,23 @@
   "bar": "2026-12-23"
  },
  {
+  "asset": "ADI",
+  "ticker": "ADI",
+  "strategy": "insider_low_short",
+  "qty": 6.879341970406303,
+  "stop": 310.5459632977174,
+  "target": null,
+  "mark": 362.62,
+  "entry": 362.62,
+  "r": 0.0,
+  "pending": true,
+  "bar": "2026-12-23"
+ },
+ {
   "asset": "SPY",
   "ticker": "SPY",
   "strategy": "idle_cash_spy",
-  "qty": 36.57072894053103,
+  "qty": 33.174145168801914,
   "stop": null,
   "target": null,
   "mark": 734.44,
