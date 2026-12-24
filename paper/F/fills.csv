@@ -497,3 +497,4 @@ time,playbook,underlying,symbol,side,qty,filled_qty,avg_price,status,why
 2026-12-23 19:34:14,bull_put_spread,PLD,PLD270115P00120000,sell,6,0,,canceled,"close: half the credit earned (buy back $306 vs $720 received)"
 2026-12-23 19:55:01,bull_put_spread,PLD,PLD270115P00120000,sell,6,0,,canceled,"close: half the credit earned (buy back $306 vs $720 received)"
 2026-12-23 20:24:39,bull_put_spread,PLD,PLD270115P00120000,sell,6,0,,canceled,"close: half the credit earned (buy back $306 vs $720 received)"
+2026-12-24 14:54:48,bull_put_spread,PLD,PLD270115P00120000,sell,6,0,,canceled,"close: half the credit earned (buy back $354 vs $720 received)"
