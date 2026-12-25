@@ -693,6 +693,7 @@ IIPR,Real Estate,sp600
 ILMN,Health Care,sp500
 INCY,Health Care,sp500
 INDB,Financials,sp600
+INGM,Information Technology,sp600
 INGR,Consumer Staples,sp400
 INSP,Health Care,sp600
 INSW,Energy,sp600
@@ -818,7 +819,7 @@ LRN,Consumer Discretionary,sp600
 LSCC,Information Technology,sp400
 LSTR,Industrials,sp400
 LTC,Real Estate,sp600
-LTH,Consumer Discretionary,sp600
+LTH,Consumer Discretionary,sp400
 LULU,Consumer Discretionary,sp500
 LUMN,Communication Services,sp600
 LUV,Industrials,sp500
@@ -1032,7 +1033,6 @@ PBH,Health Care,sp600
 PBI,Industrials,sp600
 PCAR,Industrials,sp500
 PCG,Utilities,sp500
-PCRX,Health Care,sp600
 PCTY,Industrials,sp400
 PDFS,Information Technology,sp600
 PEB,Real Estate,sp600
@@ -1295,7 +1295,7 @@ TFC,Financials,sp500
 TFIN,Financials,sp600
 TFX,Health Care,sp600
 TGT,Consumer Staples,sp500
-TGTX,Health Care,sp600
+TGTX,Health Care,sp400
 THC,Health Care,sp400
 THG,Financials,sp400
 THO,Consumer Discretionary,sp400
@@ -1448,7 +1448,6 @@ WFRD,Energy,sp400
 WGO,Consumer Discretionary,sp600
 WH,Consumer Discretionary,sp400
 WHD,Energy,sp600
-WHR,Consumer Discretionary,sp400
 WINA,Consumer Discretionary,sp600
 WING,Consumer Discretionary,sp400
 WK,Information Technology,sp600

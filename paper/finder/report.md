@@ -1,6 +1,6 @@
-# Strategy finder – 2026-12-24
+# Strategy finder – 2026-12-25
 
-**10885 strategies tried so far** (every attempt counts in the luck check, below). Hourly (live universe): search 2023-01-11 → 2024-12-31, validation 2025-01-01 → 2025-06-30. S&P 500 daily: search 2017-01-01 → 2022-12-31, validation 2023-01-01 → 2025-06-30. Both: vault from 2025-07-01 (sealed). 14 gates; only a candidate passing all of them may take the vault test, and each idea gets one (all the versions of a family, and any strategy whose weekly returns correlate 0.5 or more with a tested one).
+**10973 strategies tried so far** (every attempt counts in the luck check, below). Hourly (live universe): search 2023-01-11 → 2024-12-31, validation 2025-01-01 → 2025-06-30. S&P 500 daily: search 2017-01-01 → 2022-12-31, validation 2023-01-01 → 2025-06-30. Both: vault from 2025-07-01 (sealed). 14 gates; only a candidate passing all of them may take the vault test, and each idea gets one (all the versions of a family, and any strategy whose weekly returns correlate 0.5 or more with a tested one).
 
 | gates | strategy | IC search | ICIR | IC valid. | avg R s / random | avg R v / random | return v | DSR | months + | regimes + | breadth | first failed gate |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -20,6 +20,7 @@
 | 13/14 | `8020c98215` sector_washout_calmest(drop=0.14, bounce=4, k=3) · stop_atr=3.0, rr=None, trail_atr=3.0, max_bars=60 · no trend filter · S&P 1500, daily | +2.164 | +0.77 | +0.444 | +0.06 / +0.04 | +0.56 / +0.09 | +11.2% | 0.00 | 76% | 3/3 | 82% | search: deflated Sharpe >= 0.90 |
 | 13/14 | `b91afba2a3` insider_market_wave(window=20, top=0.28) · stop_atr=3.0, rr=None, trail_atr=3.0, max_bars=60 · no trend filter · sector Energy, daily | +2.616 | +0.75 | +0.899 | +0.23 / +0.02 | +0.05 / -0.07 | +1.0% | 0.01 | 70% | 3/3 | 68% | search: deflated Sharpe >= 0.90 |
 | 13/14 | `e49ed137a3` sector_washout_insider(drop=0.14, bounce=4, window=29) · stop_atr=3.0, rr=None, trail_atr=3.0, max_bars=60 · no trend filter · S&P 1500, daily | +2.095 | +0.73 | +0.844 | +0.17 / +0.07 | +0.58 / +0.06 | +41.3% | 0.00 | 86% | 3/3 | 91% | search: deflated Sharpe >= 0.90 |
+| 13/14 | `bfb8a84efd` insider_laggard_wave(lag=0.2, window=14, top=0.29) · stop_atr=3.0, rr=None, trail_atr=3.0, max_bars=60 · no trend filter · S&P 1500, daily | +1.031 | +0.72 | +0.369 | +0.04 / +0.01 | +0.01 / -0.12 | +0.4% | 0.00 | 67% | 3/3 | 91% | search: deflated Sharpe >= 0.90 |
 | 13/14 | `7a59c3d93d` insider_market_wave(window=20, top=0.2) · stop_atr=3.0, rr=None, trail_atr=3.0, max_bars=60 · no trend filter · sector Energy, daily | +2.178 | +0.72 | +1.035 | +0.24 / +0.14 | +0.12 / -0.11 | +2.1% | 0.00 | 68% | 3/3 | 68% | search: deflated Sharpe >= 0.90 |
 | 13/14 | `8aeb6f7ce0` sector_washout_insider(drop=0.14, bounce=4, window=42) · stop_atr=3.0, rr=None, trail_atr=3.0, max_bars=60 · no trend filter · S&P 1500, daily | +1.996 | +0.72 | +1.065 | +0.15 / +0.05 | +0.59 / -0.01 | +49.0% | 0.00 | 82% | 3/3 | 91% | search: deflated Sharpe >= 0.90 |
 | 13/14 | `4d624f95b5` sector_washout_market_wave(drop=0.14, bounce=6, window=14, top=0.35) · stop_atr=3.0, rr=None, trail_atr=3.0, max_bars=60 · no trend filter · S&P 1500, daily | +1.401 | +0.71 | +0.151 | +0.25 / +0.09 | +1.18 / +0.08 | +46.3% | 0.00 | 84% | 3/3 | 82% | search: deflated Sharpe >= 0.90 |
@@ -28,20 +29,19 @@
 | 13/14 | `c95c7fa3a6` sector_washout_calm(drop=0.15, bounce=4, max_vol=0.3) · stop_atr=3.0, rr=None, max_bars=40 · no trend filter · S&P 1500, daily | +2.289 | +0.71 | +0.345 | +0.42 / +0.15 | +0.52 / +0.19 | +23.5% | 0.01 | 67% | 3/3 | 82% | search: deflated Sharpe >= 0.90 |
 | 13/14 | `fd8a0ed44d` insider_sector_laggard(buyers=1, lag=0.2) · stop_atr=3.0, rr=None, trail_atr=3.0, max_bars=60 · no trend filter · S&P 1500, daily | +1.271 | +0.70 | +1.308 | +0.35 / +0.02 | +0.14 / -0.14 | +21.2% | 0.00 | 75% | 3/3 | 91% | search: deflated Sharpe >= 0.90 |
 | 13/14 | `5c420bcc9a` sector_washout_insider(drop=0.14, bounce=4, window=59) · stop_atr=3.0, rr=None, trail_atr=3.0, max_bars=60 · no trend filter · S&P 1500, daily | +1.871 | +0.70 | +1.111 | +0.15 / +0.07 | +0.62 / +0.04 | +50.9% | 0.00 | 82% | 3/3 | 100% | search: deflated Sharpe >= 0.90 |
-| 13/14 | `dfc1118356` insider_deep_value(buyers=1, below=0.35) · stop_atr=3.0, rr=None, trail_atr=3.0, max_bars=60 · no trend filter · sector Industrials, daily | +1.908 | +0.70 | +1.774 | +0.10 / +0.09 | +0.18 / +0.03 | +4.4% | 0.00 | 71% | 3/3 | 82% | search: deflated Sharpe >= 0.90 |
 
 ## The luck check (deflated Sharpe)
 
-- **10885 tries so far; 8033 of them could pass at all** (the 100 signals of the first check). Replaying history with no skill in any of those, the luckiest one reaches a t-statistic of **3.39** on average: that is the bar.
-- In round numbers, the bar that **1604 independent tries** would set.
+- **10973 tries so far; 8121 of them could pass at all** (the 100 signals of the first check). Replaying history with no skill in any of those, the luckiest one reaches a t-statistic of **3.39** on average: that is the bar.
+- In round numbers, the bar that **1607 independent tries** would set.
 - A strategy is judged on the part of its weekly returns that the stocks it may trade do not explain (being invested in a rising market is not skill).
 - **0 strategies clear the bar** (deflated Sharpe >= 0.90).
 - Highest t-statistic: 3.12, `1320c0ce23` insider_consensus(votes=3, window=10) · stop_atr=4.0, rr=None, max_bars=40 · no trend filter · sector Utilities, daily (deflated Sharpe 0.38).
-- Stocks each try was tested on: members of the day: 10272, fixed list: 601, not scored again: 12.
+- Stocks each try was tested on: members of the day: 10360, fixed list: 601, not scored again: 12.
 
 ## Campaigns: each idea refined round by round (max 5 rounds)
 
-1609 ideas tried; **488 still improving** (search ICIR >= 0.2), 1021 dropped below the bar, 100 finished their 5 rounds.
+1613 ideas tried; **492 still improving** (search ICIR >= 0.2), 1021 dropped below the bar, 100 finished their 5 rounds.
 
 | idea → best version so far | rounds | tried | gates by round | ICIR | status |
 |---|---|---|---|---|---|
@@ -52,6 +52,7 @@
 | `517d8d5c8d` insider_after_washout(drop=0.2, bounce=1, after=20) · stop_atr=4.0, rr=None, max_bars=40 · no trend filter · sector Energy, daily | 5 | 43 | 13 → 13 → 13 → 13 → 13 → 13 | +1.14 | finished: 5 rounds |
 | `ed381493f7` loser_market_wave(lookback=28, bottom=0.1, window=20, top=0.3) · stop_atr=3.0, rr=None, trail_atr=3.0, max_bars=60 · no trend filter · sector Health Care, daily | 3 | 41 | 10 → 12 → 12 → 12 | +1.14 | improving |
 | `a91b3dc7f1` sector_washout_calmest(drop=0.14, bounce=10, k=10) · stop_atr=3.0, rr=None, trail_atr=3.0, max_bars=20 · no trend filter · sector Energy, daily | 5 | 26 | 13 → 13 → 13 → 13 → 13 → 13 | +1.06 | finished: 5 rounds |
+| `8d8d364333` insider_laggard_wave(lag=0.1, window=14, top=0.21) · stop_atr=3.0, rr=None, trail_atr=3.0, max_bars=60 · no trend filter · S&P 1500, daily | 4 | 38 | 12 → 13 → 13 → 13 → 13 | +1.06 | improving |
 | `2cd3886f92` insider_market_wave(window=20, top=0.2) · stop_atr=4.0, rr=None, max_bars=40 · no trend filter · sector Energy, daily | 2 | 16 | 10 → 12 → 12 | +0.99 | improving |
 | `cca9727f05` loser_market_wave(lookback=28, bottom=0.1, window=20, top=0.3) · stop_atr=4.0, rr=None, max_bars=40 · no trend filter · sector Health Care, daily | 3 | 37 | 9 → 12 → 12 → 12 | +0.99 | improving |
 | `1b156d18c4` insider_wave_underwater(discount=0.17, window=28, top=0.21) · stop_atr=3.0, rr=None, trail_atr=3.0, max_bars=60 · no trend filter · S&P 1500, daily | 4 | 24 | 13 → 13 → 13 → 13 → 13 | +0.95 | improving |
@@ -59,7 +60,6 @@
 | `1f47af43e3` insider_after_washout(drop=0.2, bounce=4, after=60) · stop_atr=4.0, rr=None, max_bars=40 · no trend filter · S&P 1500, daily | 2 | 21 | 10 → 12 → 12 | +0.85 | improving |
 | `9724ab3ad8` insider_market_stress(buyers=3, drop=0.08) · stop_atr=3.0, rr=None, trail_atr=3.0, max_bars=60 · no trend filter · S&P 1500, daily | 4 | 31 | 9 → 9 → 9 → 10 → 10 | +0.84 | improving |
 | `cd40ac4978` sector_washout(drop=0.15, bounce=14) · stop_atr=3.0, rr=None, max_bars=20 · no trend filter · S&P 1500, daily | 2 | 8 | 12 → 13 → 13 | +0.83 | improving |
-| `025e36d596` insider_market_wave(window=28, top=0.2) · stop_atr=3.0, rr=None, trail_atr=3.0, max_bars=60 · no trend filter · sector Energy, daily | 3 | 19 | 10 → 13 → 13 → 13 | +0.79 | improving |
 
 ## Best of each family
 
@@ -70,6 +70,7 @@
 | insider_market_wave | 63 | 13/14 | +0.79 | `025e36d596` insider_market_wave(window=28, top=0.2) · stop_atr=3.0, rr=None, trail_atr=3.0, max_bars=60 · no trend filter · sector Energy, daily |
 | sector_washout_calmest | 264 | 13/14 | +0.77 | `8020c98215` sector_washout_calmest(drop=0.14, bounce=4, k=3) · stop_atr=3.0, rr=None, trail_atr=3.0, max_bars=60 · no trend filter · S&P 1500, daily |
 | sector_washout_insider | 60 | 13/14 | +0.73 | `e49ed137a3` sector_washout_insider(drop=0.14, bounce=4, window=29) · stop_atr=3.0, rr=None, trail_atr=3.0, max_bars=60 · no trend filter · S&P 1500, daily |
+| insider_laggard_wave | 88 | 13/14 | +0.72 | `bfb8a84efd` insider_laggard_wave(lag=0.2, window=14, top=0.29) · stop_atr=3.0, rr=None, trail_atr=3.0, max_bars=60 · no trend filter · S&P 1500, daily |
 | sector_washout_calm | 231 | 13/14 | +0.71 | `c95c7fa3a6` sector_washout_calm(drop=0.15, bounce=4, max_vol=0.3) · stop_atr=3.0, rr=None, max_bars=40 · no trend filter · S&P 1500, daily |
 | insider_sector_laggard | 161 | 13/14 | +0.70 | `fd8a0ed44d` insider_sector_laggard(buyers=1, lag=0.2) · stop_atr=3.0, rr=None, trail_atr=3.0, max_bars=60 · no trend filter · S&P 1500, daily |
 | insider_deep_value | 172 | 13/14 | +0.70 | `dfc1118356` insider_deep_value(buyers=1, below=0.35) · stop_atr=3.0, rr=None, trail_atr=3.0, max_bars=60 · no trend filter · sector Industrials, daily |
@@ -175,7 +176,7 @@
 | residual_momentum | 4 | 2/14 | -0.15 | `1ca63533a6` residual_momentum(top=0.05, lookback=252) · stop_atr=3.0, rr=None, max_bars=20 · no trend filter · S&P 1500, daily |
 | insider_dip | 144 | 1/14 | +nan | `4ee8edec35` insider_dip(buyers=2, days=30, drop=0.1) · stop_atr=3.0, rr=None, max_bars=10 · S&P 600 (small), daily |
 
-## The loop: 9276 children tried (improved versions aimed at a parent's failures)
+## The loop: 9360 children tried (improved versions aimed at a parent's failures)
 
 - breadth failed: 93 tried, best 9/14 gates
 - edge peaks at 2 bars, exit at 1: 1 tried, best 6/14 gates
@@ -196,27 +197,27 @@
 - edge peaks at 60 bars, exit at 20: 61 tried, best 13/14 gates
 - edge peaks at 60 bars, exit at 5: 98 tried, best 13/14 gates
 - fails in some regime: 540 tried, best 13/14 gates
-- no better than random: 1941 tried, best 13/14 gates
-- parameter neighbour: 4940 tried, best 13/14 gates
+- no better than random: 1965 tried, best 13/14 gates
+- parameter neighbour: 5000 tried, best 13/14 gates
 - unstable / decaying: 36 tried, best 10/14 gates
 - works only in some sectors: 1478 tried, best 13/14 gates
 
 ## Why strategies fail (all attempts)
 
-- search: deflated Sharpe >= 0.90: 10885 of 10885
-- shelf life: positive in every market regime seen: 6866 of 10885
-- shelf life: no decay (2nd half >= half of 1st): 5484 of 10885
-- robust: parameter neighbours keep >= half the edge (2+ tested): 5155 of 10885
-- shelf life: positive in >= 55% of months: 4960 of 10885
-- search: ICIR >= 0.2 (stable month to month): 4546 of 10885
-- decay: edge still >= half its peak at the exit, peak after the first bar: 4398 of 10885
-- shelf life: works on >= 55% of assets (S&P 500: of sectors): 4215 of 10885
-- validation: positive edge: 4066 of 10885
-- validation: makes money after costs: 3696 of 10885
-- validation: beats random entries: 3596 of 10885
-- search: beats random entries (avg R): 3372 of 10885
-- search: at least 100 signals: 2852 of 10885
-- search: positive edge (IC): 1535 of 10885
+- search: deflated Sharpe >= 0.90: 10973 of 10973
+- shelf life: positive in every market regime seen: 6874 of 10973
+- shelf life: no decay (2nd half >= half of 1st): 5520 of 10973
+- robust: parameter neighbours keep >= half the edge (2+ tested): 5167 of 10973
+- shelf life: positive in >= 55% of months: 4964 of 10973
+- search: ICIR >= 0.2 (stable month to month): 4547 of 10973
+- decay: edge still >= half its peak at the exit, peak after the first bar: 4422 of 10973
+- shelf life: works on >= 55% of assets (S&P 500: of sectors): 4219 of 10973
+- validation: positive edge: 4067 of 10973
+- validation: makes money after costs: 3717 of 10973
+- validation: beats random entries: 3597 of 10973
+- search: beats random entries (avg R): 3391 of 10973
+- search: at least 100 signals: 2852 of 10973
+- search: positive edge (IC): 1535 of 10973
 
 ## Vault tests (one per idea, final)
 

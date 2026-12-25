@@ -1432,6 +1432,7 @@ INDB,sp600,2018-09-01,,Financials
 INDV,sp600,2026-01-01,2026-12-23,Health Care
 INFA,sp400,2015-12-01,2017-01-01,Information Technology
 INFO,sp500,2017-07-01,2022-03-01,Industrials
+INGM,sp600,2026-12-25,,Information Technology
 INGN,sp600,2018-09-01,2023-07-01,Health Care
 INGR,sp400,2015-12-01,,Consumer Staples
 INN,sp600,2018-09-01,2026-04-01,Real Estate
@@ -1682,7 +1683,8 @@ LSCC,sp400,2021-05-01,,Information Technology
 LSI,sp400,2017-01-01,2023-09-01,Real Estate
 LSTR,sp400,2015-12-01,,Industrials
 LTC,sp600,2018-09-01,,Real Estate
-LTH,sp600,2026-04-01,,Consumer Discretionary
+LTH,sp600,2026-04-01,2026-12-25,Consumer Discretionary
+LTH,sp400,2026-12-25,,Consumer Discretionary
 LTHM,sp600,2021-04-01,2024-02-01,Materials
 LTXB,sp600,2018-09-01,2021-04-01,Financials
 LUK,sp500,2015-12-01,2018-06-01,Financials
@@ -2111,7 +2113,7 @@ PCH,sp400,2015-12-01,2026-02-01,Real Estate
 PCL,sp500,2015-12-01,2016-03-01,Financials
 PCLN,sp500,2015-12-01,2018-03-01,Consumer Discretionary
 PCP,sp500,2015-12-01,2016-02-01,Industrials
-PCRX,sp600,2021-04-01,,Health Care
+PCRX,sp600,2021-04-01,2026-12-25,Health Care
 PCTY,sp400,2021-01-01,,Industrials
 PDCE,sp600,2018-09-01,2022-03-01,Energy
 PDCE,sp400,2022-03-01,2023-09-01,Energy
@@ -2665,7 +2667,8 @@ TGNA,sp500,2015-12-01,2017-07-01,Consumer Discretionary
 TGNA,sp400,2017-07-01,2024-10-01,Communication Services
 TGNA,sp600,2024-10-01,2026-04-01,Communication Services
 TGT,sp500,2015-12-01,,Consumer Staples
-TGTX,sp600,2024-10-01,,Health Care
+TGTX,sp600,2024-10-01,2026-12-25,Health Care
+TGTX,sp400,2026-12-25,,Health Care
 THC,sp500,2015-12-01,2016-05-01,Health Care
 THC,sp400,2017-01-01,,Health Care
 THG,sp400,2015-12-01,,Financials
@@ -2976,7 +2979,7 @@ WH,sp400,2021-01-01,,Consumer Discretionary
 WHC,sp600,2018-09-01,2018-12-01,
 WHD,sp600,2024-07-01,,Energy
 WHR,sp500,2015-12-01,2024-04-01,Consumer Discretionary
-WHR,sp400,2024-04-01,,Consumer Discretionary
+WHR,sp400,2024-04-01,2026-12-25,Consumer Discretionary
 WINA,sp600,2026-02-01,,Consumer Discretionary
 WING,sp600,2018-09-01,2021-04-01,Consumer Discretionary
 WING,sp400,2021-01-01,,Consumer Discretionary
