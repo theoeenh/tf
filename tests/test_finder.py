@@ -1911,6 +1911,73 @@ def test_insider_laggard_wave_keeps_the_laggard_signals_of_a_market_wide_insider
     assert "insider_laggard_wave" in ff.WIDE_FAMILIES
 
 
+def _wave_panel(names):
+    """A market where 2 of 10 companies have an insider purchase in any 20 sessions, then 8 at once
+    (sessions 240-247): the market-wide insider wave is on from about session 241."""
+    days = pd.bdate_range("2024-01-01", periods=300)
+    prices = {a: pd.DataFrame({"Close": pd.Series(50.0, index=days)}) for a in names}
+    bought = {a: set() for a in names}
+    for k in range(0, 300, 10):
+        bought[f"S{(k // 10) % 10}"].add(days[k])
+    for i in range(8):
+        bought[f"S{i}"].add(days[240 + i])
+    return days, prices, bought
+
+
+def test_wave_washout_or_underwater_buys_either_signal_only_during_an_insider_wave(monkeypatch):
+    """2026-12-25: a sector washout's turn day OR a close under the insiders' price, each kept only while
+    insiders market-wide buy more than usual (the past only). Later filings change nothing before."""
+    from algo import finder_families as ff
+
+    days, prices, bought = _wave_panel([f"S{i}" for i in range(10)] + ["T", "U"])
+    seen = {}
+    monkeypatch.setattr(ff, "insider_cluster", lambda p, buyers, days: {
+        a: pd.Series(p[a].index.isin(sorted(bought[a])).astype(int), p[a].index) for a in p})
+
+    def washout(p, drop, bounce):
+        seen["wash"] = (drop, bounce)
+        return {a: pd.Series(p[a].index.isin([days[150], days[250]]).astype(int), p[a].index) for a in p if a == "T"}
+
+    def underwater(p, buyers, discount):
+        seen["under"] = (buyers, discount)
+        on = {"T": [days[100], days[252]], "U": [days[251]]}
+        return {a: pd.Series(p[a].index.isin(on[a]).astype(int), p[a].index) for a in p if a in on}
+
+    monkeypatch.setattr(ff, "sector_washout", washout)
+    monkeypatch.setattr(ff, "insider_underwater", underwater)
+    out = ff.wave_washout_or_underwater(prices, drop=0.14, bounce=6, discount=0.17, window=20, top=0.2)
+    assert seen == {"wash": (0.14, 6), "under": (1, 0.17)}
+    assert set(out) == {"T", "U"}
+    assert out["T"].loc[days[250]] == 1 and out["T"].loc[days[252]] == 1 and out["T"].sum() == 2
+    assert out["U"].loc[days[251]] == 1 and out["U"].sum() == 1
+    part = ff.wave_washout_or_underwater({a: df.loc[:days[252]] for a, df in prices.items()}, drop=0.14,
+                                         bounce=6, discount=0.17, window=20, top=0.2)
+    assert all((out[a].loc[:days[252]] == part[a]).all() for a in part)
+    assert "wave_washout_or_underwater" in ff.WIDE_FAMILIES
+
+
+def test_sector_washout_wave_rising_needs_the_insider_count_to_be_growing(monkeypatch):
+    """2026-12-25: sector_washout_market_wave, but only while the market-wide count of companies with an
+    insider purchase is above its level `rise` sessions before: a wave that is building, not fading. On
+    session 265 the wave is still on but the count has fallen from 8 to 3: no trade there."""
+    from algo import finder_families as ff
+
+    days, prices, bought = _wave_panel([f"S{i}" for i in range(10)] + ["X"])
+    monkeypatch.setattr(ff, "insider_cluster", lambda p, buyers, days: {
+        a: pd.Series(p[a].index.isin(sorted(bought[a])).astype(int), p[a].index) for a in p})
+    monkeypatch.setattr(ff, "sector_washout", lambda p, drop, bounce: {
+        a: pd.Series(p[a].index.isin([days[150], days[250], days[265]]).astype(int), p[a].index)
+        for a in p if a == "X"})
+    plain = ff.sector_washout_market_wave(prices, drop=0.14, bounce=6, window=20, top=0.2)
+    assert plain["X"].loc[days[250]] == 1 and plain["X"].loc[days[265]] == 1        # the wave is on on both
+    out = ff.sector_washout_wave_rising(prices, drop=0.14, bounce=6, window=20, top=0.2, rise=10)
+    assert out["X"].loc[days[250]] == 1 and out["X"].loc[days[265]] == 0 and out["X"].sum() == 1
+    part = ff.sector_washout_wave_rising({a: df.loc[:days[250]] for a, df in prices.items()}, drop=0.14,
+                                         bounce=6, window=20, top=0.2, rise=10)
+    assert (out["X"].loc[:days[250]] == part["X"]).all()
+    assert "sector_washout_wave_rising" in ff.WIDE_FAMILIES
+
+
 def test_sector_washout_leaders_keeps_the_stocks_that_fell_least(monkeypatch):
     from algo import finder_families as ff, wide
 

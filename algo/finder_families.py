@@ -1414,9 +1414,15 @@ def insider_market_wave(prices: dict, window: int = 20, top: float = 0.2) -> dic
 def _insider_wave_on(buys: dict, idx: pd.Index, window: int, top: float) -> pd.Series:
     """True on the days the number of companies with an insider purchase filed in the `window` sessions
     before (the day itself not counted) ranks in the top `top` share of its own last 500 sessions."""
-    recent = pd.DataFrame({a: b.reindex(idx).fillna(0) for a, b in buys.items()}, index=idx)
-    count = (recent.rolling(window, min_periods=1).max() > 0).sum(axis=1).shift(1)     # companies, days before
+    count = _insider_count(buys, idx, window)
     return count.rolling(500, min_periods=120).rank(pct=True) >= 1 - top
+
+
+def _insider_count(buys: dict, idx: pd.Index, window: int) -> pd.Series:
+    """The number of companies with an insider purchase filed in the `window` sessions before each day (the
+    day itself not counted)."""
+    recent = pd.DataFrame({a: b.reindex(idx).fillna(0) for a, b in buys.items()}, index=idx)
+    return (recent.rolling(window, min_periods=1).max() > 0).sum(axis=1).shift(1)
 
 
 def _keep_when(sig: dict, on: pd.Series) -> dict:
@@ -1508,6 +1514,47 @@ def insider_laggard_wave(prices: dict, lag: float = 0.2, window: int = 20, top: 
     if not sig or not buys:
         return {a: s * 0 for a, s in sig.items()}
     return _keep_when(sig, _insider_wave_on(buys, _panel(prices).index, window, top))
+
+
+def wave_washout_or_underwater(prices: dict, drop: float = 0.14, bounce: int = 6, discount: float = 0.17,
+                               window: int = 20, top: float = 0.3) -> dict:
+    """The two best wave ideas in one book: buy on sector_washout's turn day (sector_washout_market_wave,
+    ICIR +1.33) or the day a stock closes at least `discount` under the price its insiders paid in the last
+    90 days (insider_wave_underwater, +0.95), either only while insiders market-wide buy more than usual (the
+    companies with an open-market purchase in the `window` sessions before the day rank in the top `top`
+    share of the last 500 sessions). Every try so far fails the luck check, which asks for a high
+    t-statistic: two edges that pick different trades on the same good days should give more independent
+    bets than either alone. Filings and closes up to the signal day. Written down before scoring
+    (2026-12-25), a few versions."""
+    wash = sector_washout(prices, drop=drop, bounce=bounce)
+    under = insider_underwater(prices, buyers=1, discount=discount)
+    sig = {}
+    for a, df in prices.items():
+        parts = [p[a].reindex(df.index).fillna(0).astype(int) for p in (wash, under) if a in p]
+        if parts:
+            sig[a] = pd.concat(parts, axis=1).max(axis=1)
+    buys = insider_cluster(prices, buyers=1, days=90)
+    if not sig or not buys:
+        return {a: s * 0 for a, s in sig.items()}
+    return _keep_when(sig, _insider_wave_on(buys, _panel(prices).index, window, top))
+
+
+def sector_washout_wave_rising(prices: dict, drop: float = 0.14, bounce: int = 6, window: int = 20,
+                               top: float = 0.3, rise: int = 10) -> dict:
+    """sector_washout_market_wave (the best idea, ICIR +1.33) on the days the insider wave is building only:
+    the count of companies with an open-market purchase in the `window` sessions before the day ranks in
+    the top `top` share of the last 500 sessions AND is higher than it was `rise` sessions before. A wave
+    that is still growing may say more about the rebound to come than one that is fading. The second most
+    common failure is "positive in every market regime": a growing wave should keep the trades nearer the
+    start of a recovery. Filings and closes up to the signal day. Written down before scoring (2026-12-25),
+    a few versions."""
+    wash = sector_washout(prices, drop=drop, bounce=bounce)
+    buys = insider_cluster(prices, buyers=1, days=90)
+    if not wash or not buys:
+        return {a: s * 0 for a, s in wash.items()}
+    idx = _panel(prices).index
+    count = _insider_count(buys, idx, window)
+    return _keep_when(wash, _insider_wave_on(buys, idx, window, top) & (count > count.shift(rise)))
 
 
 def insider_calm_underwater(prices: dict, buyers: int = 1, discount: float = 0.10, max_vol: float = 0.5) -> dict:
@@ -2482,4 +2529,14 @@ WIDE_FAMILIES = {
     "insider_laggard_wave": (insider_laggard_wave, {"lag": [0.2], "window": [20], "top": [0.3, 0.5]},
                              {"rules": ["hold 40 days", "trailing 3 ATR, out in 60 days"],
                               "segments": ["sp1500"], "trend": False}),
+    "wave_washout_or_underwater": (wave_washout_or_underwater,
+                                   {"drop": [0.14], "bounce": [6], "discount": [0.17], "window": [20],
+                                    "top": [0.24, 0.3]},
+                                   {"rules": ["hold 40 days", "trailing 3 ATR, out in 60 days"],
+                                    "segments": ["sp1500"], "trend": False}),
+    "sector_washout_wave_rising": (sector_washout_wave_rising,
+                                   {"drop": [0.14], "bounce": [6], "window": [20], "top": [0.3],
+                                    "rise": [10, 20]},
+                                   {"rules": ["hold 40 days", "trailing 3 ATR, out in 60 days"],
+                                    "segments": ["sp1500"], "trend": False}),
 }
