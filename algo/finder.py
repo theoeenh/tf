@@ -36,6 +36,7 @@ import json
 import logging
 import math
 import os
+import time
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
@@ -599,7 +600,13 @@ def unrunnable_add(c: Candidate, exc: Exception) -> None:
     pd.concat([old, row], ignore_index=True).to_csv(p, index=False)
 
 
-def run(candidates: list[Candidate]) -> pd.DataFrame:
+LOOP_MINUTES = 280  # the nightly job is stopped at 340 minutes: the vault step and the report keep their time
+_now = time.monotonic
+
+
+def run(candidates: list[Candidate], deadline: float | None = None) -> pd.DataFrame:
+    """Score each new candidate and save it at once. With a `deadline` (a _now() value), no try starts after
+    it: what is left is offered again the next night."""
     OUT.mkdir(parents=True, exist_ok=True)
     data: dict[str, dict] = {}  # each data set loaded once, when first needed
     reg = registry()
@@ -610,6 +617,9 @@ def run(candidates: list[Candidate]) -> pd.DataFrame:
     for i, c in enumerate(candidates, 1):
         if c.id in done:
             continue
+        if deadline is not None and _now() > deadline:
+            log.info("time budget spent: the %d versions left go on the next night", len(candidates) - i + 1)
+            break
         done.add(c.id)  # two campaigns can reach the same version in one round: score it once
         log.info("[%d/%d] %s", i, len(candidates), c.label())
         try:
@@ -787,14 +797,20 @@ def backfill() -> None:
     reg.to_csv(OUT / "registry.csv", index=False)
 
 
-def loop(rounds: int = 3, parents: int = 12, per_round: int = 48) -> pd.DataFrame:
+def loop(rounds: int = 3, parents: int = 12, per_round: int = 48,
+         minutes: float | None = LOOP_MINUTES) -> pd.DataFrame:
     """Campaigns: every round, the best version of each surviving idea (search ICIR >= the bar, at
     most MAX_ROUNDS rounds deep) gets improved versions aimed at why it fails; the best version of a
     campaign stays its parent until a child beats it. Ideas below the bar are dropped, so the pool
-    gets smaller and stronger. New ideas (families, exits) enter through the grid."""
+    gets smaller and stronger. New ideas (families, exits) enter through the grid. After `minutes`
+    no new try or round starts (the rest goes on the next night)."""
     backfill()
-    run(grid())  # any family or exit not tried yet goes first (already tried ones are skipped)
+    deadline = _now() + minutes * 60 if minutes else None
+    reg = run(grid(), deadline)  # any family or exit not tried yet goes first (already tried ones are skipped)
     for rnd in range(1, rounds + 1):
+        if deadline is not None and _now() > deadline:
+            log.info("round %d: time budget spent (%s minutes), the campaigns go on the next night", rnd, minutes)
+            break
         reg = score(registry())
         done = set(reg["id"]) | unrunnable()
         rows = {r["id"]: r for r in reg.to_dict("records")}
@@ -821,7 +837,7 @@ def loop(rounds: int = 3, parents: int = 12, per_round: int = 48) -> pd.DataFram
             log.info("round %d: no campaign left to improve (new ideas needed)", rnd)
             break
         log.info("round %d: %d improved versions of %d campaigns", rnd, len(picked), len(todo))
-        reg = run(picked)
+        reg = run(picked, deadline)
     return reg
 
 
@@ -1167,6 +1183,7 @@ def main() -> None:
     lp = sub.add_parser("loop")
     lp.add_argument("--rounds", type=int, default=3)
     lp.add_argument("--per-round", type=int, default=48)
+    lp.add_argument("--minutes", type=float, default=LOOP_MINUTES, help="no new try after this (0: no limit)")
     sub.add_parser("promote")
     mg = sub.add_parser("merge")
     mg.add_argument("other")
@@ -1184,7 +1201,7 @@ def main() -> None:
         reg = run(grid())
         print(f"{len(reg)} strategies in the registry; report: {OUT / 'report.md'}")
     elif args.cmd == "loop":
-        reg = loop(args.rounds, per_round=args.per_round)
+        reg = loop(args.rounds, per_round=args.per_round, minutes=args.minutes)
         print(f"{len(reg)} strategies in the registry; report: {OUT / 'report.md'}")
     elif args.cmd == "merge":
         print(f"{merge(args.other)} rows added from {args.other}")

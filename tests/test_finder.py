@@ -200,7 +200,7 @@ def test_campaign_refines_its_best_version_and_drops_weak_ideas(monkeypatch, tmp
     assert camp.at[idea.id, "best"] == better.id and camp.at[idea.id, "status"] == "improving"
     assert camp.at[weak.id, "status"].startswith("stopped")
     tried = []
-    monkeypatch.setattr(F, "run", lambda cands: tried.extend(cands) or F.registry())
+    monkeypatch.setattr(F, "run", lambda cands, deadline=None: tried.extend(cands) or F.registry())
     monkeypatch.setattr(F, "grid", lambda: [])
     monkeypatch.setattr(F, "backfill", lambda: None)
     F.loop(rounds=1)
@@ -228,7 +228,7 @@ def test_a_version_that_cannot_run_is_recorded_and_not_offered_again(monkeypatch
     gone = pd.read_csv(tmp_path / "unrunnable.csv")
     assert list(gone["id"]) == [kids[0].id]                       # the data-missing one is not recorded
     tried = []
-    monkeypatch.setattr(F, "run", lambda cands: tried.extend(cands) or F.registry())
+    monkeypatch.setattr(F, "run", lambda cands, deadline=None: tried.extend(cands) or F.registry())
     monkeypatch.setattr(F, "grid", lambda: [])
     monkeypatch.setattr(F, "backfill", lambda: None)
     F.loop(rounds=1)
@@ -260,6 +260,49 @@ def test_a_version_two_campaigns_reach_in_one_round_is_scored_once(monkeypatch, 
     assert len(reg) == 1 and json.loads(reg["candidate"].iloc[0])["notes"] == via_a.notes
 
 
+def test_the_loop_starts_no_new_try_once_its_time_budget_is_spent(monkeypatch, tmp_path):
+    """26 Dec 2026: the nightly finder was stopped by its 340-minute job limit in round 3 (the two new
+    families took about 2.7 minutes a try, 48 tries a round), so the vault step was skipped and no failure
+    alert went out. run() now starts no new try after the deadline, and loop() starts no new round: what is
+    left goes on the next night, and the vault step and the report keep their time."""
+    rule = dict(F.RULES["target 2R"])
+    a, b, c = (F.Candidate("rsi2", {"rsi_n": n, "threshold": 5.0, "trend_ma": 100}, rule) for n in (3, 4, 5))
+    monkeypatch.setattr(F, "OUT", tmp_path)
+    monkeypatch.setattr(F, "load", lambda data="hourly", include_vault=False: {})
+    monkeypatch.setattr(F, "report", lambda reg: None)
+    monkeypatch.setattr(F.luck, "save", lambda *a, **k: None)
+    now = [0.0]
+    monkeypatch.setattr(F, "_now", lambda: now[0])
+    scored = []
+
+    def evaluate(cand, prices, weekly):
+        now[0] += 30.0                                   # each try takes 30 seconds
+        scored.append(cand.id)
+        return _row(cand, 0.3)
+
+    monkeypatch.setattr(F, "evaluate", evaluate)
+    F.run([a, b, c], deadline=50.0)
+    assert scored == [a.id, b.id]                        # c would start after the deadline: left for later
+    assert list(F.registry()["id"]) == [a.id, b.id]
+    F.run([a, b, c])                                     # no deadline: everything runs, as before
+    assert scored == [a.id, b.id, c.id]
+
+    tried = []
+    monkeypatch.setattr(F, "run", lambda cands, deadline=None: tried.append((list(cands), deadline)) or F.registry())
+    monkeypatch.setattr(F, "grid", lambda: [])
+    monkeypatch.setattr(F, "backfill", lambda: None)
+    pd.DataFrame([_row(a, 0.4)]).to_csv(tmp_path / "registry.csv", index=False)   # an improving campaign
+    now[0] = 0.0
+    F.loop(rounds=1, minutes=10)
+    assert len(tried) == 2 and tried[1][0] and tried[1][1] == 600.0              # the grid, then round 1
+    tried.clear()
+    ticks = iter([0.0, 601.0])                           # the budget is spent by the time round 1 would start
+    monkeypatch.setattr(F, "_now", lambda: next(ticks, 601.0))
+    F.loop(rounds=1, minutes=10)
+    assert tried == [([], 600.0)]                        # the grid only, no round
+    assert F.LOOP_MINUTES + 30 <= 340                    # the job's limit (finder.yml): time left after it
+
+
 def test_campaign_stops_after_the_round_cap(monkeypatch, tmp_path):
     c = F.Candidate("rsi2", {"rsi_n": 3, "threshold": 5.0, "trend_ma": 100}, dict(F.RULES["target 2R"]))
     chain = [c]
@@ -271,7 +314,7 @@ def test_campaign_stops_after_the_round_cap(monkeypatch, tmp_path):
     camp = F.campaigns(F.score(F.registry()))
     assert camp.iloc[0]["rounds"] == F.MAX_ROUNDS and camp.iloc[0]["status"].startswith("finished")
     tried = []
-    monkeypatch.setattr(F, "run", lambda cands: tried.extend(cands) or F.registry())
+    monkeypatch.setattr(F, "run", lambda cands, deadline=None: tried.extend(cands) or F.registry())
     monkeypatch.setattr(F, "grid", lambda: [])
     monkeypatch.setattr(F, "backfill", lambda: None)
     F.loop(rounds=1)

@@ -51,6 +51,12 @@ account meets the criteria above. Then small, with the repository made private f
 
 ## Changes agreed during the freeze
 
+- **2026-12-26, bug fix (finder only, no account):** the nightly finder was stopped by its 340-minute job limit
+  in round 3 (cancelled at 16:11 UTC). The two new families of 25 Dec took about 2.7 minutes a try and both
+  kept improving, so each round had the full 48 tries. The 138 tries it made were saved, but the vault step
+  was skipped (no strategy needed it: none passed all 14 checks) and a cancelled job sends no phone alert.
+  The loop now starts no new try or round after 280 minutes; what is left goes on the next night, and the
+  vault step and the report keep their time. The workflow file is unchanged; no account uses the finder (test).
 - **2026-12-22, account F (user's go 2026-12-22, "Yes remove this for f"):** F no longer retries a spread the
   same day after it had to undo the opening. To open a spread F buys the long leg first, then sells the short
   leg with a 20-second limit order; when that does not fill it sells the long leg back (at the bid, then at
