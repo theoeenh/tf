@@ -2021,6 +2021,40 @@ def test_sector_washout_wave_rising_needs_the_insider_count_to_be_growing(monkey
     assert "sector_washout_wave_rising" in ff.WIDE_FAMILIES
 
 
+def test_washout_wave_fund_keeps_the_sectors_best_half_by_its_filed_fundamentals(monkeypatch):
+    """2026-12-26: sector_washout_market_wave's buys kept only for the stocks whose filed fundamentals
+    (earnings yield here) rank in the best half of their own sector that day. A stock with no figure is
+    not bought, and a figure that changes later does not change the day's decision."""
+    from algo import finder_families as ff, fundamentals, wide
+
+    days = pd.bdate_range("2024-01-01", periods=300)
+    names = ["X1", "X2", "X3", "X4", "Y1", "Y2"]
+    prices = {a: pd.DataFrame({"Close": pd.Series(50.0, index=days)}) for a in names}
+    monkeypatch.setattr(wide, "sectors", lambda: {"X1": "Mat", "X2": "Mat", "X3": "Mat", "X4": "Mat",
+                                                  "Y1": "Tech", "Y2": "Tech"})
+    seen = {}
+
+    def wave(p, drop, bounce, window, top):
+        seen["args"] = (drop, bounce, window, top)
+        return {a: pd.Series(p[a].index.isin([days[250]]).astype(int), p[a].index) for a in p if a.startswith("X")}
+
+    def features(dates, close):
+        ey = pd.DataFrame({"X1": 0.10, "X2": 0.08, "X3": 0.02, "X4": np.nan, "Y1": 0.50, "Y2": 0.60},
+                          index=dates)
+        ey.loc[ey.index > days[250], "X3"] = 0.30                    # a later filing makes X3 the cheapest
+        return {"f_ey": ey[close.columns]}
+
+    monkeypatch.setattr(ff, "sector_washout_market_wave", wave)
+    monkeypatch.setattr(fundamentals, "features", features)
+    out = ff.washout_wave_fund(prices, drop=0.14, bounce=6, window=20, top=0.3, feature="f_ey", min_rank=0.5)
+    assert seen["args"] == (0.14, 6, 20, 0.3)
+    assert {a: int(s.loc[days[250]]) for a, s in out.items()} == {"X1": 1, "X2": 1, "X3": 0, "X4": 0}
+    part = ff.washout_wave_fund({a: df.loc[:days[250]] for a, df in prices.items()}, drop=0.14, bounce=6,
+                                window=20, top=0.3, feature="f_ey", min_rank=0.5)
+    assert all((out[a].loc[:days[250]] == part[a]).all() for a in part)
+    assert "washout_wave_fund" in ff.WIDE_FAMILIES
+
+
 def test_sector_washout_leaders_keeps_the_stocks_that_fell_least(monkeypatch):
     from algo import finder_families as ff, wide
 

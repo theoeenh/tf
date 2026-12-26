@@ -1539,6 +1539,33 @@ def wave_washout_or_underwater(prices: dict, drop: float = 0.14, bounce: int = 6
     return _keep_when(sig, _insider_wave_on(buys, _panel(prices).index, window, top))
 
 
+def washout_wave_fund(prices: dict, drop: float = 0.14, bounce: int = 6, window: int = 20, top: float = 0.3,
+                      feature: str = "f_ey", min_rank: float = 0.5) -> dict:
+    """The best idea with the company's own figures picking the stocks: sector_washout_market_wave (a washed-out
+    sector turns up while insiders market-wide buy more than usual; ICIR +1.33) buys every stock of the
+    sector; this keeps only those whose last filed fundamentals rank in the best `1 - min_rank` of their own
+    sector that day (algo/fundamentals.py: f_ey = earnings yield, cheap; f_roa = return on assets,
+    profitable). The luck check scores the part of the returns that the stocks it may trade do not explain:
+    the sector's rebound is mostly that part's opposite, so the edge has to come from picking within it.
+    The wave refinements of 25 Dec added nothing (union +0.75, rising wave +0.89). Fundamentals count from
+    the session after their 10-Q / 10-K was filed; no figure, no trade. Written down before scoring
+    (2026-12-26), a few versions."""
+    from . import fundamentals
+
+    sig = sector_washout_market_wave(prices, drop=drop, bounce=bounce, window=window, top=top)
+    if not sig:
+        return {}
+    close = _panel(prices)
+    f = fundamentals.features(close.index, close)[feature].reindex(index=close.index, columns=close.columns)
+    sector, _ = _sector_median(close, close)
+    good = pd.DataFrame(False, index=close.index, columns=close.columns)
+    for _, members in sector.groupby(sector).groups.items():
+        members = list(members)
+        good[members] = f[members].rank(axis=1, pct=True) >= min_rank
+    return {a: (s.astype(bool) & good[a].reindex(s.index).fillna(False)).astype(int) if a in good
+            else s * 0 for a, s in sig.items()}
+
+
 def sector_washout_wave_rising(prices: dict, drop: float = 0.14, bounce: int = 6, window: int = 20,
                                top: float = 0.3, rise: int = 10) -> dict:
     """sector_washout_market_wave (the best idea, ICIR +1.33) on the days the insider wave is building only:
@@ -2539,4 +2566,9 @@ WIDE_FAMILIES = {
                                     "rise": [10, 20]},
                                    {"rules": ["hold 40 days", "trailing 3 ATR, out in 60 days"],
                                     "segments": ["sp1500"], "trend": False}),
+    "washout_wave_fund": (washout_wave_fund,
+                          {"drop": [0.14], "bounce": [6], "window": [20], "top": [0.3],
+                           "feature": ["f_ey", "f_roa"], "min_rank": [0.5]},
+                          {"rules": ["hold 40 days", "trailing 3 ATR, out in 60 days"],
+                           "segments": ["sp1500"], "trend": False}),
 }
