@@ -740,7 +740,6 @@ JXN,Financials,sp600
 KAI,Industrials,sp600
 KALU,Materials,sp600
 KBH,Consumer Discretionary,sp400
-KBR,Industrials,sp400
 KD,Information Technology,sp400
 KDP,Consumer Staples,sp500
 KEX,Industrials,sp400
@@ -1253,6 +1252,7 @@ SRE,Utilities,sp500
 SRPT,Health Care,sp600
 SSB,Financials,sp400
 SSD,Industrials,sp400
+SSNC,Industrials,sp400
 ST,Industrials,sp400
 STAA,Health Care,sp600
 STAG,Real Estate,sp400

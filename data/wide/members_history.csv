@@ -1534,7 +1534,7 @@ KAR,sp400,2019-11-01,2022-01-01,Industrials
 KAR,sp600,2022-01-01,2026-02-01,Industrials
 KATE,sp400,2015-12-01,2017-08-01,Consumer Discretionary
 KBH,sp400,2015-12-01,,Consumer Discretionary
-KBR,sp400,2015-12-01,,Industrials
+KBR,sp400,2015-12-01,2026-12-27,Industrials
 KD,sp400,2021-12-01,,Information Technology
 KDP,sp500,2022-07-01,,Consumer Staples
 KELYA,sp600,2018-09-01,2025-01-01,Industrials
@@ -2559,6 +2559,7 @@ SRPT,sp600,2025-10-01,,Health Care
 SSB,sp400,2023-04-01,,Financials
 SSD,sp600,2018-09-01,2021-04-01,Industrials
 SSD,sp400,2021-01-01,,Industrials
+SSNC,sp400,2026-12-27,,Industrials
 SSP,sp600,2018-09-01,2024-05-01,Consumer Discretionary
 SSTK,sp600,2018-09-01,2026-07-01,Communication Services
 ST,sp400,2023-11-01,,Industrials
