@@ -1550,9 +1550,16 @@ def washout_wave_fund(prices: dict, drop: float = 0.14, bounce: int = 6, window:
     The wave refinements of 25 Dec added nothing (union +0.75, rising wave +0.89). Fundamentals count from
     the session after their 10-Q / 10-K was filed; no figure, no trade. Written down before scoring
     (2026-12-26), a few versions."""
+    sig = sector_washout_market_wave(prices, drop=drop, bounce=bounce, window=window, top=top)
+    return _keep_fund(sig, prices, feature, min_rank)
+
+
+def _keep_fund(sig: dict, prices: dict, feature: str, min_rank: float) -> dict:
+    """Each stock's signals on the days its last filed `feature` (algo/fundamentals.py, known from the
+    session after the 10-Q / 10-K was filed) ranks at least `min_rank` within its own sector. No figure,
+    no trade."""
     from . import fundamentals
 
-    sig = sector_washout_market_wave(prices, drop=drop, bounce=bounce, window=window, top=top)
     if not sig:
         return {}
     close = _panel(prices)
@@ -1564,6 +1571,28 @@ def washout_wave_fund(prices: dict, drop: float = 0.14, bounce: int = 6, window:
         good[members] = f[members].rank(axis=1, pct=True) >= min_rank
     return {a: (s.astype(bool) & good[a].reindex(s.index).fillna(False)).astype(int) if a in good
             else s * 0 for a, s in sig.items()}
+
+
+def underwater_fund(prices: dict, discount: float = 0.2, feature: str = "f_ey", min_rank: float = 0.5) -> dict:
+    """Account C's rule with the company's own figures picking: insider_underwater (a close at least
+    `discount` under the price insiders paid in the last 90 days, 13/14) only for stocks whose last filed
+    fundamentals rank in the best `1 - min_rank` of their own sector that day (f_ey = earnings yield,
+    cheap; f_roa = return on assets, profitable). The same picking lifted the best washout idea from avg
+    +0.17R to +0.44R a trade (washout_wave_fund, ICIR +1.40, the best so far): a stock deep under its
+    insiders' price is a bargain more often when its earnings say so too. Filings and closes up to the
+    signal day. Written down before scoring (2026-12-27), a few versions."""
+    return _keep_fund(insider_underwater(prices, buyers=1, discount=discount), prices, feature, min_rank)
+
+
+def sector_washout_fund(prices: dict, drop: float = 0.14, bounce: int = 6, feature: str = "f_ey",
+                        min_rank: float = 0.5) -> dict:
+    """washout_wave_fund without the insider wave: on every sector_washout turn day (a sector whose median
+    stock lost at least `drop` over 60 sessions turns up), buy the sector's stocks whose last filed
+    fundamentals rank in its best `1 - min_rank`. The wave keeps few days (349 trades in six search years)
+    and the luck check needs a high t-statistic: if the stock picking carries the edge, more turn days may
+    give more independent bets. Closes and filings up to the signal day. Written down before scoring
+    (2026-12-27), a few versions."""
+    return _keep_fund(sector_washout(prices, drop=drop, bounce=bounce), prices, feature, min_rank)
 
 
 def sector_washout_wave_rising(prices: dict, drop: float = 0.14, bounce: int = 6, window: int = 20,
@@ -2571,4 +2600,11 @@ WIDE_FAMILIES = {
                            "feature": ["f_ey", "f_roa"], "min_rank": [0.5]},
                           {"rules": ["hold 40 days", "trailing 3 ATR, out in 60 days"],
                            "segments": ["sp1500"], "trend": False}),
+    "underwater_fund": (underwater_fund, {"discount": [0.2], "feature": ["f_ey", "f_roa"], "min_rank": [0.5]},
+                        {"rules": ["hold 40 days", "trailing 3 ATR, out in 60 days"],
+                         "segments": ["sp1500"], "trend": False}),
+    "sector_washout_fund": (sector_washout_fund,
+                            {"drop": [0.14], "bounce": [6], "feature": ["f_ey", "f_roa"], "min_rank": [0.5]},
+                            {"rules": ["hold 40 days", "trailing 3 ATR, out in 60 days"],
+                             "segments": ["sp1500"], "trend": False}),
 }

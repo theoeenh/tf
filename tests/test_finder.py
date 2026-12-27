@@ -2055,6 +2055,52 @@ def test_washout_wave_fund_keeps_the_sectors_best_half_by_its_filed_fundamentals
     assert "washout_wave_fund" in ff.WIDE_FAMILIES
 
 
+def _fund_market(monkeypatch):
+    """Four Materials stocks with earnings yields 0.10, 0.08, 0.02 and none; X3's turns the highest after
+    session 250 (a later filing)."""
+    from algo import fundamentals, wide
+
+    days = pd.bdate_range("2024-01-01", periods=300)
+    names = ["X1", "X2", "X3", "X4", "Y1"]
+    prices = {a: pd.DataFrame({"Close": pd.Series(50.0, index=days)}) for a in names}
+    monkeypatch.setattr(wide, "sectors", lambda: {"X1": "Mat", "X2": "Mat", "X3": "Mat", "X4": "Mat", "Y1": "Tech"})
+
+    def features(dates, close):
+        ey = pd.DataFrame({"X1": 0.10, "X2": 0.08, "X3": 0.02, "X4": np.nan, "Y1": 0.50}, index=dates)
+        ey.loc[ey.index > days[250], "X3"] = 0.30
+        return {"f_ey": ey[close.columns]}
+
+    monkeypatch.setattr(fundamentals, "features", features)
+    return days, prices
+
+
+@pytest.mark.parametrize("family, base, args", [
+    ("underwater_fund", "insider_underwater", {"discount": 0.2}),
+    ("sector_washout_fund", "sector_washout", {"drop": 0.14, "bounce": 6}),
+])
+def test_fund_families_keep_the_sectors_best_half_by_filed_fundamentals(monkeypatch, family, base, args):
+    """2026-12-27: washout_wave_fund's stock picking (filed fundamentals in the best half of the stock's own
+    sector, no figure no trade) on two other bases: account C's rule (insider_underwater) and the washout
+    without the insider wave (sector_washout). A later filing does not change the day's decision."""
+    from algo import finder_families as ff
+
+    days, prices = _fund_market(monkeypatch)
+    seen = {}
+
+    def signal(p, **kw):
+        seen["kw"] = kw
+        return {a: pd.Series(p[a].index.isin([days[250]]).astype(int), p[a].index) for a in p if a.startswith("X")}
+
+    monkeypatch.setattr(ff, base, signal)
+    fn = getattr(ff, family)
+    out = fn(prices, feature="f_ey", min_rank=0.5, **args)
+    assert seen["kw"] == ({"buyers": 1} | args if base == "insider_underwater" else args)
+    assert {a: int(s.loc[days[250]]) for a, s in out.items()} == {"X1": 1, "X2": 1, "X3": 0, "X4": 0}
+    part = fn({a: df.loc[:days[250]] for a, df in prices.items()}, feature="f_ey", min_rank=0.5, **args)
+    assert all((out[a].loc[:days[250]] == part[a]).all() for a in part)
+    assert family in ff.WIDE_FAMILIES
+
+
 def test_sector_washout_leaders_keeps_the_stocks_that_fell_least(monkeypatch):
     from algo import finder_families as ff, wide
 
