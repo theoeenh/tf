@@ -501,3 +501,4 @@ time,playbook,underlying,symbol,side,qty,filled_qty,avg_price,status,why
 2026-12-28 14:53:58,spy_put_spread,SPY,SPY270115P00662000,buy,1,1,0.54,filled,"close: 18 days to expiry"
 2026-12-28 14:54:21,spy_put_spread,SPY,SPY270115P00635000,sell,1,0,,canceled,"close: 18 days to expiry"
 2026-12-28 15:24:07,spy_put_spread,SPY,SPY270115P00635000,sell,1,1,0.27,filled,"close: 18 days to expiry"
+2026-12-28 20:24:20,bull_put_spread,PLD,PLD270115P00120000,sell,6,0,,canceled,"close: half the credit earned (buy back $330 vs $720 received)"

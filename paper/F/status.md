@@ -1,16 +1,16 @@
 # F – Options
 
-Updated 2026-12-28 19:53 UTC. **Equity $84,243** (-15.76% since start). From 20 Oct: one SPY put spread a week (selling insurance on the S&P 500), plus calls and put spreads on account D's insider signals. Bearish playbooks paused (no tested bearish signal); positions opened before keep their own exit rules.
+Updated 2026-12-28 20:24 UTC. **Equity $84,239** (-15.76% since start). From 20 Oct: one SPY put spread a week (selling insurance on the S&P 500), plus calls and put spreads on account D's insider signals. Bearish playbooks paused (no tested bearish signal); positions opened before keep their own exit rules.
 
 Active playbooks: spy_put_spread, long_call, bull_put_spread; stock signals from account D.
 
 | playbook | open | closed | realised P&L | open P&L | wins / closed |
 |---|---|---|---|---|---|
-| long_call | 3 | 14 | $-8,668 | $+1,245 | 3 / 14 |
+| long_call | 3 | 14 | $-8,668 | $+1,260 | 3 / 14 |
 | long_put | 0 | 6 | $-1,046 | $+0 | 2 / 6 |
-| bull_put_spread | 3 | 18 | $-8,989 | $-689 | 5 / 18 |
+| bull_put_spread | 3 | 18 | $-8,989 | $-785 | 5 / 18 |
 | bear_call_spread | 0 | 6 | $-317 | $+0 | 4 / 6 |
-| spy_put_spread | 1 | 9 | $-547 | $+175 | 4 / 9 |
+| spy_put_spread | 1 | 9 | $-547 | $+165 | 4 / 9 |
 
 ## Open positions
 
@@ -24,17 +24,17 @@ Active playbooks: spy_put_spread, long_call, bull_put_spread; stock signals from
 
 ## Alpaca vs book
 
-Alpaca values the positions at $3,747; at the quotes' mid they are worth $4,597 (difference $-850).
+Alpaca values the positions at $3,742; at the quotes' mid they are worth $4,468 (difference $-726).
 
 | leg | Alpaca qty | Alpaca value | value at mid | check |
 |---|---|---|---|---|
-| COHR270122P00240000 | 2 | $2,460 | $2,580 | ok |
-| COHR270122P00255000 | -2 | $-4,040 | $-3,870 | ok |
-| DOCN270115P00065000 | 5 | $150 | $250 | ok |
-| DOCN270115P00070000 | -5 | $-825 | $-635 | Alpaca's price far from the quotes |
-| DOCN270122C00071000 | 1 | $1,050 | $1,180 | ok |
-| IESC270115C00180000 | 1 | $620 | $645 | ok |
-| PLD270115C00125000 | 5 | $4,400 | $4,500 | ok |
-| PLD270115P00120000 | 6 | $60 | $66 | ok |
-| SPY270122P00679000 | 1 | $94 | $98 | ok |
-| SPY270122P00706000 | -1 | $-222 | $-216 | ok |
+| COHR270122P00240000 | 2 | $2,460 | $2,500 | ok |
+| COHR270122P00255000 | -2 | $-4,140 | $-3,970 | ok |
+| DOCN270115P00065000 | 5 | $150 | $290 | Alpaca's price far from the quotes |
+| DOCN270115P00070000 | -5 | $-825 | $-690 | ok |
+| DOCN270122C00071000 | 1 | $1,150 | $1,223 | ok |
+| IESC270115C00180000 | 1 | $580 | $635 | ok |
+| PLD270115C00125000 | 5 | $4,400 | $4,475 | ok |
+| PLD270115P00120000 | 6 | $90 | $135 | ok |
+| SPY270122P00679000 | 1 | $90 | $86 | ok |
+| SPY270122P00706000 | -1 | $-213 | $-215 | ok |
