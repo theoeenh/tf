@@ -1595,6 +1595,20 @@ def sector_washout_fund(prices: dict, drop: float = 0.14, bounce: int = 6, featu
     return _keep_fund(sector_washout(prices, drop=drop, bounce=bounce), prices, feature, min_rank)
 
 
+def washout_value_leaders(prices: dict, drop: float = 0.2, bounce: int = 5, within: float = 0.5,
+                          feature: str = "f_ey", min_rank: float = 0.5) -> dict:
+    """Two stock pickers inside a turning sector: sector_washout_leaders (at a washed-out sector's turn, the
+    stocks whose 60-session return is in the best `within` share of the sector, i.e. those that fell least)
+    kept only when the company's last filed fundamentals also rank in the best `1 - min_rank` of its sector
+    (f_ey = earnings yield, cheap; f_roa = return on assets, profitable). Picking inside the sector is what
+    raises the luck check's t-statistic in this family: the leaders reach 2.57 and the calmest stocks 2.75
+    (bar 3.39), and the filed figures doubled the edge per trade of the best idea (washout_wave_fund +0.44R
+    a trade against +0.17R). Value with relative strength, inside the same sector. Closes and filings up to
+    the signal day. Written down before scoring (2026-12-28), a few versions."""
+    sig = sector_washout_leaders(prices, drop=drop, bounce=bounce, within=within)
+    return _keep_fund(sig, prices, feature, min_rank)
+
+
 def sector_washout_wave_rising(prices: dict, drop: float = 0.14, bounce: int = 6, window: int = 20,
                                top: float = 0.3, rise: int = 10) -> dict:
     """sector_washout_market_wave (the best idea, ICIR +1.33) on the days the insider wave is building only:
@@ -2607,4 +2621,9 @@ WIDE_FAMILIES = {
                             {"drop": [0.14], "bounce": [6], "feature": ["f_ey", "f_roa"], "min_rank": [0.5]},
                             {"rules": ["hold 40 days", "trailing 3 ATR, out in 60 days"],
                              "segments": ["sp1500"], "trend": False}),
+    "washout_value_leaders": (washout_value_leaders,
+                              {"drop": [0.14, 0.2], "bounce": [5], "within": [0.5], "feature": ["f_ey", "f_roa"],
+                               "min_rank": [0.5]},
+                              {"rules": ["hold 40 days", "trailing 3 ATR, out in 60 days"],
+                               "segments": ["sp1500"], "trend": False}),
 }

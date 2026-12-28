@@ -2077,6 +2077,8 @@ def _fund_market(monkeypatch):
 @pytest.mark.parametrize("family, base, args", [
     ("underwater_fund", "insider_underwater", {"discount": 0.2}),
     ("sector_washout_fund", "sector_washout", {"drop": 0.14, "bounce": 6}),
+    # 2026-12-28: the same picking on top of sector_washout_leaders (the stocks that fell least)
+    ("washout_value_leaders", "sector_washout_leaders", {"drop": 0.2, "bounce": 5, "within": 0.5}),
 ])
 def test_fund_families_keep_the_sectors_best_half_by_filed_fundamentals(monkeypatch, family, base, args):
     """2026-12-27: washout_wave_fund's stock picking (filed fundamentals in the best half of the stock's own
