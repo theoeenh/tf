@@ -1,16 +1,16 @@
 # F – Options
 
-Updated 2026-12-28 18:53 UTC. **Equity $83,960** (-16.04% since start). From 20 Oct: one SPY put spread a week (selling insurance on the S&P 500), plus calls and put spreads on account D's insider signals. Bearish playbooks paused (no tested bearish signal); positions opened before keep their own exit rules.
+Updated 2026-12-28 19:24 UTC. **Equity $83,964** (-16.04% since start). From 20 Oct: one SPY put spread a week (selling insurance on the S&P 500), plus calls and put spreads on account D's insider signals. Bearish playbooks paused (no tested bearish signal); positions opened before keep their own exit rules.
 
 Active playbooks: spy_put_spread, long_call, bull_put_spread; stock signals from account D.
 
 | playbook | open | closed | realised P&L | open P&L | wins / closed |
 |---|---|---|---|---|---|
-| long_call | 3 | 14 | $-8,668 | $+1,260 | 3 / 14 |
+| long_call | 3 | 14 | $-8,668 | $+1,280 | 3 / 14 |
 | long_put | 0 | 6 | $-1,046 | $+0 | 2 / 6 |
-| bull_put_spread | 3 | 18 | $-8,989 | $-855 | 5 / 18 |
+| bull_put_spread | 3 | 18 | $-8,989 | $-969 | 5 / 18 |
 | bear_call_spread | 0 | 6 | $-317 | $+0 | 4 / 6 |
-| spy_put_spread | 1 | 9 | $-547 | $+158 | 4 / 9 |
+| spy_put_spread | 1 | 9 | $-547 | $+159 | 4 / 9 |
 
 ## Open positions
 
@@ -24,17 +24,17 @@ Active playbooks: spy_put_spread, long_call, bull_put_spread; stock signals from
 
 ## Alpaca vs book
 
-Alpaca values the positions at $3,464; at the quotes' mid they are worth $4,570 (difference $-1,106).
+Alpaca values the positions at $3,468; at the quotes' mid they are worth $4,471 (difference $-1,003).
 
 | leg | Alpaca qty | Alpaca value | value at mid | check |
 |---|---|---|---|---|
-| COHR270122P00240000 | 2 | $2,460 | $2,600 | ok |
+| COHR270122P00240000 | 2 | $2,460 | $2,540 | ok |
 | COHR270122P00255000 | -2 | $-4,240 | $-4,090 | ok |
 | DOCN270115P00065000 | 5 | $150 | $250 | ok |
 | DOCN270115P00070000 | -5 | $-825 | $-635 | Alpaca's price far from the quotes |
 | DOCN270122C00071000 | 1 | $1,050 | $1,200 | ok |
-| IESC270115C00180000 | 1 | $590 | $660 | ok |
-| PLD270115C00125000 | 5 | $4,350 | $4,600 | ok |
-| PLD270115P00120000 | 6 | $60 | $120 | ok |
-| SPY270122P00679000 | 1 | $95 | $92 | ok |
-| SPY270122P00706000 | -1 | $-226 | $-227 | ok |
+| IESC270115C00180000 | 1 | $590 | $650 | ok |
+| PLD270115C00125000 | 5 | $4,350 | $4,625 | ok |
+| PLD270115P00120000 | 6 | $60 | $66 | ok |
+| SPY270122P00679000 | 1 | $94 | $90 | ok |
+| SPY270122P00706000 | -1 | $-221 | $-226 | ok |
