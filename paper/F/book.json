@@ -83,7 +83,11 @@
    "max_loss": 2345.0,
    "desc": "sell 662 / buy 635 puts, 2027-01-15, credit 3.55 on width 27",
    "opened": "2026-12-15 17:54",
-   "id": "spy_put_spread-SPY-2026-12-15"
+   "id": "spy_put_spread-SPY-2026-12-15",
+   "done_legs": [
+    "SPY270115P00662000"
+   ],
+   "partial": -54.0
   },
   {
    "playbook": "long_call",
