@@ -1,6 +1,6 @@
 # F – Options
 
-Updated 2026-12-28 12:34 UTC. **Equity $83,977** (-16.02% since start). From 20 Oct: one SPY put spread a week (selling insurance on the S&P 500), plus calls and put spreads on account D's insider signals. Bearish playbooks paused (no tested bearish signal); positions opened before keep their own exit rules.
+Updated 2026-12-28 12:53 UTC. **Equity $83,990** (-16.01% since start). From 20 Oct: one SPY put spread a week (selling insurance on the S&P 500), plus calls and put spreads on account D's insider signals. Bearish playbooks paused (no tested bearish signal); positions opened before keep their own exit rules.
 
 Active playbooks: spy_put_spread, long_call, bull_put_spread; stock signals from account D.
 
@@ -10,7 +10,7 @@ Active playbooks: spy_put_spread, long_call, bull_put_spread; stock signals from
 | long_put | 0 | 6 | $-1,046 | $+0 | 2 / 6 |
 | bull_put_spread | 3 | 18 | $-8,989 | $-1,070 | 5 / 18 |
 | bear_call_spread | 0 | 6 | $-317 | $+0 | 4 / 6 |
-| spy_put_spread | 2 | 8 | $-896 | $+456 | 3 / 8 |
+| spy_put_spread | 2 | 8 | $-896 | $+447 | 3 / 8 |
 
 ## Open positions
 
@@ -25,7 +25,7 @@ Active playbooks: spy_put_spread, long_call, bull_put_spread; stock signals from
 
 ## Alpaca vs book
 
-Alpaca values the positions at $3,454; at the quotes' mid they are worth $5,320 (difference $-1,866).
+Alpaca values the positions at $3,467; at the quotes' mid they are worth $5,310 (difference $-1,844).
 
 | leg | Alpaca qty | Alpaca value | value at mid | check |
 |---|---|---|---|---|
@@ -38,6 +38,6 @@ Alpaca values the positions at $3,454; at the quotes' mid they are worth $5,320 
 | PLD270115C00125000 | 5 | $4,150 | $4,375 | ok |
 | PLD270115P00120000 | 6 | $60 | $120 | ok |
 | SPY270115P00635000 | 1 | $33 | $40 | ok |
-| SPY270115P00662000 | -1 | $-69 | $-60 | ok |
-| SPY270122P00679000 | 1 | $134 | $150 | ok |
-| SPY270122P00706000 | -1 | $-334 | $-315 | ok |
+| SPY270115P00662000 | -1 | $-68 | $-65 | ok |
+| SPY270122P00679000 | 1 | $134 | $146 | ok |
+| SPY270122P00706000 | -1 | $-322 | $-316 | ok |
