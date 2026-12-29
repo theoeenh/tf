@@ -34,7 +34,8 @@
    "max_loss": 1270.0,
    "desc": "IESC Jan 15 2027 180 Call, delta +0.50",
    "opened": "2026-12-15 16:53",
-   "id": "long_call-IESC-2026-12-15"
+   "id": "long_call-IESC-2026-12-15",
+   "partial": 0.0
   },
   {
    "playbook": "bull_put_spread",
