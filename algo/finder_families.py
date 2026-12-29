@@ -1609,6 +1609,23 @@ def washout_value_leaders(prices: dict, drop: float = 0.2, bounce: int = 5, with
     return _keep_fund(sig, prices, feature, min_rank)
 
 
+def event_union(prices: dict, parts: int = 4, gap: int = 60) -> dict:
+    """Against the luck check, one book of the strongest S&P 1500 versions whose triggers have nothing in
+    common, fixed as scored: washout_wave_fund (a washed-out sector turns up during the insider wave, its
+    cheap half; ICIR +1.40), insider_accumulation (insiders buy and big volume follows; t 2.54),
+    sector_washout_leaders (a deep washout's stocks that fell least; t 2.57) and
+    insider_opportunistic_low_short (an opportunistic insider cluster short sellers do not bet against;
+    t 2.92), the first `parts` of them. Every idea stalls at t 2.6 to 2.9 against a bar of 3.40 for want of
+    trades: unrelated events on other days add independent bets, and calm_union reached 3.05 this way in
+    one sector. One buy per stock per `gap` sessions; each part uses data up to its own signal day.
+    Written down before scoring (2026-12-29), a few versions."""
+    comps = [lambda q: washout_wave_fund(q, drop=0.14, bounce=6, window=20, top=0.3, feature="f_ey", min_rank=0.5),
+             lambda q: insider_accumulation(q, buyers=2, volume=3.5),
+             lambda q: sector_washout_leaders(q, drop=0.21, bounce=5, within=0.5),
+             lambda q: insider_opportunistic_low_short(q, buyers=3, max_rank=0.3)][:parts]
+    return _one_per_gap([f(prices) for f in comps], prices, gap)
+
+
 def sector_washout_wave_rising(prices: dict, drop: float = 0.14, bounce: int = 6, window: int = 20,
                                top: float = 0.3, rise: int = 10) -> dict:
     """sector_washout_market_wave (the best idea, ICIR +1.33) on the days the insider wave is building only:
@@ -2626,4 +2643,7 @@ WIDE_FAMILIES = {
                                "min_rank": [0.5]},
                               {"rules": ["hold 40 days", "trailing 3 ATR, out in 60 days"],
                                "segments": ["sp1500"], "trend": False}),
+    "event_union": (event_union, {"parts": [2, 4], "gap": [60]},
+                    {"rules": ["hold 40 days", "trailing 3 ATR, out in 60 days"],
+                     "segments": ["sp1500"], "trend": False}),
 }

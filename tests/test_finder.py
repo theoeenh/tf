@@ -1667,6 +1667,35 @@ def test_calm_union_takes_each_part_once_per_gap(monkeypatch):
     assert list(np.flatnonzero(two["S1"].to_numpy())) == [10, 150]
 
 
+def test_event_union_takes_each_part_once_per_gap_with_its_fixed_version(monkeypatch):
+    """2026-12-29: the union of the highest-t versions whose triggers differ (a washed-out sector's turn and
+    an insider purchase the market confirms or that comes from an opportunistic buyer), each fixed, the
+    first `parts` of them; one buy per stock per `gap` sessions. Each part keeps its own past-data test."""
+    from algo import finder_families as ff
+
+    days = pd.bdate_range("2024-01-01", periods=200)
+    prices = {"S1": pd.DataFrame({"Close": pd.Series(100.0, index=days)})}
+    on = {"washout_wave_fund": [10, 150], "insider_accumulation": [30, 100],
+          "sector_washout_leaders": [40], "insider_opportunistic_low_short": [175]}
+    seen = {}
+
+    def fake(name):
+        def f(p, **k):
+            seen[name] = k
+            return {a: pd.Series(np.isin(np.arange(len(p[a])), on[name]).astype(int), p[a].index) for a in p}
+        return f
+
+    for name in on:
+        monkeypatch.setattr(ff, name, fake(name))
+    two = ff.event_union(prices, parts=2, gap=60)                     # the washout and the accumulation only
+    assert list(np.flatnonzero(two["S1"].to_numpy())) == [10, 100]   # 30 within 60 of 10; 150 of 100
+    assert set(seen) == {"washout_wave_fund", "insider_accumulation"}
+    four = ff.event_union(prices, parts=4, gap=60)
+    assert list(np.flatnonzero(four["S1"].to_numpy())) == [10, 100, 175]      # 40 within 60 of 10
+    assert seen["washout_wave_fund"]["feature"] == "f_ey" and seen["insider_accumulation"]["volume"] == 3.5
+    assert "event_union" in ff.WIDE_FAMILIES
+
+
 def test_sector_washout_insider_keeps_the_sector_names_an_insider_bought_before_the_turn(monkeypatch):
     """2026-12-15: on sector_washout's day, only the stocks with an open-market insider purchase in the last
     `window` sessions up to that day. A purchase older than the window, or one filed after the turn, buys
