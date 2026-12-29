@@ -19,25 +19,6 @@
    "id": "long_call-DOCN-2026-12-14"
   },
   {
-   "playbook": "long_call",
-   "underlying": "IESC",
-   "source": "D",
-   "legs": [
-    {
-     "symbol": "IESC270115C00180000",
-     "qty": 1,
-     "price": 12.5
-    }
-   ],
-   "expiry": "2027-01-15",
-   "cost": 1250.0,
-   "max_loss": 1270.0,
-   "desc": "IESC Jan 15 2027 180 Call, delta +0.50",
-   "opened": "2026-12-15 16:53",
-   "id": "long_call-IESC-2026-12-15",
-   "partial": 0.0
-  },
-  {
    "playbook": "bull_put_spread",
    "underlying": "PLD",
    "source": "D",
@@ -149,6 +130,46 @@
    "desc": "sell 706 / buy 679 puts, 2027-01-22, credit 2.91 on width 27",
    "opened": "2026-12-22 16:17",
    "id": "spy_put_spread-SPY-2026-12-22"
+  },
+  {
+   "playbook": "long_call",
+   "underlying": "HOOD",
+   "source": "D",
+   "legs": [
+    {
+     "symbol": "HOOD270205C00071000",
+     "qty": 3,
+     "price": 7.15
+    }
+   ],
+   "expiry": "2027-02-05",
+   "cost": 2145.0000000000005,
+   "max_loss": 2160.0,
+   "desc": "HOOD Feb 05 2027 71 Call, delta +0.61",
+   "opened": "2026-12-29 15:24",
+   "id": "long_call-HOOD-2026-12-29"
+  },
+  {
+   "playbook": "spy_put_spread",
+   "underlying": "SPY",
+   "legs": [
+    {
+     "symbol": "SPY270205P00689000",
+     "qty": 1,
+     "price": 2.82
+    },
+    {
+     "symbol": "SPY270205P00716000",
+     "qty": -1,
+     "price": 5.78
+    }
+   ],
+   "expiry": "2027-02-05",
+   "cost": -296.0,
+   "max_loss": 2414.0,
+   "desc": "sell 716 / buy 689 puts, 2027-02-05, credit 2.86 on width 27",
+   "opened": "2026-12-29 15:24",
+   "id": "spy_put_spread-SPY-2026-12-29"
   }
  ],
  "closed": [
@@ -1548,6 +1569,31 @@
    "closed": "2026-12-28 15:24",
    "why_closed": "18 days to expiry",
    "pnl": 349.00000000000006
+  },
+  {
+   "playbook": "long_call",
+   "underlying": "IESC",
+   "source": "D",
+   "legs": [
+    {
+     "symbol": "IESC270115C00180000",
+     "qty": 1,
+     "price": 12.5
+    }
+   ],
+   "expiry": "2027-01-15",
+   "cost": 1250.0,
+   "max_loss": 1270.0,
+   "desc": "IESC Jan 15 2027 180 Call, delta +0.50",
+   "opened": "2026-12-15 16:53",
+   "id": "long_call-IESC-2026-12-15",
+   "partial": 0.0,
+   "done_legs": [
+    "IESC270115C00180000"
+   ],
+   "closed": "2026-12-29 15:24",
+   "why_closed": "account D closed the stock",
+   "pnl": -840.0
   }
  ]
 }
