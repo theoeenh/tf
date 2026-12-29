@@ -1,0 +1,223 @@
+[
+ {
+  "asset": "BTC",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "US jobs report listed for Fri 1 Jan (New Year's Day, a market holiday: the date is approximate)"
+  ],
+  "reasoning": "No view. Up 4.2% in a week, below its 200-day average; headlines are opinion and history pieces on rebounds. No edge. Futures are lower before the bell as traders assess the US strikes on Cuba; that is known news, in the open price. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "ETH",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "US jobs report listed for Fri 1 Jan (New Year's Day, a market holiday: the date is approximate)"
+  ],
+  "reasoning": "No view. Up 3.2% in a week, below its 200-day average; a proposal to unwind $477M of loans on a lending protocol is about one platform. No edge. Futures are lower before the bell as traders assess the US strikes on Cuba; that is known news, in the open price. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "SOL",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "US jobs report listed for Fri 1 Jan (New Year's Day, a market holiday: the date is approximate)"
+  ],
+  "reasoning": "No view. Up 1.5% in a week, below its 200-day average; market recaps only. Its news data stops on 5 Dec. Futures are lower before the bell as traders assess the US strikes on Cuba; that is known news, in the open price. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "NVDA",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "US jobs report listed for Fri 1 Jan (New Year's Day, a market holiday: the date is approximate)"
+  ],
+  "reasoning": "No view. Flat in a week, down 4.8% in a month, below its 200-day average; opinion pieces on both sides. No edge. Futures are lower before the bell as traders assess the US strikes on Cuba; that is known news, in the open price. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "TSLA",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "Q4 deliveries report (early January)",
+   "US jobs report listed for Fri 1 Jan (New Year's Day, a market holiday: the date is approximate)"
+  ],
+  "reasoning": "No view. Down 1.9% in a week, above its 200-day average; US regulators widened a door-handle investigation to five models, a possible recall. A risk, but its size is unknown. Futures are lower before the bell as traders assess the US strikes on Cuba; that is known news, in the open price. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "GOLD",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "US jobs report listed for Fri 1 Jan (New Year's Day, a market holiday: the date is approximate)"
+  ],
+  "reasoning": "No view. Down 1.5% in a week, below its 200-day average; personal-finance stories only. Futures are lower before the bell as traders assess the US strikes on Cuba; that is known news, in the open price. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "SILVER",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "US jobs report listed for Fri 1 Jan (New Year's Day, a market holiday: the date is approximate)"
+  ],
+  "reasoning": "No view. Down 2.1% in a week, below its 200-day average; old explainer headlines. Futures are lower before the bell as traders assess the US strikes on Cuba; that is known news, in the open price. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "AAPL",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "US jobs report listed for Fri 1 Jan (New Year's Day, a market holiday: the date is approximate)"
+  ],
+  "reasoning": "No view. Up 1.8% in a week, above its 200-day average; a headline calls momentum neutral at a decision point. No edge. Futures are lower before the bell as traders assess the US strikes on Cuba; that is known news, in the open price. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "MSFT",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "US jobs report listed for Fri 1 Jan (New Year's Day, a market holiday: the date is approximate)"
+  ],
+  "reasoning": "No view. Up 2.6% in a week, down 5.3% in a month; an analyst's bullish target and policy talk on offshoring jobs point both ways. Futures are lower before the bell as traders assess the US strikes on Cuba; that is known news, in the open price. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "AMZN",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "US jobs report listed for Fri 1 Jan (New Year's Day, a market holiday: the date is approximate)"
+  ],
+  "reasoning": "No view. Up 12% in a month, above its 200-day average; opinion on its AI spending and a stake's value. No edge. Futures are lower before the bell as traders assess the US strikes on Cuba; that is known news, in the open price. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "META",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "US jobs report listed for Fri 1 Jan (New Year's Day, a market holiday: the date is approximate)"
+  ],
+  "reasoning": "No view. Up 20% in a month, above its 200-day average; a headline raises an accounting risk on AI chips, an opinion piece, not a filing. Futures are lower before the bell as traders assess the US strikes on Cuba; that is known news, in the open price. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "GOOGL",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "US jobs report listed for Fri 1 Jan (New Year's Day, a market holiday: the date is approximate)"
+  ],
+  "reasoning": "No view. Up 2.7% in a week, below its 200-day average; general AI headlines. Futures are lower before the bell as traders assess the US strikes on Cuba; that is known news, in the open price. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "AMD",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "US jobs report listed for Fri 1 Jan (New Year's Day, a market holiday: the date is approximate)"
+  ],
+  "reasoning": "No view. Down 5.6% in a week after up 19% in a month, above its 200-day average; year-end winner lists and opinion. No edge. Futures are lower before the bell as traders assess the US strikes on Cuba; that is known news, in the open price. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "AVGO",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "US jobs report listed for Fri 1 Jan (New Year's Day, a market holiday: the date is approximate)"
+  ],
+  "reasoning": "No view. Up 35% in a month with a donchian-trend buy signal; bullish headlines, but the run is in the price and a headline flags rising debt. Futures are lower before the bell as traders assess the US strikes on Cuba; that is known news, in the open price. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "NFLX",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "US jobs report listed for Fri 1 Jan (New Year's Day, a market holiday: the date is approximate)"
+  ],
+  "reasoning": "No view. Up 5.0% in a week, below its 200-day average; opinion pieces only. Futures are lower before the bell as traders assess the US strikes on Cuba; that is known news, in the open price. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "JPM",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "US jobs report listed for Fri 1 Jan (New Year's Day, a market holiday: the date is approximate)"
+  ],
+  "reasoning": "No view. Up 2.4% in a week with an RSI-2 sell signal; the possible credit-card rate cap is a question raised, not a law. Futures are lower before the bell as traders assess the US strikes on Cuba; that is known news, in the open price. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "XOM",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "US jobs report listed for Fri 1 Jan (New Year's Day, a market holiday: the date is approximate)"
+  ],
+  "reasoning": "No view. Up 4.6% in a week, above its 200-day average; industry outlook pieces. No edge. Futures are lower before the bell as traders assess the US strikes on Cuba; that is known news, in the open price. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "COIN",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "US jobs report listed for Fri 1 Jan (New Year's Day, a market holiday: the date is approximate)"
+  ],
+  "reasoning": "No view. Up 4.7% in a week, below its 200-day average; a broker cut its price target and the Christmas Day theft is put at about $86M. Mostly known news. Futures are lower before the bell as traders assess the US strikes on Cuba; that is known news, in the open price. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "QQQ",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "US jobs report listed for Fri 1 Jan (New Year's Day, a market holiday: the date is approximate)"
+  ],
+  "reasoning": "No view. Flat in a week, below its 200-day average; fund explainers only. Futures are lower before the bell as traders assess the US strikes on Cuba; that is known news, in the open price. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "IWM",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "US jobs report listed for Fri 1 Jan (New Year's Day, a market holiday: the date is approximate)"
+  ],
+  "reasoning": "No view. Flat in a week, below its 200-day average; opinion headlines only. Futures are lower before the bell as traders assess the US strikes on Cuba; that is known news, in the open price. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "TLT",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "US jobs report listed for Fri 1 Jan (New Year's Day, a market holiday: the date is approximate)"
+  ],
+  "reasoning": "No view. Down 0.8% in a week, below its 200-day average; a large fund bought a Treasury ETF, a single holder's trade. Futures are lower before the bell as traders assess the US strikes on Cuba; that is known news, in the open price. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "USO",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "US jobs report listed for Fri 1 Jan (New Year's Day, a market holiday: the date is approximate)"
+  ],
+  "reasoning": "No view. Down 0.8% in a week, above its 200-day average; energy sector updates only. Futures are lower before the bell as traders assess the US strikes on Cuba; that is known news, in the open price. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ }
+]
