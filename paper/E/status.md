@@ -1,14 +1,14 @@
 # E – Insider clusters (Industrials)
 
 Strategy: `5aca4825d9` insider_cluster(buyers=3, days=90) | stop_atr=2.5, rr=None, max_bars=60 | no trend filter | sector Industrials, daily
-Started 2026-10-05 with $100,000. Data through 2026-12-29. **Equity $99,346** (-0.65%).
+Started 2026-10-05 with $100,000. Data through 2026-12-30. **Equity $99,247** (-0.75%).
 
 Early test of the finder's best candidate (13/14 checks, NOT graduated: it fails the luck check): buy an Industrials stock (S&P 1500) the day 3+ insiders have bought it in the open market within 90 days, hold 60 sessions, stop 2.5 ATR, 0.4% of equity at risk per trade. User's go 2026-10-05.
 
 ## Open positions
 
-- **ETN** 8.51 shares, entry 328.55, stop 281.64, now 333.16 (+0.10R)
-- **KMT** 106.21 shares, entry 24.01, stop 20.24, now 25.06 (+0.28R)
+- **ETN** 8.51 shares, entry 328.55, stop 281.64, now 331.14 (+0.06R)
+- **KMT** 106.21 shares, entry 24.01, stop 20.24, now 24.29 (+0.08R)
 
 ## New signals (bought at the next open)
 
