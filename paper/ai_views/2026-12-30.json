@@ -1,0 +1,246 @@
+[
+ {
+  "asset": "BTC",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "Fed meeting minutes (Wed 30 Dec)",
+   "US jobs report listed for Fri 1 Jan (New Year's Day, a market holiday: the date is approximate)"
+  ],
+  "reasoning": "No view. Down 2.3% in a week, below its 200-day average; headlines are year-end opinion pieces. No edge. Futures are mixed before the bell ahead of the Fed's meeting minutes today; the minutes describe a past meeting. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "ETH",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "Fed meeting minutes (Wed 30 Dec)",
+   "US jobs report listed for Fri 1 Jan (New Year's Day, a market holiday: the date is approximate)"
+  ],
+  "reasoning": "No view. Down 1.5% in a week, below its 200-day average; a fund issuer is closing some crypto ETFs, small for the market. Futures are mixed before the bell ahead of the Fed's meeting minutes today; the minutes describe a past meeting. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "SOL",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "Fed meeting minutes (Wed 30 Dec)",
+   "US jobs report listed for Fri 1 Jan (New Year's Day, a market holiday: the date is approximate)"
+  ],
+  "reasoning": "No view. Down 3.2% in a week, below its 200-day average; the Coinbase theft used fake Solana deposits and a Solana lender is closing. Mixed, small. Its news data stops on 5 Dec. Futures are mixed before the bell ahead of the Fed's meeting minutes today; the minutes describe a past meeting. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "NVDA",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "CES (early January)",
+   "Fed meeting minutes (Wed 30 Dec)",
+   "US jobs report listed for Fri 1 Jan (New Year's Day, a market holiday: the date is approximate)"
+  ],
+  "reasoning": "No view. Down 6.7% in a month, below its 200-day average; opinion pieces both ways before CES. No edge. Futures are mixed before the bell ahead of the Fed's meeting minutes today; the minutes describe a past meeting. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "TSLA",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "Q4 deliveries report (early January)",
+   "Fed meeting minutes (Wed 30 Dec)",
+   "US jobs report listed for Fri 1 Jan (New Year's Day, a market holiday: the date is approximate)"
+  ],
+  "reasoning": "No view. Down 1.9% in a week, above its 200-day average; a possible recall of 3.7 million vehicles over door handles against talk of record annual sales. Mixed; the size of the recall cost is unknown. Futures are mixed before the bell ahead of the Fed's meeting minutes today; the minutes describe a past meeting. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "GOLD",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "Fed meeting minutes (Wed 30 Dec)",
+   "US jobs report listed for Fri 1 Jan (New Year's Day, a market holiday: the date is approximate)"
+  ],
+  "reasoning": "No view. Down 2.1% in a week, below its 200-day average; personal-finance stories only. Futures are mixed before the bell ahead of the Fed's meeting minutes today; the minutes describe a past meeting. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "SILVER",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "Fed meeting minutes (Wed 30 Dec)",
+   "US jobs report listed for Fri 1 Jan (New Year's Day, a market holiday: the date is approximate)"
+  ],
+  "reasoning": "No view. Down 2.2% in a week, below its 200-day average; old explainer headlines. Futures are mixed before the bell ahead of the Fed's meeting minutes today; the minutes describe a past meeting. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "AAPL",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "Fed meeting minutes (Wed 30 Dec)",
+   "US jobs report listed for Fri 1 Jan (New Year's Day, a market holiday: the date is approximate)"
+  ],
+  "reasoning": "No view. Flat in a week, above its 200-day average; a report says it will pay about 30% more for phone memory, a cost already discussed for weeks. Futures are mixed before the bell ahead of the Fed's meeting minutes today; the minutes describe a past meeting. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "MSFT",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "Fed meeting minutes (Wed 30 Dec)",
+   "US jobs report listed for Fri 1 Jan (New Year's Day, a market holiday: the date is approximate)"
+  ],
+  "reasoning": "No view. Flat in a week, down 6.3% in a month; opinion and valuation pieces. Futures are mixed before the bell ahead of the Fed's meeting minutes today; the minutes describe a past meeting. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "AMZN",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "Fed meeting minutes (Wed 30 Dec)",
+   "US jobs report listed for Fri 1 Jan (New Year's Day, a market holiday: the date is approximate)"
+  ],
+  "reasoning": "No view. Up 1.6% in a week, above its 200-day average; a 20-year nuclear power deal and opinion pieces. No edge. Futures are mixed before the bell ahead of the Fed's meeting minutes today; the minutes describe a past meeting. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "META",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "Fed meeting minutes (Wed 30 Dec)",
+   "US jobs report listed for Fri 1 Jan (New Year's Day, a market holiday: the date is approximate)"
+  ],
+  "reasoning": "No view. Flat in a week after +15% in a month; antitrust talk and a hearing with other AI chiefs in Congress are risks without a date or decision. Futures are mixed before the bell ahead of the Fed's meeting minutes today; the minutes describe a past meeting. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "GOOGL",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "Fed meeting minutes (Wed 30 Dec)",
+   "US jobs report listed for Fri 1 Jan (New Year's Day, a market holiday: the date is approximate)"
+  ],
+  "reasoning": "No view. Down 1.6% in a week, below its 200-day average; general AI opinion pieces. Futures are mixed before the bell ahead of the Fed's meeting minutes today; the minutes describe a past meeting. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "AMD",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "Fed meeting minutes (Wed 30 Dec)",
+   "US jobs report listed for Fri 1 Jan (New Year's Day, a market holiday: the date is approximate)"
+  ],
+  "reasoning": "No view. Down 5.5% in a week after +12% in a month, above its 200-day average; comparison pieces only. Futures are mixed before the bell ahead of the Fed's meeting minutes today; the minutes describe a past meeting. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "AVGO",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "Fed meeting minutes (Wed 30 Dec)",
+   "US jobs report listed for Fri 1 Jan (New Year's Day, a market holiday: the date is approximate)"
+  ],
+  "reasoning": "No view. Up 28% in a month; a report says it is lending Oracle $15.7B to buy chips, a sale financed by itself. Bullish headlines, but the run is in the price. Futures are mixed before the bell ahead of the Fed's meeting minutes today; the minutes describe a past meeting. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "NFLX",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "Fed meeting minutes (Wed 30 Dec)",
+   "US jobs report listed for Fri 1 Jan (New Year's Day, a market holiday: the date is approximate)"
+  ],
+  "reasoning": "No view. Flat in a week, below its 200-day average; opinion pieces only. Futures are mixed before the bell ahead of the Fed's meeting minutes today; the minutes describe a past meeting. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "JPM",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "Fed meeting minutes (Wed 30 Dec)",
+   "US jobs report listed for Fri 1 Jan (New Year's Day, a market holiday: the date is approximate)"
+  ],
+  "reasoning": "No view. Up 1.7% in a week, below its 200-day average; headlines are conference listings. No edge. Futures are mixed before the bell ahead of the Fed's meeting minutes today; the minutes describe a past meeting. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "XOM",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "Fed meeting minutes (Wed 30 Dec)",
+   "US jobs report listed for Fri 1 Jan (New Year's Day, a market holiday: the date is approximate)"
+  ],
+  "reasoning": "No view. Up 4.5% in a week, above its 200-day average; one history piece on Venezuela. No edge. Futures are mixed before the bell ahead of the Fed's meeting minutes today; the minutes describe a past meeting. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "COIN",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "Fed meeting minutes (Wed 30 Dec)",
+   "US jobs report listed for Fri 1 Jan (New Year's Day, a market holiday: the date is approximate)"
+  ],
+  "reasoning": "No view. Down 9.9% in a month, below its 200-day average; a judge froze approvals for its stock perpetuals and the Christmas theft is put at $87.5M. Negative, but known and priced. Futures are mixed before the bell ahead of the Fed's meeting minutes today; the minutes describe a past meeting. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "QQQ",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "Fed meeting minutes (Wed 30 Dec)",
+   "US jobs report listed for Fri 1 Jan (New Year's Day, a market holiday: the date is approximate)"
+  ],
+  "reasoning": "No view. Flat in a week, below its 200-day average; year-review pieces. Futures are mixed before the bell ahead of the Fed's meeting minutes today; the minutes describe a past meeting. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "IWM",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "Fed meeting minutes (Wed 30 Dec)",
+   "US jobs report listed for Fri 1 Jan (New Year's Day, a market holiday: the date is approximate)"
+  ],
+  "reasoning": "No view. Flat in a week, below its 200-day average; no news of its own. Futures are mixed before the bell ahead of the Fed's meeting minutes today; the minutes describe a past meeting. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "TLT",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "Fed meeting minutes (Wed 30 Dec)",
+   "US jobs report listed for Fri 1 Jan (New Year's Day, a market holiday: the date is approximate)"
+  ],
+  "reasoning": "No view. Down 0.7% in a week, below its 200-day average; the Fed minutes could move rates, in either direction. Futures are mixed before the bell ahead of the Fed's meeting minutes today; the minutes describe a past meeting. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "USO",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "Fed meeting minutes (Wed 30 Dec)",
+   "US jobs report listed for Fri 1 Jan (New Year's Day, a market holiday: the date is approximate)"
+  ],
+  "reasoning": "No view. Down 3.5% in a week, now below its 200-day average; no news of its own. Futures are mixed before the bell ahead of the Fed's meeting minutes today; the minutes describe a past meeting. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ }
+]
