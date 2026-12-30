@@ -1696,6 +1696,34 @@ def test_event_union_takes_each_part_once_per_gap_with_its_fixed_version(monkeyp
     assert "event_union" in ff.WIDE_FAMILIES
 
 
+def test_washout_pullback_buys_each_stock_on_its_first_close_under_the_turn_day_close(monkeypatch):
+    """2026-12-30: after a sector washout's turn day, each stock is bought on the first day within `wait`
+    sessions that it closes below its close of the turn day (its own pullback), not on the turn day itself,
+    so the sector's entries spread over several days. No pullback in time, no trade; closes up to the entry
+    day only, so later prices change nothing before."""
+    from algo import finder_families as ff
+
+    days = pd.bdate_range("2024-01-01", periods=200)
+    up = np.r_[np.full(101, 50.0), [51, 52, 53, 49.5], np.full(95, 49.0)]            # dips below 50 on day 104
+    late = np.r_[np.full(101, 50.0), np.full(20, 51.0), [48.0], np.full(78, 47.0)]    # only on day 121: too late
+    prices = {"X": pd.DataFrame({"Close": pd.Series(up, index=days)}),
+              "Y": pd.DataFrame({"Close": pd.Series(late, index=days)})}
+    seen = {}
+
+    def washout(p, drop, bounce):
+        seen["args"] = (drop, bounce)
+        return {a: pd.Series((p[a].index == days[100]).astype(int), p[a].index) for a in p}
+
+    monkeypatch.setattr(ff, "sector_washout", washout)
+    out = ff.washout_pullback(prices, drop=0.14, bounce=6, wait=15)
+    assert seen["args"] == (0.14, 6)
+    assert list(np.flatnonzero(out["X"].to_numpy())) == [104]
+    assert out["Y"].sum() == 0                                                         # day 121 is past 100 + 15
+    part = ff.washout_pullback({a: df.iloc[:105] for a, df in prices.items()}, drop=0.14, bounce=6, wait=15)
+    assert (out["X"].iloc[:105] == part["X"]).all()
+    assert "washout_pullback" in ff.WIDE_FAMILIES
+
+
 def test_sector_washout_insider_keeps_the_sector_names_an_insider_bought_before_the_turn(monkeypatch):
     """2026-12-15: on sector_washout's day, only the stocks with an open-market insider purchase in the last
     `window` sessions up to that day. A purchase older than the window, or one filed after the turn, buys

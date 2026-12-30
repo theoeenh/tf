@@ -1609,6 +1609,28 @@ def washout_value_leaders(prices: dict, drop: float = 0.2, bounce: int = 5, with
     return _keep_fund(sig, prices, feature, min_rank)
 
 
+def washout_pullback(prices: dict, drop: float = 0.14, bounce: int = 6, wait: int = 15) -> dict:
+    """sector_washout's trades, each on the stock's own pullback: after a washed-out sector's turn day (its
+    median stock lost at least `drop` over 60 sessions and its median `bounce`-day return turns positive),
+    buy each of its stocks on the first day within `wait` sessions that it closes below its close of the
+    turn day; no pullback in time, no trade. The washouts buy a whole sector on one day, so their returns
+    come in lumps (kurtosis 40-55), which the luck check's t-statistic punishes; entries on each stock's own
+    day spread the same bets over time, at a lower price. Closes up to the entry day only. Written down
+    before scoring (2026-12-30), a few versions."""
+    base = sector_washout(prices, drop=drop, bounce=bounce)
+    out = {}
+    for a, s in base.items():
+        close = prices[a]["Close"].to_numpy(float)
+        on = s.reindex(prices[a].index).fillna(0).to_numpy()
+        sig = np.zeros(len(close), int)
+        for i in np.flatnonzero(on):
+            j = next((k for k in range(i + 1, min(i + wait + 1, len(close))) if close[k] < close[i]), None)
+            if j is not None:
+                sig[j] = 1
+        out[a] = pd.Series(sig, prices[a].index)
+    return out
+
+
 def event_union(prices: dict, parts: int = 4, gap: int = 60) -> dict:
     """Against the luck check, one book of the strongest S&P 1500 versions whose triggers have nothing in
     common, fixed as scored: washout_wave_fund (a washed-out sector turns up during the insider wave, its
@@ -2646,4 +2668,7 @@ WIDE_FAMILIES = {
     "event_union": (event_union, {"parts": [2, 4], "gap": [60]},
                     {"rules": ["hold 40 days", "trailing 3 ATR, out in 60 days"],
                      "segments": ["sp1500"], "trend": False}),
+    "washout_pullback": (washout_pullback, {"drop": [0.14, 0.2], "bounce": [6], "wait": [10, 20]},
+                         {"rules": ["hold 40 days", "trailing 3 ATR, out in 60 days"],
+                          "segments": ["sp1500"], "trend": False}),
 }
