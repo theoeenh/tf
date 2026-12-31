@@ -19,33 +19,6 @@
    "id": "long_call-DOCN-2026-12-14"
   },
   {
-   "playbook": "bull_put_spread",
-   "underlying": "PLD",
-   "source": "D",
-   "legs": [
-    {
-     "symbol": "PLD270115P00120000",
-     "qty": 6,
-     "price": 1.2
-    },
-    {
-     "symbol": "PLD270115P00125000",
-     "qty": -6,
-     "price": 2.4
-    }
-   ],
-   "expiry": "2027-01-15",
-   "cost": -719.9999999999999,
-   "max_loss": 2322.0,
-   "desc": "sell 125 / buy 120 puts, 2027-01-15, credit 1.13 on width 5",
-   "opened": "2026-12-15 17:23",
-   "id": "bull_put_spread-PLD-2026-12-15",
-   "partial": -450.0,
-   "done_legs": [
-    "PLD270115P00125000"
-   ]
-  },
-  {
    "playbook": "long_call",
    "underlying": "PLD",
    "source": "D",
@@ -1594,6 +1567,37 @@
    "closed": "2026-12-29 15:24",
    "why_closed": "account D closed the stock",
    "pnl": -840.0
+  },
+  {
+   "playbook": "bull_put_spread",
+   "underlying": "PLD",
+   "source": "D",
+   "legs": [
+    {
+     "symbol": "PLD270115P00120000",
+     "qty": 6,
+     "price": 1.2
+    },
+    {
+     "symbol": "PLD270115P00125000",
+     "qty": -6,
+     "price": 2.4
+    }
+   ],
+   "expiry": "2027-01-15",
+   "cost": -719.9999999999999,
+   "max_loss": 2322.0,
+   "desc": "sell 125 / buy 120 puts, 2027-01-15, credit 1.13 on width 5",
+   "opened": "2026-12-15 17:23",
+   "id": "bull_put_spread-PLD-2026-12-15",
+   "partial": -450.0,
+   "done_legs": [
+    "PLD270115P00125000",
+    "PLD270115P00120000"
+   ],
+   "closed": "2026-12-31 20:32",
+   "why_closed": "half the credit earned (buy back $306 vs $720 received)",
+   "pnl": 449.9999999999999
   }
  ]
 }
