@@ -1696,6 +1696,34 @@ def test_event_union_takes_each_part_once_per_gap_with_its_fixed_version(monkeyp
     assert "event_union" in ff.WIDE_FAMILIES
 
 
+def test_smooth_event_union_takes_each_part_once_per_gap(monkeypatch):
+    """2026-12-31: event_union with the deep washout entered on each stock's own pullback (washout_pullback)
+    in place of the one-day sector buys, plus the two insider parts; the first `parts` of them, one buy per
+    stock per `gap` sessions, each part fixed as scored."""
+    from algo import finder_families as ff
+
+    days = pd.bdate_range("2024-01-01", periods=200)
+    prices = {"S1": pd.DataFrame({"Close": pd.Series(100.0, index=days)})}
+    on = {"washout_pullback": [10, 150], "insider_accumulation": [30, 100], "insider_opportunistic_low_short": [175]}
+    seen = {}
+
+    def fake(name):
+        def f(p, **k):
+            seen[name] = k
+            return {a: pd.Series(np.isin(np.arange(len(p[a])), on[name]).astype(int), p[a].index) for a in p}
+        return f
+
+    for name in on:
+        monkeypatch.setattr(ff, name, fake(name))
+    two = ff.smooth_event_union(prices, parts=2, gap=60)
+    assert list(np.flatnonzero(two["S1"].to_numpy())) == [10, 100]   # 30 within 60 of 10; 150 of 100
+    assert set(seen) == {"washout_pullback", "insider_accumulation"}
+    three = ff.smooth_event_union(prices, parts=3, gap=60)
+    assert list(np.flatnonzero(three["S1"].to_numpy())) == [10, 100, 175]
+    assert seen["washout_pullback"] == {"drop": 0.2, "bounce": 6, "wait": 10}
+    assert "smooth_event_union" in ff.WIDE_FAMILIES
+
+
 def test_washout_pullback_buys_each_stock_on_its_first_close_under_the_turn_day_close(monkeypatch):
     """2026-12-30: after a sector washout's turn day, each stock is bought on the first day within `wait`
     sessions that it closes below its close of the turn day (its own pullback), not on the turn day itself,

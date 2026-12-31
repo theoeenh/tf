@@ -1631,6 +1631,20 @@ def washout_pullback(prices: dict, drop: float = 0.14, bounce: int = 6, wait: in
     return out
 
 
+def smooth_event_union(prices: dict, parts: int = 3, gap: int = 60) -> dict:
+    """event_union (the highest t-statistic so far, 3.26 against a bar of 3.40) with its washout bought on
+    each stock's own pullback (washout_pullback, deep washouts of 20%: 332 trades at +0.86R a trade, +0.65R in
+    validation) in place of the one-day sector buys, whose lumps the luck check punishes, plus its two insider
+    parts: insider_accumulation (insiders buy and heavy volume follows) and insider_opportunistic_low_short
+    (an opportunistic insider cluster short sellers do not bet against). The first `parts` of them, fixed as
+    scored; one buy per stock per `gap` sessions; each part uses data up to its own signal day. Written down
+    before scoring (2026-12-31), a few versions."""
+    comps = [lambda q: washout_pullback(q, drop=0.2, bounce=6, wait=10),
+             lambda q: insider_accumulation(q, buyers=2, volume=3.5),
+             lambda q: insider_opportunistic_low_short(q, buyers=3, max_rank=0.3)][:parts]
+    return _one_per_gap([f(prices) for f in comps], prices, gap)
+
+
 def event_union(prices: dict, parts: int = 4, gap: int = 60) -> dict:
     """Against the luck check, one book of the strongest S&P 1500 versions whose triggers have nothing in
     common, fixed as scored: washout_wave_fund (a washed-out sector turns up during the insider wave, its
@@ -2671,4 +2685,7 @@ WIDE_FAMILIES = {
     "washout_pullback": (washout_pullback, {"drop": [0.14, 0.2], "bounce": [6], "wait": [10, 20]},
                          {"rules": ["hold 40 days", "trailing 3 ATR, out in 60 days"],
                           "segments": ["sp1500"], "trend": False}),
+    "smooth_event_union": (smooth_event_union, {"parts": [2, 3], "gap": [60]},
+                           {"rules": ["hold 40 days", "trailing 3 ATR, out in 60 days"],
+                            "segments": ["sp1500"], "trend": False}),
 }
