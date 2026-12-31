@@ -3,12 +3,26 @@
   "asset": "SHY",
   "ticker": "SHY",
   "strategy": "trend_momentum",
-  "qty": 1120.8165643673249,
+  "qty": 746.7225948445034,
   "stop": null,
   "target": null,
-  "mark": 81.15,
+  "mark": 80.92,
   "entry": 80.94959063360048,
   "r": 0.0,
-  "bar": "2026-12-30"
+  "bar": "2026-12-31",
+  "pending": true
+ },
+ {
+  "asset": "VNQ",
+  "ticker": "VNQ",
+  "strategy": "trend_momentum",
+  "qty": 318.66254812159696,
+  "stop": null,
+  "target": null,
+  "mark": 94.81,
+  "entry": 94.81,
+  "r": 0.0,
+  "bar": "2026-12-31",
+  "pending": true
  }
 ]
