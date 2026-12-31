@@ -1,34 +1,33 @@
 # D – Insider + low short, bought at the open (timing test)
 
 Strategy: `1591c2bcb6` insider_low_short(buyers=1, max_rank=0.3) | stop_atr=3.0, rr=None, trail_atr=3.0, max_bars=60 | no trend filter | S&P 1500, daily
-Started 2026-10-12 with $100,000. Data through 2026-12-30. **Equity $91,933** (-8.07%).
+Started 2026-10-12 with $100,000. Data through 2026-12-31. **Equity $91,167** (-8.83%).
 
 Since 12 Oct 2026 the finder's most active 13/14 candidate (`1591c2bcb6`, NOT graduated: it fails the luck check): buy an S&P 1500 stock the day an insider buys it in the open market (first purchase in 90 days) while short sellers are not betting against it (20-day short share of off-exchange volume, FINRA, in the lowest 30% of the S&P 1500). Stop 3 ATR trailing, out after 60 sessions, 0.4% of equity at risk per trade. From 7 Dec 2026 (user's go 2026-12-06): the same rule as account A, so D tests the other buy timing: its buys go at the open, A's 15 minutes after it (from 16 Nov). Same stocks, same days: the fill against the paper's opening price is compared trade by trade (paper/research/2026-12-06-review.md). A finder graduate would take this account over.
 
 ## Open positions
 
-- **ADI** 7.18 shares, entry 362.80, stop 317.53, now 354.56 (-0.16R)
-- **ALG** 23.17 shares, entry 133.19, stop 137.28, now 137.66 (+0.28R)
-- **CIEN** 5.62 shares, entry 295.55, stop 242.68, now 261.11 (-0.52R)
-- **CMI** 7.92 shares, entry 438.64, stop 422.15, now 446.26 (+0.16R)
-- **CNH** 230.09 shares, entry 11.47, stop 11.26, now 11.73 (+0.15R)
-- **COHR** 5.59 shares, entry 229.86, stop 233.18, now 244.52 (+0.21R)
-- **DOCN** 14.94 shares, entry 78.98, stop 70.59, now 79.50 (+0.02R)
-- **ESE** 13.93 shares, entry 220.76, stop 208.09, now 221.10 (+0.01R)
-- **GLPI** 157.70 shares, entry 36.93, stop 35.94, now 36.54 (-0.17R)
-- **HOOD** 25.49 shares, entry 73.46, stop 65.09, now 70.28 (-0.21R)
-- **HSIC** 51.68 shares, entry 86.04, stop 81.21, now 84.78 (-0.17R)
-- **KDP** 119.81 shares, entry 31.88, stop 31.05, now 33.09 (+0.40R)
-- **KTOS** 55.14 shares, entry 31.74, stop 30.00, now 32.31 (+0.08R)
-- **MCHP** 36.37 shares, entry 63.04, stop 59.14, now 65.90 (+0.28R)
-- **NVT** 14.39 shares, entry 120.20, stop 106.05, now 118.37 (-0.07R)
-- **PLD** 51.49 shares, entry 122.67, stop 126.62, now 129.58 (+0.95R)
-- **SANM** 9.86 shares, entry 157.19, stop 158.26, now 171.99 (+0.38R)
-- **SF** 66.52 shares, entry 63.43, stop 60.73, now 63.33 (-0.02R)
-- **TFIN** 57.86 shares, entry 48.24, stop 46.19, now 48.42 (+0.03R)
-- **WAL** 60.11 shares, entry 59.79, stop 59.15, now 61.64 (+0.31R)
-- **WDC** 5.00 shares, entry 304.35, stop 318.91, now 352.82 (+0.66R)
-- **WMB** 53.23 shares, entry 65.37, stop 69.62, now 74.04 (+1.27R)
+- **ADI** 7.18 shares, entry 362.80, stop 319.00, now 350.52 (-0.24R)
+- **CIEN** 5.62 shares, entry 295.55, stop 244.08, now 254.40 (-0.62R)
+- **CMI** 7.92 shares, entry 438.64, stop 423.31, now 443.19 (+0.10R)
+- **CNH** 230.09 shares, entry 11.47, stop 11.27, now 11.57 (+0.06R)
+- **COHR** 5.59 shares, entry 229.86, stop 235.52, now 239.46 (+0.14R)
+- **DOCN** 14.94 shares, entry 78.98, stop 70.99, now 77.68 (-0.05R)
+- **ESE** 13.93 shares, entry 220.76, stop 208.37, now 216.82 (-0.15R)
+- **GLPI** 157.70 shares, entry 36.93, stop 35.94, now 36.38 (-0.24R)
+- **HOOD** 25.49 shares, entry 73.46, stop 65.23, now 69.96 (-0.24R)
+- **HSIC** 51.68 shares, entry 86.04, stop 81.26, now 83.75 (-0.31R)
+- **KDP** 119.81 shares, entry 31.88, stop 31.16, now 33.01 (+0.37R)
+- **KTOS** 55.14 shares, entry 31.74, stop 30.05, now 31.80 (+0.01R)
+- **MCHP** 36.37 shares, entry 63.04, stop 59.40, now 65.04 (+0.19R)
+- **NVT** 14.39 shares, entry 120.20, stop 106.39, now 115.95 (-0.15R)
+- **PLD** 51.49 shares, entry 122.67, stop 126.62, now 127.84 (+0.71R)
+- **SANM** 9.86 shares, entry 157.19, stop 158.27, now 166.32 (+0.24R)
+- **SF** 66.52 shares, entry 63.43, stop 60.73, now 62.54 (-0.16R)
+- **TFIN** 57.86 shares, entry 48.24, stop 46.29, now 48.33 (+0.01R)
+- **WAL** 60.11 shares, entry 59.79, stop 59.30, now 61.55 (+0.29R)
+- **WDC** 5.00 shares, entry 304.35, stop 320.72, now 346.05 (+0.57R)
+- **WMB** 53.23 shares, entry 65.37, stop 69.62, now 72.65 (+1.07R)
 
 ## New signals (bought at the next open)
 
@@ -76,3 +75,4 @@ None.
 - 2026-12-16 WY: -0.93R, $-366 (trail)
 - 2026-12-18 IOSP: -0.53R, $-209 (trail)
 - 2026-12-28 IESC: -0.28R, $-108 (trail)
+- 2026-12-31 ALG: +0.24R, $+88 (trail)
