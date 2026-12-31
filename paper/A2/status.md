@@ -1,35 +1,34 @@
 # A – Insiders + SPY
 
 Strategy: `1591c2bcb6` insider_low_short(buyers=1, max_rank=0.3) | stop_atr=3.0, rr=None, trail_atr=3.0, max_bars=60 | no trend filter | S&P 1500, daily
-Started 2026-10-23 with $94,600. Data through 2026-12-30. **Equity $88,375** (-6.58%).
+Started 2026-10-23 with $94,600. Data through 2026-12-31. **Equity $87,425** (-7.58%).
 
 From 26 Oct 2026 (user's go 2026-10-24; until then A traded the hourly ML system, now paper/ as a research book): account D's insider rule (`1591c2bcb6`, insider_low_short: an insider buys an S&P 1500 stock in the open market, short sellers are not betting against it; 3 ATR trailing stop, 60 sessions, 0.4% of equity at risk a trade), and the money the trades leave idle held in SPY. Backtest: 15.3% a year vs SPY 11.2% in 2017-2022 (Sharpe 0.72 vs 0.63), 27.1% vs 23.3% in 2023 to mid-2025 (Sharpe 1.32 vs 1.38): reports/2026-10-20-insider-spy/. Starts with A's paper equity at the switch.
 
 ## Open positions
 
-- **ADI** 6.88 shares, entry 362.80, stop 317.53, now 354.56 (-0.16R)
-- **ALG** 22.13 shares, entry 133.19, stop 137.28, now 137.66 (+0.28R)
-- **CIEN** 5.38 shares, entry 295.55, stop 242.68, now 261.11 (-0.52R)
-- **CMI** 7.58 shares, entry 438.64, stop 422.15, now 446.26 (+0.16R)
-- **CNH** 219.31 shares, entry 11.47, stop 11.26, now 11.73 (+0.15R)
-- **COHR** 5.34 shares, entry 229.86, stop 233.18, now 244.52 (+0.21R)
-- **DOCN** 14.27 shares, entry 78.98, stop 70.59, now 79.50 (+0.02R)
-- **ESE** 13.33 shares, entry 220.76, stop 208.09, now 221.10 (+0.01R)
-- **GLPI** 151.02 shares, entry 36.93, stop 35.94, now 36.54 (-0.17R)
-- **HOOD** 24.35 shares, entry 73.46, stop 65.09, now 70.28 (-0.21R)
-- **HSIC** 49.44 shares, entry 86.04, stop 81.21, now 84.78 (-0.17R)
-- **KDP** 114.74 shares, entry 31.88, stop 31.05, now 33.09 (+0.40R)
-- **KTOS** 52.55 shares, entry 31.74, stop 30.00, now 32.31 (+0.08R)
-- **MCHP** 34.83 shares, entry 63.04, stop 59.14, now 65.90 (+0.28R)
-- **NVT** 13.74 shares, entry 120.20, stop 106.05, now 118.37 (-0.07R)
-- **PLD** 49.27 shares, entry 122.67, stop 126.62, now 129.58 (+0.95R)
-- **SANM** 9.42 shares, entry 157.19, stop 158.26, now 171.99 (+0.38R)
-- **SF** 63.70 shares, entry 63.43, stop 60.73, now 63.33 (-0.02R)
-- **TFIN** 55.41 shares, entry 48.24, stop 46.19, now 48.42 (+0.03R)
-- **WAL** 57.57 shares, entry 59.79, stop 59.15, now 61.64 (+0.31R)
-- **WDC** 4.79 shares, entry 304.35, stop 318.91, now 352.82 (+0.66R)
-- **WMB** 50.90 shares, entry 65.37, stop 69.62, now 74.04 (+1.27R)
-- **SPY** (idle cash) 35.05 shares, now 729.61
+- **ADI** 6.88 shares, entry 362.80, stop 319.00, now 350.52 (-0.24R)
+- **CIEN** 5.38 shares, entry 295.55, stop 244.08, now 254.40 (-0.62R)
+- **CMI** 7.58 shares, entry 438.64, stop 423.31, now 443.19 (+0.10R)
+- **CNH** 219.31 shares, entry 11.47, stop 11.27, now 11.57 (+0.06R)
+- **COHR** 5.34 shares, entry 229.86, stop 235.52, now 239.46 (+0.14R)
+- **DOCN** 14.27 shares, entry 78.98, stop 70.99, now 77.68 (-0.05R)
+- **ESE** 13.33 shares, entry 220.76, stop 208.37, now 216.82 (-0.15R)
+- **GLPI** 151.02 shares, entry 36.93, stop 35.94, now 36.38 (-0.24R)
+- **HOOD** 24.35 shares, entry 73.46, stop 65.23, now 69.96 (-0.24R)
+- **HSIC** 49.44 shares, entry 86.04, stop 81.26, now 83.75 (-0.31R)
+- **KDP** 114.74 shares, entry 31.88, stop 31.16, now 33.01 (+0.37R)
+- **KTOS** 52.55 shares, entry 31.74, stop 30.05, now 31.80 (+0.01R)
+- **MCHP** 34.83 shares, entry 63.04, stop 59.40, now 65.04 (+0.19R)
+- **NVT** 13.74 shares, entry 120.20, stop 106.39, now 115.95 (-0.15R)
+- **PLD** 49.27 shares, entry 122.67, stop 126.62, now 127.84 (+0.71R)
+- **SANM** 9.42 shares, entry 157.19, stop 158.27, now 166.32 (+0.24R)
+- **SF** 63.70 shares, entry 63.43, stop 60.73, now 62.54 (-0.16R)
+- **TFIN** 55.41 shares, entry 48.24, stop 46.29, now 48.33 (+0.01R)
+- **WAL** 57.57 shares, entry 59.79, stop 59.30, now 61.55 (+0.29R)
+- **WDC** 4.79 shares, entry 304.35, stop 320.72, now 346.05 (+0.57R)
+- **WMB** 50.90 shares, entry 65.37, stop 69.62, now 72.65 (+1.07R)
+- **SPY** (idle cash) 39.24 shares, now 723.41
 
 ## New signals (bought at the next open)
 
@@ -73,3 +72,4 @@ None.
 - 2026-12-16 WY: -0.93R, $-349 (trail)
 - 2026-12-18 IOSP: -0.53R, $-199 (trail)
 - 2026-12-28 IESC: -0.28R, $-103 (trail)
+- 2026-12-31 ALG: +0.24R, $+84 (trail)
