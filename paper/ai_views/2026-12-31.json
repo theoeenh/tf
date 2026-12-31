@@ -1,0 +1,246 @@
+[
+ {
+  "asset": "BTC",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "New Year's Day (Fri 1 Jan): market closed",
+   "US jobs report listed for Fri 1 Jan (a holiday: the date is approximate)"
+  ],
+  "reasoning": "No view. Flat in a week, below its 200-day average; it briefly topped $51,000 as short sellers were squeezed. A squeeze is not an edge. Futures are lower before the bell amid an oil surge, and Wednesday's Fed minutes pointed to more rate hikes; both are known news. Tomorrow, 1 January, the market is closed. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "ETH",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "New Year's Day (Fri 1 Jan): market closed",
+   "US jobs report listed for Fri 1 Jan (a holiday: the date is approximate)"
+  ],
+  "reasoning": "No view. Flat in a week, below its 200-day average; a large Russian bank opens crypto trading, small for the market. Futures are lower before the bell amid an oil surge, and Wednesday's Fed minutes pointed to more rate hikes; both are known news. Tomorrow, 1 January, the market is closed. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "SOL",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "New Year's Day (Fri 1 Jan): market closed",
+   "US jobs report listed for Fri 1 Jan (a holiday: the date is approximate)"
+  ],
+  "reasoning": "No view. Down 1.6% in a week, below its 200-day average; comparison pieces only. Its news data stops on 5 Dec. Futures are lower before the bell amid an oil surge, and Wednesday's Fed minutes pointed to more rate hikes; both are known news. Tomorrow, 1 January, the market is closed. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "NVDA",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "CES (early January)",
+   "New Year's Day (Fri 1 Jan): market closed",
+   "US jobs report listed for Fri 1 Jan (a holiday: the date is approximate)"
+  ],
+  "reasoning": "No view. Down 10% in a month, below its 200-day average; a lawsuit claim against a supplier and opinion pieces both ways before CES. Futures are lower before the bell amid an oil surge, and Wednesday's Fed minutes pointed to more rate hikes; both are known news. Tomorrow, 1 January, the market is closed. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "TSLA",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "Q4 deliveries report (early January)",
+   "New Year's Day (Fri 1 Jan): market closed",
+   "US jobs report listed for Fri 1 Jan (a holiday: the date is approximate)"
+  ],
+  "reasoning": "No view. Down 6.3% in a month, above its 200-day average; valuation opinion pieces. The delivery report is a gap risk. Futures are lower before the bell amid an oil surge, and Wednesday's Fed minutes pointed to more rate hikes; both are known news. Tomorrow, 1 January, the market is closed. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "GOLD",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "New Year's Day (Fri 1 Jan): market closed",
+   "US jobs report listed for Fri 1 Jan (a holiday: the date is approximate)"
+  ],
+  "reasoning": "No view. Down 2.3% in a week, below its 200-day average; personal-finance stories only. Futures are lower before the bell amid an oil surge, and Wednesday's Fed minutes pointed to more rate hikes; both are known news. Tomorrow, 1 January, the market is closed. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "SILVER",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "New Year's Day (Fri 1 Jan): market closed",
+   "US jobs report listed for Fri 1 Jan (a holiday: the date is approximate)"
+  ],
+  "reasoning": "No view. Down 2.7% in a week, below its 200-day average; no news of its own. Futures are lower before the bell amid an oil surge, and Wednesday's Fed minutes pointed to more rate hikes; both are known news. Tomorrow, 1 January, the market is closed. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "AAPL",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "New Year's Day (Fri 1 Jan): market closed",
+   "US jobs report listed for Fri 1 Jan (a holiday: the date is approximate)"
+  ],
+  "reasoning": "No view. Flat in a week, above its 200-day average; the higher memory price is known news. Futures are lower before the bell amid an oil surge, and Wednesday's Fed minutes pointed to more rate hikes; both are known news. Tomorrow, 1 January, the market is closed. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "MSFT",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "New Year's Day (Fri 1 Jan): market closed",
+   "US jobs report listed for Fri 1 Jan (a holiday: the date is approximate)"
+  ],
+  "reasoning": "No view. Flat in a week, down 5.1% in a month; analyst targets and comparison pieces. Futures are lower before the bell amid an oil surge, and Wednesday's Fed minutes pointed to more rate hikes; both are known news. Tomorrow, 1 January, the market is closed. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "AMZN",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "New Year's Day (Fri 1 Jan): market closed",
+   "US jobs report listed for Fri 1 Jan (a holiday: the date is approximate)"
+  ],
+  "reasoning": "No view. Flat in a week, above its 200-day average; year-end winner pieces. No edge. Futures are lower before the bell amid an oil surge, and Wednesday's Fed minutes pointed to more rate hikes; both are known news. Tomorrow, 1 January, the market is closed. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "META",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "New Year's Day (Fri 1 Jan): market closed",
+   "US jobs report listed for Fri 1 Jan (a holiday: the date is approximate)"
+  ],
+  "reasoning": "No view. Down 3.7% in a week with an RSI-2 buy signal; it lost a legal fight in California with Google and TikTok, size unknown. Signal and news point opposite ways. Futures are lower before the bell amid an oil surge, and Wednesday's Fed minutes pointed to more rate hikes; both are known news. Tomorrow, 1 January, the market is closed. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "GOOGL",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "New Year's Day (Fri 1 Jan): market closed",
+   "US jobs report listed for Fri 1 Jan (a holiday: the date is approximate)"
+  ],
+  "reasoning": "No view. Down 2.7% in a week, below its 200-day average; a cyberattack headline and opinion pieces. No edge. Futures are lower before the bell amid an oil surge, and Wednesday's Fed minutes pointed to more rate hikes; both are known news. Tomorrow, 1 January, the market is closed. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "AMD",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "New Year's Day (Fri 1 Jan): market closed",
+   "US jobs report listed for Fri 1 Jan (a holiday: the date is approximate)"
+  ],
+  "reasoning": "No view. Flat in a week, above its 200-day average; bullish analyst comments against export controls slowing an AI opportunity. Mixed. Futures are lower before the bell amid an oil surge, and Wednesday's Fed minutes pointed to more rate hikes; both are known news. Tomorrow, 1 January, the market is closed. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "AVGO",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "New Year's Day (Fri 1 Jan): market closed",
+   "US jobs report listed for Fri 1 Jan (a holiday: the date is approximate)"
+  ],
+  "reasoning": "No view. Up 22% in a month; one customer is 68% of what it is owed and it lends Oracle money to buy its chips. Risks, but known; the run is in the price. Futures are lower before the bell amid an oil surge, and Wednesday's Fed minutes pointed to more rate hikes; both are known news. Tomorrow, 1 January, the market is closed. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "NFLX",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "New Year's Day (Fri 1 Jan): market closed",
+   "US jobs report listed for Fri 1 Jan (a holiday: the date is approximate)"
+  ],
+  "reasoning": "No view. Down 1.5% in a week, below its 200-day average; record NFL viewing against an investor's warning. Mixed. Futures are lower before the bell amid an oil surge, and Wednesday's Fed minutes pointed to more rate hikes; both are known news. Tomorrow, 1 January, the market is closed. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "JPM",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "New Year's Day (Fri 1 Jan): market closed",
+   "US jobs report listed for Fri 1 Jan (a holiday: the date is approximate)"
+  ],
+  "reasoning": "No view. Flat in a week, below its 200-day average; comparison pieces only. Futures are lower before the bell amid an oil surge, and Wednesday's Fed minutes pointed to more rate hikes; both are known news. Tomorrow, 1 January, the market is closed. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "XOM",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "New Year's Day (Fri 1 Jan): market closed",
+   "US jobs report listed for Fri 1 Jan (a holiday: the date is approximate)"
+  ],
+  "reasoning": "No view. Up 2.0% in a week, above its 200-day average; oil is surging before the bell, which helps it, but the move is in the open price. Futures are lower before the bell amid an oil surge, and Wednesday's Fed minutes pointed to more rate hikes; both are known news. Tomorrow, 1 January, the market is closed. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "COIN",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "New Year's Day (Fri 1 Jan): market closed",
+   "US jobs report listed for Fri 1 Jan (a holiday: the date is approximate)"
+  ],
+  "reasoning": "No view. Down 10% in a month, below its 200-day average; opinion on how much more it could fall. No edge. Futures are lower before the bell amid an oil surge, and Wednesday's Fed minutes pointed to more rate hikes; both are known news. Tomorrow, 1 January, the market is closed. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "QQQ",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "New Year's Day (Fri 1 Jan): market closed",
+   "US jobs report listed for Fri 1 Jan (a holiday: the date is approximate)"
+  ],
+  "reasoning": "No view. Flat in a week, below its 200-day average; futures lower before the bell. Futures are lower before the bell amid an oil surge, and Wednesday's Fed minutes pointed to more rate hikes; both are known news. Tomorrow, 1 January, the market is closed. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "IWM",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "New Year's Day (Fri 1 Jan): market closed",
+   "US jobs report listed for Fri 1 Jan (a holiday: the date is approximate)"
+  ],
+  "reasoning": "No view. Down 1.2% in a week, below its 200-day average; no news of its own. Futures are lower before the bell amid an oil surge, and Wednesday's Fed minutes pointed to more rate hikes; both are known news. Tomorrow, 1 January, the market is closed. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "TLT",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "New Year's Day (Fri 1 Jan): market closed",
+   "US jobs report listed for Fri 1 Jan (a holiday: the date is approximate)"
+  ],
+  "reasoning": "No view. Down 0.9% in a week, below its 200-day average; Fed minutes pointing to more hikes are already in the price. Futures are lower before the bell amid an oil surge, and Wednesday's Fed minutes pointed to more rate hikes; both are known news. Tomorrow, 1 January, the market is closed. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ },
+ {
+  "asset": "USO",
+  "bias": 0,
+  "confidence": 0.0,
+  "horizon_days": 5,
+  "key_events": [
+   "New Year's Day (Fri 1 Jan): market closed",
+   "US jobs report listed for Fri 1 Jan (a holiday: the date is approximate)"
+  ],
+  "reasoning": "No view. Down 8.6% in a week but headlines report an oil surge before the bell; a one-day move after a fall, no edge. Futures are lower before the bell amid an oil surge, and Wednesday's Fed minutes pointed to more rate hikes; both are known news. Tomorrow, 1 January, the market is closed. Our 15 Nov test on the S&P 1500 found that headline tone does not predict the next days."
+ }
+]
