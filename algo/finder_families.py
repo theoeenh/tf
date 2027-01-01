@@ -1617,7 +1617,12 @@ def washout_pullback(prices: dict, drop: float = 0.14, bounce: int = 6, wait: in
     come in lumps (kurtosis 40-55), which the luck check's t-statistic punishes; entries on each stock's own
     day spread the same bets over time, at a lower price. Closes up to the entry day only. Written down
     before scoring (2026-12-30), a few versions."""
-    base = sector_washout(prices, drop=drop, bounce=bounce)
+    return _on_pullback(sector_washout(prices, drop=drop, bounce=bounce), prices, wait)
+
+
+def _on_pullback(base: dict, prices: dict, wait: int) -> dict:
+    """Each signal of `base` moved to the stock's first close under the signal day's close within `wait`
+    sessions after it; none in time, no trade. Closes up to the entry day only."""
     out = {}
     for a, s in base.items():
         close = prices[a]["Close"].to_numpy(float)
@@ -1629,6 +1634,16 @@ def washout_pullback(prices: dict, drop: float = 0.14, bounce: int = 6, wait: in
                 sig[j] = 1
         out[a] = pd.Series(sig, prices[a].index)
     return out
+
+
+def accumulation_pullback(prices: dict, buyers: int = 2, volume: float = 3.5, wait: int = 10) -> dict:
+    """insider_accumulation (insiders bought, then within 10 sessions an up day on at least `volume` times the
+    usual volume: t 2.54, one of event_union's parts) bought on the stock's first close under the signal
+    day's close within `wait` sessions, not on the heavy-volume day itself. The same move on the washouts
+    (washout_pullback) gave the week's best validation (+0.89R a trade, +51%): buying the pause after the
+    burst at a lower price, on each stock's own day. Filings, volumes and closes up to the entry day. Written
+    down before scoring (2027-01-01), a few versions."""
+    return _on_pullback(insider_accumulation(prices, buyers=buyers, volume=volume), prices, wait)
 
 
 def smooth_event_union(prices: dict, parts: int = 3, gap: int = 60) -> dict:
@@ -2688,4 +2703,7 @@ WIDE_FAMILIES = {
     "smooth_event_union": (smooth_event_union, {"parts": [2, 3], "gap": [60]},
                            {"rules": ["hold 40 days", "trailing 3 ATR, out in 60 days"],
                             "segments": ["sp1500"], "trend": False}),
+    "accumulation_pullback": (accumulation_pullback, {"buyers": [1, 2], "volume": [3.5], "wait": [10]},
+                              {"rules": ["hold 40 days", "trailing 3 ATR, out in 60 days"],
+                               "segments": ["sp1500"], "trend": False}),
 }

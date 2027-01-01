@@ -1724,6 +1724,32 @@ def test_smooth_event_union_takes_each_part_once_per_gap(monkeypatch):
     assert "smooth_event_union" in ff.WIDE_FAMILIES
 
 
+def test_accumulation_pullback_buys_the_first_close_under_the_signal_day_close(monkeypatch):
+    """2027-01-01: insider_accumulation's buy (insiders bought, then an up day on heavy volume) moved to the
+    stock's first close under the signal day's close within `wait` sessions; no pullback in time, no trade.
+    Closes up to the entry day only."""
+    from algo import finder_families as ff
+
+    days = pd.bdate_range("2024-01-01", periods=200)
+    dip = np.r_[np.full(101, 50.0), [52, 51, 49.0], np.full(96, 48.0)]              # under 50 on day 103
+    never = np.r_[np.full(101, 50.0), np.full(99, 55.0)]
+    prices = {"X": pd.DataFrame({"Close": pd.Series(dip, index=days)}),
+              "Y": pd.DataFrame({"Close": pd.Series(never, index=days)})}
+    seen = {}
+
+    def accumulation(p, buyers, volume):
+        seen["args"] = (buyers, volume)
+        return {a: pd.Series((p[a].index == days[100]).astype(int), p[a].index) for a in p}
+
+    monkeypatch.setattr(ff, "insider_accumulation", accumulation)
+    out = ff.accumulation_pullback(prices, buyers=2, volume=3.5, wait=10)
+    assert seen["args"] == (2, 3.5)
+    assert list(np.flatnonzero(out["X"].to_numpy())) == [103] and out["Y"].sum() == 0
+    part = ff.accumulation_pullback({a: df.iloc[:104] for a, df in prices.items()}, buyers=2, volume=3.5, wait=10)
+    assert (out["X"].iloc[:104] == part["X"]).all()
+    assert "accumulation_pullback" in ff.WIDE_FAMILIES
+
+
 def test_washout_pullback_buys_each_stock_on_its_first_close_under_the_turn_day_close(monkeypatch):
     """2026-12-30: after a sector washout's turn day, each stock is bought on the first day within `wait`
     sessions that it closes below its close of the turn day (its own pullback), not on the turn day itself,
