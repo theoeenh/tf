@@ -1,8 +1,8 @@
 {
- "tries": 11683,
- "could_pass": 8800,
- "bar_t": 3.403425056695938,
- "independent_tries": 1702.0877590101368,
+ "tries": 11726,
+ "could_pass": 8842,
+ "bar_t": 3.4107748436927796,
+ "independent_tries": 1748.490937528883,
  "without_returns": 0,
  "cleared": 0
 }
